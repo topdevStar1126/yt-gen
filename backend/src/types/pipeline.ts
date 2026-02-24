@@ -1,8 +1,9 @@
-import { VideoLength, PipelineStep } from './video';
+import { VideoLength, PipelineStep, SupportedLanguage } from './video';
 
 export interface VideoConfig {
   niche: string;
   length: VideoLength;
+  language: SupportedLanguage;
   topic?: string;
   keywords?: string[];
   targetAudience?: string;

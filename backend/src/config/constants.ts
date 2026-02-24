@@ -32,4 +32,26 @@ export const NICHES = [
   'finance',
 ] as const;
 
+// Intersection of Gemini + Google TTS + AssemblyAI supported languages
+export const LANGUAGES = {
+  en: { label: 'English', ttsCode: 'en-US', assemblyCode: 'en' },
+  es: { label: 'Spanish', ttsCode: 'es-ES', assemblyCode: 'es' },
+  fr: { label: 'French', ttsCode: 'fr-FR', assemblyCode: 'fr' },
+  de: { label: 'German', ttsCode: 'de-DE', assemblyCode: 'de' },
+  'pt-br': { label: 'Portuguese (Brazil)', ttsCode: 'pt-BR', assemblyCode: 'pt' },
+  it: { label: 'Italian', ttsCode: 'it-IT', assemblyCode: 'it' },
+  nl: { label: 'Dutch', ttsCode: 'nl-NL', assemblyCode: 'nl' },
+  ja: { label: 'Japanese', ttsCode: 'ja-JP', assemblyCode: 'ja' },
+  zh: { label: 'Chinese', ttsCode: 'zh-CN', assemblyCode: 'zh' },
+  hi: { label: 'Hindi', ttsCode: 'hi-IN', assemblyCode: 'hi' },
+  pl: { label: 'Polish', ttsCode: 'pl-PL', assemblyCode: 'pl' },
+  ru: { label: 'Russian', ttsCode: 'ru-RU', assemblyCode: 'ru' },
+  tr: { label: 'Turkish', ttsCode: 'tr-TR', assemblyCode: 'tr' },
+  vi: { label: 'Vietnamese', ttsCode: 'vi-VN', assemblyCode: 'vi' },
+  fi: { label: 'Finnish', ttsCode: 'fi-FI', assemblyCode: 'fi' },
+  uk: { label: 'Ukrainian', ttsCode: 'uk-UA', assemblyCode: 'uk' },
+} as const;
+
+export const SUPPORTED_LANG_CODES = Object.keys(LANGUAGES) as (keyof typeof LANGUAGES)[];
+
 export const STORAGE_PATH = process.env.STORAGE_PATH || './storage';

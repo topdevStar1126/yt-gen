@@ -53,6 +53,8 @@ model Video {
   length    VideoLength
   status    VideoStatus @default(PLANNING)
 
+  language  String      @default("en")
+
   // Content Planning
   topic       String?
   keywords    String[]

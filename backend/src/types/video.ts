@@ -1,5 +1,10 @@
 export type VideoLength = 'SHORT' | 'MEDIUM' | 'STANDARD' | 'LONG' | 'EXTENDED';
 
+export type SupportedLanguage =
+  | 'en' | 'es' | 'fr' | 'de' | 'pt-br' | 'it' | 'nl'
+  | 'ja' | 'zh' | 'hi' | 'pl' | 'ru' | 'tr'
+  | 'vi' | 'fi' | 'uk';
+
 export type VideoStatus =
   | 'PLANNING'
   | 'SCRIPTING'
