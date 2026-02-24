@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.env
+*.log
+storage/
+.next/
+out/
+
+# Prisma
+backend/prisma/migrations/
+
+# Remotion
+remotion/out/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.claude/
+.idea/
