@@ -43,6 +43,22 @@ Idea to published video — zero manual intervention.
 
 Each step is an independent module — run individually or chain the full pipeline via BullMQ.
 
+## Implementation Progress
+
+| # | Module | Status |
+|:-:|--------|:------:|
+| 1 | Content Planning | Done |
+| 2 | Script Generation | Done |
+| 3 | Audio Generation | Pending |
+| 4 | Timing Extraction | Pending |
+| 5 | Asset Gathering | Pending |
+| 6 | Composition | Pending |
+| 7 | Rendering | Pending |
+| 8 | Optimization | Pending |
+| 9 | Upload | Pending |
+| 10 | Monitoring | Pending |
+| — | Pipeline Orchestrator | Pending |
+
 ## Content Strategy
 
 | Duration | Category | Frequency |
@@ -60,7 +76,7 @@ Each step is an independent module — run individually or chain the full pipeli
 | **API** | Express, Zod, Helmet, CORS |
 | **Database** | PostgreSQL, Prisma ORM |
 | **Queue** | Redis, BullMQ |
-| **AI** | Google Gemini (Vertex AI) |
+| **AI** | Google Gemini 2.5 (`@google/genai`) |
 | **TTS** | Google Cloud Text-to-Speech |
 | **Transcription** | AssemblyAI |
 | **Assets** | Pexels API |
@@ -127,7 +143,7 @@ Edit `backend/.env` with your API keys:
 ```env
 DATABASE_URL=postgresql://user:password@localhost:5432/ytgen
 REDIS_URL=redis://localhost:6379
-GOOGLE_API_KEY=your-gemini-key
+GEMINI_API_KEY=your-gemini-key
 ASSEMBLYAI_API_KEY=your-assemblyai-key
 PEXELS_API_KEY=your-pexels-key
 ```
@@ -170,17 +186,29 @@ Base URL: `http://localhost:3001`
 | Endpoint | Description |
 |----------|-------------|
 | `GET /health` | Health check |
-| `/api/planning/*` | Content planning |
-| `/api/script/*` | Script generation |
-| `/api/audio/*` | Audio generation |
-| `/api/timing/*` | Timing extraction |
-| `/api/assets/*` | Asset gathering |
-| `/api/composition/*` | Composition prep |
-| `/api/rendering/*` | Video rendering |
-| `/api/optimization/*` | Metadata optimization |
-| `/api/upload/*` | YouTube upload |
-| `/api/monitoring/*` | Analytics |
-| `/api/pipeline/*` | Full pipeline orchestration |
+
+### Content Planning (`/api/planning`)
+
+| Method | Endpoint | Description |
+|:------:|----------|-------------|
+| `POST` | `/` | Create a new video (niche, length, language, topic, keywords, targetAudience) |
+| `GET` | `/` | List videos with filtering (niche, length, language, status) and pagination |
+| `GET` | `/:id` | Get video by ID with related script, assets, pipelineRuns, analytics |
+| `PATCH` | `/:id` | Update video fields (at least one field required) |
+| `DELETE` | `/:id` | Delete video by ID |
+
+**Supported languages:** en, es, fr, de, pt-br, it, nl, ja, zh, hi, pl, ru, tr, vi, fi, uk
+
+### Script Generation (`/api/script`)
+
+| Method | Endpoint | Description |
+|:------:|----------|-------------|
+| `POST` | `/:videoId/generate` | Generate script via Gemini (video must be in PLANNING status) |
+| `POST` | `/:videoId/regenerate` | Delete existing script and regenerate |
+| `GET` | `/:videoId` | Get script by video ID |
+| `PATCH` | `/:videoId` | Manually update script content or sections |
+
+*Remaining endpoints will be documented as modules are implemented.*
 
 ## Environment Variables
 
@@ -188,8 +216,8 @@ Base URL: `http://localhost:3001`
 |----------|---------|:--------:|
 | `DATABASE_URL` | PostgreSQL connection string | Yes |
 | `REDIS_URL` | Redis connection string | Yes |
-| `GOOGLE_API_KEY` | Gemini — script generation | Yes |
-| `GOOGLE_PROJECT_ID` | Google Cloud project | No |
+| `GEMINI_API_KEY` | Gemini 2.5 — script generation | Yes |
+| `GEMINI_MODEL` | Gemini model override (default: `gemini-2.5-flash`) | No |
 | `GOOGLE_TTS_API_KEY` | Google Cloud TTS | Yes |
 | `ASSEMBLYAI_API_KEY` | AssemblyAI — timing extraction | Yes |
 | `PEXELS_API_KEY` | Pexels — stock footage | Yes |

@@ -1,8 +1,9 @@
+import { GoogleGenAI } from '@google/genai';
+
 export const apiConfig = {
   gemini: {
-    apiKey: process.env.GOOGLE_API_KEY!,
-    projectId: process.env.GOOGLE_PROJECT_ID,
-    location: process.env.GOOGLE_LOCATION || 'us-central1',
+    apiKey: process.env.GEMINI_API_KEY!,
+    model: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
   },
   tts: {
     apiKey: process.env.GOOGLE_TTS_API_KEY,
@@ -19,3 +20,14 @@ export const apiConfig = {
     redirectUri: process.env.YOUTUBE_REDIRECT_URI || 'http://localhost:3001/api/auth/youtube/callback',
   },
 };
+
+// ── Lazy Singletons ──
+
+let genai: GoogleGenAI | null = null;
+
+export function getGenAI(): GoogleGenAI {
+  if (!genai) {
+    genai = new GoogleGenAI({ vertexai: true, apiKey: apiConfig.gemini.apiKey });
+  }
+  return genai;
+}

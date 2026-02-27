@@ -9,17 +9,17 @@ export const create = asyncHandler(async (req: Request, res: Response) => {
 });
 
 export const getById = asyncHandler(async (req: Request, res: Response) => {
-  const video = await planningService.getVideo(req.params.id);
+  const video = await planningService.getVideo(req.params.id as string);
   res.json({ data: video });
 });
 
 export const update = asyncHandler(async (req: Request, res: Response) => {
-  const video = await planningService.updateVideo(req.params.id, req.body);
+  const video = await planningService.updateVideo(req.params.id as string, req.body);
   res.json({ data: video });
 });
 
 export const remove = asyncHandler(async (req: Request, res: Response) => {
-  await planningService.deleteVideo(req.params.id);
+  await planningService.deleteVideo(req.params.id as string);
   res.status(204).send();
 });
 
