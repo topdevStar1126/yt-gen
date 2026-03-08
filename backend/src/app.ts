@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import compression from 'compression';
 import { errorHandler } from './middleware/error-handler';
 import { apiRouter } from './routes';
+import { STORAGE_PATH } from './config/constants';
 
 const app = express();
 
@@ -13,6 +14,9 @@ app.use(cors());
 app.use(compression());
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true }));
+
+// Serve storage files (audio, renders) for Remotion rendering
+app.use('/storage', express.static(STORAGE_PATH));
 
 // Routes
 app.use('/api', apiRouter);

@@ -5,7 +5,7 @@ import { app } from './app';
 import { getPrisma } from './config/database';
 import { logger } from './utils/logger';
 
-const REQUIRED_ENV = ['DATABASE_URL', 'REDIS_URL', 'GEMINI_API_KEY'] as const;
+const REQUIRED_ENV = ['DATABASE_URL', 'REDIS_URL', 'GEMINI_API_KEY', 'GOOGLE_TTS_API_KEY', 'ASSEMBLYAI_API_KEY', 'PEXELS_API_KEY'] as const;
 
 const PORT = process.env.PORT || 3001;
 
