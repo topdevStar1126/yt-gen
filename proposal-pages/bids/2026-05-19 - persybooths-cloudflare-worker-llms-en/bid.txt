@@ -1,0 +1,84 @@
+[Project Description]
+Original: Cloudflare Worker for persybooths.com (Webflow + Cloudflare). Two routes: /llms.txt static (content provided) and /path.md dynamic (fetch matching Webflow HTML, strip nav/scripts/footer, convert to Markdown via Turndown, cache 24h edge TTL with purge). Worker only, client owns Webflow-side changes. 2-5 hours estimated. Honest about first-timer Workers acceptable.
+English: Same.
+Client Name: persybooths.com (European B2B manufacturer of soundproof office booths)
+Client Type: Technical-aware client running marketing setup, treating LLM visibility (llms.txt + Markdown-served routes) as SEO 2.0. Implementation playbook already written by them. They want execution, not architecture.
+Project Type: Single Cloudflare Worker, JS/TS, Turndown for HTML to Markdown conversion.
+Complexity Tier: Low. Real value is correct edge-cache semantics, clean Markdown output, and a purge mechanism that actually works when Webflow content changes.
+
+---
+
+[Expected Budget]
+Client Range: Hourly with weekly hour cap, 2-5 hours estimated.
+Requested: $40/hour, 3-4 hours estimated. Total $120-160.
+
+Scope I would deliver:
+- Worker code (TypeScript, wrangler.toml, package.json)
+- /llms.txt handler reading from KV or hardcoded constant (your choice)
+- /*.md handler with: URL rewrite to fetch corresponding Webflow HTML, content selector (configurable, defaults to `main` or `[data-llm-content]` hint div), Turndown with sensible defaults (no script/style/nav/footer), cache via Cache API with 24h TTL keyed by path
+- Purge mechanism: documented endpoint that accepts a path + auth token and calls cache.delete on the relevant key. Alternative documented option: API-token-based Cloudflare API purge by URL.
+- README covering: how to update content selector, how to add path exclusions (regex list), how to purge cache (curl example), how to view logs
+
+---
+
+[Proposal]
+
+Honest up front, since you said honest answers welcome.
+
+I have written Cloudflare Workers for edge logic in production on bichodata (request rewriting, cache key normalization, header injection). I have not shipped a public Workers project with a vanity URL to hand you. This exact HTML to Markdown routing pattern? No, but the Cache API pattern is identical, just with different transform logic.
+
+Two places beginners on this pattern lose:
+
+First, content selection. Stripping nav/scripts/footer is not enough on Webflow. You also need to drop cookie banners, chat widget iframes, JSON-LD blocks (Turndown dumps them as noise), and "related posts" carousels. Right answer: a CSS selector you control in Worker config, or a `[data-llm-content]` hint div on your template. Readability heuristics break silently on new layouts.
+
+Second, cache purge. Standard mistake is TTL-only. Content goes stale up to 24h after a Webflow publish and citations point to outdated copy. Fix: `POST /__purge` with bearer token, accepts path list, calls cache.delete. You hit it from your tooling after publish.
+
+Stack: TypeScript Worker, Turndown, Cache API for edge cache, KV optional for /llms.txt if you want to update without redeploy.
+
+Three clarifying questions:
+1) URL mapping: /products/persy-one.md fetches /products/persy-one, or different pattern?
+2) Content selector or `[data-llm-content]` hint div?
+3) Purge: dedicated endpoint, Cloudflare API by URL, or TTL-only?
+
+$40/hr, 3-4 hours.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Hour 1: Scaffold Worker, wrangler.toml, deploy a hello-world to staging on your Cloudflare account
+Hour 2: /llms.txt handler + /*.md handler with URL rewrite + Turndown conversion + edge Cache API caching
+Hour 3: Purge endpoint with bearer token auth, path exclusion regex list, README covering update + purge + exclusions
+Hour 4: Test against your priority routes list, iterate on Markdown output quality (selector tuning), hand off
+
+Earliest start: within 24 hours of contract.
+
+---
+
+[Initial Message]
+
+Honest answer on Workers experience up front.
+
+I have written Cloudflare Workers for edge logic in production on bichodata.com (request rewriting, cache key normalization, custom header injection on cached responses). I have not shipped a public-facing Workers project with a vanity URL I can hand you. The specific pattern your job describes (fetch origin, transform body, cache at edge with a documented purge) is exactly the Workers Cache API pattern I have written before, just with different transform logic.
+
+To your specific question: have I built an HTML to Markdown routing Worker before. No, not this exact pattern. Turndown itself is mechanical. The two places beginners on this pattern lose are content selection and cache purge.
+
+Content selection. Stripping nav/scripts/footer is not enough on a Webflow site. You also want to remove cookie banners, chat widget iframes, structured-data JSON-LD blocks (Turndown will dump them as noise if you do not whitelist), embedded YouTube placeholders, and "related posts" carousels. The right answer is not Readability heuristics. The right answer is a CSS selector you control on the Worker side (or a `[data-llm-content]` hint div you add to your Webflow template), so when you ship a new page layout it does not silently break the Markdown. I default to selector-driven, configurable in the Worker constants.
+
+Cache purge. The standard mistake on this pattern is relying on TTL expiry only. Then your content goes stale for up to 24 hours after you publish a change in Webflow, and your LLM citations are pointing to outdated copy. The fix I would implement: dedicated `POST /__purge` endpoint on the Worker, bearer-token auth via your secret, accepts a JSON path list, calls cache.delete on each. You hit it from your team's tooling whenever you publish. Documented in the README with a curl example.
+
+Stack: TypeScript Worker, Turndown for HTML to Markdown, Cache API for edge caching with 24h max-age, KV namespace optional for /llms.txt content if you want to update without redeploy (recommended, since you said the file is "already prepared" but content can drift), Wrangler for deploy and tail.
+
+Three clarifying questions on scope:
+
+1) URL mapping rule. Does /products/persy-one.md fetch the HTML at /products/persy-one, or is there a different mapping pattern in the playbook? (Affects how I write the rewrite logic.)
+
+2) Content selector preference. Do you want me to default to a CSS selector you control in the Worker config, or have your team add a `[data-llm-content]` hint div to the Webflow template wrapper? The hint div is more robust to layout changes but requires Webflow-side action.
+
+3) Purge mechanism preference. Dedicated `POST /__purge` endpoint, Cloudflare API purge by URL using an API token, or accept the 24h TTL window?
+
+$40/hour, 3-4 hours estimated, total $120-160. Hourly with your weekly cap. Available to start within 24 hours of contract. EU-friendly response time (Ukraine, UTC+3, overlaps CET working hours).
+
+Aleksandr

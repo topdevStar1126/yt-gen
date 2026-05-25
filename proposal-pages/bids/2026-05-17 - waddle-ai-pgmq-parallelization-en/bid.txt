@@ -1,0 +1,73 @@
+[Project Description]
+Original: Waddle AI (waddle.so), social media content planning SaaS. Built on Lovable + Supabase + TanStack server functions on Cloudflare Workers + Stripe + Claude Sonnet API. pgmq queue, 1 worker per week, 4 weeks = 4 invocations, currently 5-7 min total, target sub-3 min. Lovable audit recommends Promise.all parallelization of 4 weeks in single worker. 3-4 hours of work. $15-35/hr range. Mandatory answers to 5 technical questions.
+English: Same.
+Client Name: Unknown (Waddle AI founder)
+Client Type: Technical founder shipping a Lovable-built SaaS with paying beta users. Already done a Lovable audit, knows the fix, wants a real dev to implement cleanly. Filter: 5 specific technical questions screen out generic bids fast.
+Project Type: TypeScript on Cloudflare Workers + Anthropic SDK + pgmq + parallelization review.
+Complexity Tier: Low. Real value is correct answers to the 5 questions + clean implementation with proper failure handling.
+
+---
+
+[Expected Budget]
+Client Range: $15-35/hr, 3-4 hours.
+Requested: $30/hour, 4-5 hours estimated. Total $120-150. Single fixed-price option also available at $135 flat with one round of revisions included.
+
+Scope:
+- Read existing worker, queue config, and Anthropic call patterns (30 min)
+- Refactor 4 serial weeks into Promise.allSettled within single invocation (1.5 hr)
+- Add per-call timeout, rate-limit-aware backoff, idempotency key per week (1 hr)
+- Test against staging, confirm timing under 3 min, document failure modes (1 hr)
+- Optional: implement prompt caching on shared system prompt if applicable (30 min)
+
+---
+
+[Proposal]
+
+Direct answers.
+
+1) Queues. BullMQ + Redis in production on bichodata (Stripe webhooks, dead-letter). pgmq is the same pattern in Postgres (visibility timeout, archive, FOR UPDATE SKIP LOCKED). Not pgmq specifically. Semantics translate.
+
+2) Workers + long async. Paid Workers give 30s CPU but wall-clock extends when time is I/O wait, which Claude calls are. 4 parallel finish in the slowest single call (60-90s wall, ~150ms CPU). For genuine CPU overflow you offload to Queues + Durable Objects. Your case stays inside Workers once parallelized.
+
+3) Parallelizing risks. Promise.allSettled, not Promise.all (one rejection should not kill the batch). Per call: 90s timeout, exponential backoff with jitter on 429/529, idempotency key per week so retries do not double-bill tokens, watch Anthropic-Ratelimit-* headers and gate ahead, separate cache prefixes per week if caching is on. Real risk to assess first: your Anthropic tier OTPM ceiling. 4 simultaneous Sonnet calls can spike. Check usage dashboard before flipping on.
+
+4) Unfamiliar codebase. package.json + tsconfig + wrangler.toml to confirm runtime constraints. Trace one happy-path request from enqueue to Claude response. Then error handling and retry paths. Run locally with a synthetic message.
+
+5) Claude API. Built with the Anthropic TS SDK in production. Familiar with cache_control on system + tools (10% read, 25% write, 5 min TTL) and token rate limits (ITPM/OTPM/RPM) with retry-on-529.
+
+$30/hr, 4-5 hours.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Day 1 (4-5 hours):
+- 0:30 Codebase walkthrough + worker code review
+- 1:30 Refactor 4 serial weeks into Promise.allSettled
+- 1:00 Add per-call timeout, backoff with jitter, idempotency key per week
+- 1:00 Staging test, confirm sub-3-min wall time, document failure modes
+- 0:30 Optional prompt caching on shared system prompt
+
+Available to start within 24 hours.
+
+---
+
+[Initial Message]
+
+Direct answers to your five screening questions.
+
+1) Supabase pgmq / queue-based systems in production. Honest answer. I run BullMQ + Redis in production today for background jobs on bichodata (Stripe webhook processing, scheduled report generation, retry queues with dead-letter). I have not specifically run pgmq, but pgmq follows the standard Postgres-based queue pattern (visibility timeout, archive table, poll-based consumer with FOR UPDATE SKIP LOCKED semantics). The operational concepts translate directly: idempotent message handlers, dead-letter for poison messages, visibility timeout tuning, archive table monitoring. Going to read your pgmq config before recommending any change to it.
+
+2) TanStack server functions on Cloudflare Workers runtime, tasks over 30 seconds. Paid Workers give 30 seconds of CPU time, but wall-clock can extend significantly longer when the time is spent in I/O wait. Claude API calls are 99% I/O wait, so 4 calls in parallel finish in roughly the slowest single call (60-90 seconds wall-clock, but only ~150ms of actual CPU). Your current 4-serial pattern bills 4x wall-clock but the CPU budget was never the bottleneck. For workloads that genuinely exceed CPU budget you offload to Cloudflare Queues + Durable Objects, or hand off to a longer-runtime worker (Supabase Edge Function, Node container). Your case stays inside Workers once parallelized.
+
+3) Parallelizing 4 independent Claude calls, risks. Use Promise.allSettled, not Promise.all. With Promise.all one rejection kills the batch and you lose 3 successful generations. With allSettled you handle partial failure cleanly and retry only the failed week. Per-call I add: timeout (90s, enough headroom for Sonnet), exponential backoff with jitter on 429 (rate limit) and 529 (overloaded), idempotency key per week so retries do not double-bill tokens, and I watch the Anthropic-Ratelimit-* response headers to back off before hitting hard limits. If prompt caching is on I use separate cache prefixes per week to avoid cross-week cache contamination. Risk I would assess before deploying: your current Anthropic token rate limit tier. 4 simultaneous Sonnet calls with content-generation-sized prompts can spike OTPM. I check your usage dashboard before flipping on, and if you are near the ceiling we either request a limit bump or stagger by 200ms.
+
+4) Reviewing an unfamiliar codebase. First: package.json, tsconfig, wrangler.toml to confirm runtime constraints. Second: trace one happy-path request from queue enqueue through worker invocation to Claude response. Third: read error handling, retry paths, and where state lives between retries (idempotency, dedup). Fourth: run it locally if possible, fire a synthetic message, watch logs. Only then propose changes.
+
+5) Claude API specifically. Built with the Anthropic TypeScript SDK in production. Familiar with prompt caching via cache_control breakpoints on system prompt and tool definitions (10% read pricing, 25% write pricing, 5 minute TTL, useful when the same large system prompt is reused across calls). Familiar with token rate limits (ITPM input tokens per minute, OTPM output tokens per minute, RPM requests per minute, tier-based) and the retry-on-529 pattern. For your use case I would check whether your 4 week prompts share enough system prompt to benefit from caching, and whether your tier has headroom for 4x parallel Sonnet load.
+
+Rate: $30/hour, 4-5 hours estimated. Or $135 flat with one revision round, your preference. Available to start within 24 hours.
+
+Aleksandr

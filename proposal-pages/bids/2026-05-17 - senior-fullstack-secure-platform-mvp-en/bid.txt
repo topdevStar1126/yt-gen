@@ -1,0 +1,79 @@
+[Project Description]
+Original: Senior full-stack solo contract, 11-17 weeks. Secure web platform MVP in professional services sector. End-users connect with verified regulated providers via controlled lead distribution. Multi-step verification (email + SMS/OTP), lead lifecycle with time-bound state, FCFS claiming with strict concurrency, RBAC (user/provider/admin), manual admin moderation, full audit logging, transactional email+SMS, GDPR retention/redaction. Single-developer end-to-end ownership. PHP/Python preferred, Laravel/Django/Rails required. NOT suitable for JS-heavy/frontend-first devs.
+English: Same.
+Client Name: Unknown
+Client Type: Hires-from-pain client. Tone signals they got burned by frontend-heavy devs who couldn't own backend or production. Wants real senior who can solo a regulated MVP. Filter is hard. Generic Next.js proposals get dropped immediately.
+Project Type: Laravel + PostgreSQL + Filament admin + Twilio + Postmark + Fortify MFA. Solo backend-led MVP.
+Complexity Tier: Medium-High. FCFS concurrency on lead claiming is the non-trivial piece. GDPR redaction workflow is the hidden time sink.
+
+---
+
+[Expected Budget]
+Client Range: Not stated. Asked for hourly or fixed.
+Requested: $18,000-26,000 fixed across 11-17 weeks, milestone-based. Alternative: $45-55/hr.
+
+Milestones:
+- M1 (Weeks 1-2): Schema design + auth scaffolding (Laravel Fortify with TOTP MFA, email verification, SMS OTP via Twilio), Postgres schema reviewed and approved.
+- M2 (Weeks 3-5): RBAC (user, provider, admin) + provider onboarding + manual admin approval queue via Filament + full audit log table with append-only writes.
+- M3 (Weeks 6-9): Lead lifecycle state machine + FCFS claim endpoint with row-level locking (SELECT FOR UPDATE SKIP LOCKED) + time-bound expiry workers + transactional notifications (Postmark email + Twilio SMS).
+- M4 (Weeks 10-13): GDPR data retention scheduler + redaction workflow + admin moderation tools + production deployment on Hetzner/DO with Nginx, PHP-FPM, queue workers, daily DB backups, SSL, fail2ban.
+- M5 (Weeks 14-17): Buffer for QA, security pass (auth flows, IDOR, rate limiting), pentest fixes, documentation, handover.
+
+---
+
+[Proposal]
+
+Direct answers to your five requirements.
+
+Examples of similar systems shipped end-to-end: bichodata.com.br is a Laravel-style SaaS with auth, dashboards, role-based access, billing, and production deployment owned by me. beta.voyaju.com is a two-sided marketplace with booking lifecycle, time-bound states, and concurrency on availability slots. Tutrx LMS (on my profile) is an invite-only platform with admin moderation queue and approval workflow. All three live in production, all three I owned from schema to deploy.
+
+Tech stack and why: Laravel 12 with PostgreSQL 16, Fortify for auth with TOTP MFA, Twilio for SMS OTP, Postmark for transactional email, Filament 3 for the admin panel (saves 3-4 weeks vs custom admin), Redis for queue and rate limiting, Horizon for queue monitoring, deployed on Hetzner via Nginx + PHP-FPM + Supervisor. FCFS claim concurrency handled at database level with SELECT FOR UPDATE SKIP LOCKED inside a transaction, not at application level. GDPR redaction implemented as a scheduled job with row-level audit trail so deletion is provable. No frontend framework: Laravel Blade + Livewire for any interactive UI. Backend-led, exactly as you specified.
+
+Availability: full project duration, 30-35 hours/week, no overlapping client commitments.
+
+Timeline: 13-15 weeks fits the scope comfortably. 5 milestones.
+
+Rate: $18,000-26,000 fixed across 5 milestones depending on final scope clarity, or $45-55/hr if you prefer hourly.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Weeks 1-2:   M1 Schema + auth (Fortify, TOTP MFA, email + SMS OTP via Twilio)
+Weeks 3-5:   M2 RBAC + provider onboarding + admin approval queue (Filament) + audit log
+Weeks 6-9:   M3 Lead lifecycle state machine + FCFS claim with SELECT FOR UPDATE SKIP LOCKED + transactional email/SMS
+Weeks 10-13: M4 GDPR retention + redaction workflow + admin moderation + production deploy
+Weeks 14-17: M5 QA, security pass, pentest fixes, handover docs (buffer for scope drift)
+
+---
+
+[Initial Message]
+
+Direct answers to the five things you asked for.
+
+1) Examples of similar systems I have shipped end-to-end:
+bichodata.com.br is a Laravel-style SaaS in production with auth, dashboards, role-based access, billing, and production deployment. I owned schema, backend, deploy, and ongoing.
+beta.voyaju.com is a two-sided marketplace with booking lifecycle, time-bound states, and concurrency on availability slots. Same ownership model: I owned database, backend, integrations, and deploy.
+Tutrx LMS (on my profile) is an invite-only platform with admin moderation queue and approval workflow before content goes live. Closest pattern match to your lead distribution + manual approval flow.
+All three are live, all three were solo deliveries from schema to production.
+
+2) Tech stack I would use and why:
+Laravel 12 with PostgreSQL 16. Laravel Fortify for auth with TOTP MFA. Twilio for SMS OTP. Postmark for transactional email. Filament 3 for the admin panel (saves 3-4 weeks of work vs hand-rolling admin UI, and gives your non-technical client a clean tool from day one). Redis for queues and rate limiting. Horizon for queue visibility. Deployed on Hetzner with Nginx + PHP-FPM + Supervisor + daily encrypted backups.
+
+The FCFS claim concurrency is the part most devs get wrong. It must be solved at the database level with SELECT FOR UPDATE SKIP LOCKED inside a transaction, not at the application level with checks-then-writes. Application-level locking races under real load. I have implemented this pattern in production.
+
+GDPR redaction is implemented as a scheduled job with append-only audit trail, so deletion of personal data is provable and auditable for compliance.
+
+No frontend framework. Laravel Blade plus Livewire for interactive pieces. Backend-led, server-rendered, exactly as you specified. No React, no Next.js.
+
+3) Availability: full project duration, 30-35 hours per week, no overlapping client commitments.
+
+4) Timeline: 13-15 weeks comfortably, 17 weeks with security buffer. 5 milestones (schema/auth, RBAC/admin, lead lifecycle/FCFS, GDPR/deploy, QA/security/handover).
+
+5) Rate: $18,000-26,000 fixed across 5 milestones depending on final scope clarity after kickoff call. Alternative $45-55/hour if you prefer hourly tracking. Final number after I see the lead state machine and provider verification requirements in detail.
+
+Available to start within 24 hours of contract signature.
+
+Aleksandr

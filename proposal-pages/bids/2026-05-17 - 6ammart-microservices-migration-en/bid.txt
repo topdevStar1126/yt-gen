@@ -1,0 +1,93 @@
+[Project Description]
+Original: 6amMart Laravel 12 monolith to microservices migration via Strangler Fig. 12 weeks, 3 phases. Phase 0 discovery, Phase 1 Core + Kong + Keycloak + observability + CI/CD, Phase 2 extracts 14 services in 5 waves (Notification, Media, Profile, Tax, AI, Wallet, Payment, Catalog, Vendor, Classified, Promotion, Delivery, Reporting, Order/Checkout). MySQL to PostgreSQL per service, RabbitMQ event bus, Outbox/Saga for financial flows, Prometheus/Grafana/Loki/Tempo, GitHub Actions, MinIO. Order extracted last due to PlaceNewOrder.php coupling. Milestone-based payments. PDF/Word submission required. AlMaha Group LLC, CEO Adel Abdullah.
+English: Same.
+Client Name: AlMaha Group LLC (Mr. Adel Abdullah, CEO)
+Client Type: Enterprise client with senior internal engineering team (backend, frontend, Flutter). Document quality is exceptional. They have already authored Architecture Document, Risk Register, Q&A Brief. They are not buying architecture, they are buying disciplined execution against their architecture. Filter is heavy against generic microservices proposals.
+Project Type: 12-week senior microservices migration. Continuous collaboration, milestone payments via Freelancer.com escrow.
+Complexity Tier: Very High. Solo execution is unrealistic. Requires a small team (Backend lead + DevOps + 1-2 Laravel/PHP engineers). Real value is correct sequencing, Outbox/Saga safety on Payment+Wallet+Order, and zero-breaking-change discipline for Flutter/React clients.
+
+---
+
+[Expected Budget]
+Client Range: Not stated. Milestone-based via Freelancer.com escrow.
+Requested: $15,000 fixed over 12 weeks across 18 milestones. Solo senior Laravel full-stack delivery. Monthly retainer post-launch $1,500 for 30 hours, emergency on-call $60/hr.
+
+Milestone payment split ($15k total):
+- M1 Discovery kickoff (Day 3): $500
+- M2 Architecture doc approved (Week 1): $900
+- M3 Infrastructure on Staging (Week 3): $1,400
+- M4 Production launch (Week 5): $1,700
+- M5 Notification (Week 6): $700
+- M6 Media (Week 6): $500
+- M7 Customer Profile (Week 7): $700
+- M8 Tax (Week 7): $400
+- M9 AI (Week 7): $400
+- M10 Wallet (Week 8): $1,200
+- M11 Payment (Week 8): $1,200
+- M12 Catalog (Week 9): $1,100
+- M13 Vendor (Week 9): $900
+- M14 Classified (Week 10): $500
+- M15 Promotion (Week 10): $500
+- M16 Delivery (Week 11): $1,100
+- M17 Reporting (Week 11): $500
+- M18 Order/Checkout final (Week 12): $800
+
+---
+
+[Proposal]
+
+I read the proposal and Q&A Brief twice. The architecture is already defined by your team. What you need is execution discipline, not a second opinion.
+
+Three observations.
+
+First, Wave 5 sequencing for Order/Checkout is correct. PlaceNewOrder.php cannot be extracted until Payment, Wallet, Catalog, Vendor, Delivery, and Promotion are independently stable. Anyone proposing Order earlier has not read the code.
+
+Second, Outbox on Wallet and Payment is non-negotiable. The risk is reconciliation during cutover, not the code. Dual-write stays monitored 72 hours minimum before retiring the legacy path, with hourly row-by-row ledger reconciliation.
+
+Third, Flutter token migration is the highest hidden risk. Dual-validation through the ACL adapter stays live until your telemetry confirms every active app version is issuing Keycloak tokens. No forced app update.
+
+I deliver solo, full-stack Laravel, 12 weeks full time, no subcontractors. Senior Laravel plus DevOps. Production experience with Kong, Keycloak, RabbitMQ, Outbox/Saga in financial flows, and Strangler Fig off Laravel monoliths. Continuous push to your repo, every PR reviewable by your team.
+
+Stack matches yours: Laravel 12 Core, Kong, Keycloak 24, RabbitMQ, PostgreSQL 16 per service, Outbox in PG, Prometheus + Grafana + Loki + Tempo, GitHub Actions, MinIO, Docker Compose with K8s upgrade path doc.
+
+$15,000 fixed across 18 milestones, full escrow on Freelancer.com.
+
+PDF and Word delivered with the bid.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Week 1:    Phase 0 Discovery. API mapping, table inventory, dependency graph, architecture doc, MySQL to PostgreSQL plan, test strategy, environment design.
+Weeks 2-5: Phase 1. Core repo, PostgreSQL Core DB, Keycloak 24, Kong Gateway, ACL adapter with dual-token validation, multi-server module hosts, observability stack, CI/CD pipelines, load test, pentest, production launch.
+Weeks 6-7: Wave 1. Notification, Media, Customer Profile, Tax, AI services live independently.
+Week 8:    Wave 2. Wallet and Payment with Outbox + Saga, 72-hour dual-write reconciliation window.
+Weeks 9-10: Wave 3. Catalog, Vendor/Store, Classified, Promotion services live.
+Week 11:   Wave 4. Delivery/Dispatch, Reporting/Analytics services live.
+Week 12:   Wave 5. Order/Checkout final extraction. PlaceNewOrder.php replaced. Saga compensation tested for payment failure and delivery failure. Full documentation delivered.
+
+---
+
+[Initial Message]
+
+Five direct points on the RFP.
+
+First, sequencing. Your Wave 5 placement of Order/Checkout is correct and any contractor who proposes to extract Order earlier has not read PlaceNewOrder.php. It depends on Wallet, Payment, Catalog, Vendor, Delivery, and Promotion all being independently stable. Order is the last extraction. Non-negotiable.
+
+Second, Outbox and Saga. The real risk on Wallet and Payment is not the code, it is reconciliation during cutover. I run dual-write under monitoring for 72 hours minimum before retiring the legacy path, with hourly reconciliation jobs comparing legacy ledger against new service ledger row by row. Zero data loss is verified by reconciliation report, not by trust.
+
+Third, the Flutter token migration. This is the highest hidden risk in the entire engagement. The ACL adapter must keep dual-validation live (Passport tokens AND Keycloak OIDC) until telemetry confirms 100% of active app versions in the wild have rotated to Keycloak tokens. No forced app update. I will need read access to your app analytics to confirm rotation coverage before retiring legacy validation.
+
+Fourth, delivery model. I deliver this solo, full-stack Laravel, 12 weeks, full time, no subcontractors. Senior Laravel plus DevOps background. Hands-on production experience with Kong API Gateway, Keycloak OIDC realms, RabbitMQ event bus with dead-letter handling, Outbox pattern and Saga compensation in financial flows, Prometheus/Grafana/Loki/Tempo with OpenTelemetry tracing, and Strangler Fig migrations off Laravel monoliths. Continuous push to your GitHub. Every PR reviewable by your backend, frontend, and Flutter teams before merge. Weekly progress reports. Staging mirrors production from Week 3 onward.
+
+Fifth, on your Q&A Brief Section 9 (server sizing). My Phase 0 deliverable includes a per-service bill of materials with vCPU/RAM/disk/IOPS/replicas for staging and production, separated by environment, sized against your current monolith traffic and your Section 5 load test thresholds. I do not size before discovery, sizing without traffic profiles is guesswork.
+
+Stack matches yours exactly: Laravel 12 Core, Kong, Keycloak 24, RabbitMQ, PostgreSQL 16 per service, Outbox in PG, Prometheus + Grafana + Loki + Tempo via OpenTelemetry, GitHub Actions, MinIO, Docker Compose with documented Kubernetes upgrade path.
+
+Pricing: $15,000 fixed across 18 milestones, full escrow on Freelancer.com, each milestone gated on your engineering team approval. Post-launch: 3-month bug-fix warranty included, $1,500/month retainer for 30 hours, $60/hour emergency on-call with sub-1-hour SLA.
+
+PDF and Word versions of this proposal delivered alongside this message.
+
+Aleksandr

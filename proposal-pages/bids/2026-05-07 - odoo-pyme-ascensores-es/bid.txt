@@ -1,0 +1,73 @@
+[Project Description]
+Original: Freelance con experiencia en implementación Odoo para empresa de reparación, montaje y mantenimiento de escaleras mecánicas y ascensores. Implantación práctica y sencilla, sin desarrollos innecesarios. PYME en crecimiento. Configuración inicial, asesoramiento sobre módulos necesarios, migración de facturación y clientes (desde 2025), organización de catálogo de productos y repuestos, módulos de presupuestos/ventas/compras, partes de trabajo y técnicos, soporte inicial. Buscan experiencia comprobada, español, remoto, soluciones simples y escalables sin sobre-complicación.
+English: Odoo implementation for elevator/escalator maintenance SMB. Practical and simple, no unnecessary customization. CRM, sales, purchases, spare parts, field service for technicians, recurring maintenance contracts.
+Client Name: Unknown (España/LATAM)
+Client Type: Pyme de mantenimiento de ascensores en crecimiento. Brief explícito en "no queremos implementación corporativa masiva". Es señal clara de cliente con expectativa realista. Filtro perfecto para freelancer que propone scope correcto, no scope inflado.
+Project Type: Odoo 17 (Community o Enterprise según necesidad de Field Service) + módulos estándar + Studio para customización ligera + localización fiscal local.
+Complexity Tier: Low-Medium. Las partes técnicas están bien delimitadas. La complejidad real está en elegir los módulos correctos (no más, no menos) y mantener la implementación simple según pidieron.
+
+---
+
+[Expected Budget]
+Client Range: No mencionado
+Requested: Precio fijo, 5 semanas, $5-9k USD según Community vs Enterprise
+
+Milestones:
+- M1 (Semana 1): análisis de procesos actuales + decisión Community vs Enterprise (depende del módulo Field Service, que solo viene en Enterprise) + configuración de localización fiscal del país + instalación base de Odoo 17
+- M2 (Semanas 2-3): CRM + Ventas (presupuestos para reparaciones) + Compras (proveedores OEM tipo Otis/Schindler/KONE/ThyssenKrupp) + Inventario con catálogo de repuestos organizado por categoría y serie, importación de clientes y productos vía Excel/CSV
+- M3 (Semana 4): Field Service (Enterprise) o Proyectos (Community) para partes de trabajo y técnicos, módulo de Mantenimiento para contratos recurrentes con edificios y facturación recurrente, importación de facturas históricas desde 2025
+- M4 (Semana 5): capacitación al equipo por rol (administrativo, técnico, gerencia), documentación de uso, go-live con soporte presencial vía videollamada los primeros días
+
+---
+
+[Proposal]
+
+Para pyme de mantenimiento de ascensores, el alcance Odoo correcto es enfocado, no masivo. Recomiendo Odoo 17 con módulos exactos:
+
+- CRM + Ventas + Compras (presupuestos, facturación, proveedores OEM tipo Otis/Schindler/KONE)
+- Inventario (catálogo de repuestos con seriales)
+- Field Service (Enterprise) o Proyectos (Community) para partes de trabajo y técnicos
+- Contabilidad con localización fiscal local
+- Mantenimiento (contratos recurrentes con edificios)
+
+Community vs Enterprise depende del Field Service. Si los técnicos necesitan app móvil con firma del cliente, vale Enterprise. Si la gestión es administrativa, Community + Proyectos alcanza.
+
+Migración: importo solo lo que tiene valor operativo (clientes, productos, facturas 2025+). No migro histórico antiguo que ensucia la base.
+
+Customización: Studio + Automated Actions para flujos específicos. Cero módulos Python custom. Alineado con vuestro principio de simplicidad.
+
+Stack: Odoo 17 (Community o Enterprise según Field Service), localización fiscal local, hosting en Odoo.sh o VPS.
+
+Milestones:
+
+- M1 (Semana 1): análisis, decisión Community vs Enterprise, localización fiscal, instalación
+- M2 (Semanas 2-3): CRM/Ventas/Compras/Inventario + importación clientes y productos
+- M3 (Semana 4): Field Service o Proyectos + Mantenimiento + importación facturas 2025+
+- M4 (Semana 5): capacitación, documentación, go-live con soporte
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Semana 1:    M1 - Análisis, decisión Community/Enterprise, localización, instalación
+Semanas 2-3: M2 - CRM, Ventas, Compras, Inventario + importación clientes y productos
+Semana 4:    M3 - Field Service/Proyectos + Mantenimiento + facturas 2025+
+Semana 5:    M4 - Capacitación, documentación, go-live
+
+---
+
+[Initial Message]
+
+Tres preguntas antes de cerrar el alcance.
+
+Primera, sobre Community vs Enterprise. Para vuestro caso, la decisión clave es el módulo Field Service. Solo viene en Enterprise (~$31/usuario/mes). Si los técnicos necesitan app móvil para recibir órdenes de trabajo, marcar tiempo en sitio, foto del antes/después, y firma del cliente, Enterprise se justifica. Si la gestión de partes de trabajo es más administrativa (oficina asigna, técnico cumple, vuelta a oficina), Community + módulo Proyectos cubre y ahorra el costo recurrente. ¿Cómo trabajan los técnicos hoy?
+
+Segunda, sobre contratos de mantenimiento. ¿Tienen contratos recurrentes con edificios (mantenimiento mensual con visitas programadas)? Si sí, el módulo Mantenimiento de Odoo + facturación recurrente automatiza esto. Si las visitas son por solicitud bajo demanda, la gestión es más liviana.
+
+Tercera, sobre país y localización fiscal. ¿Dónde están constituidos? Define el módulo de contabilidad: l10n_es (España), l10n_ar (Argentina), l10n_mx (México), etc. Cada uno con sus particularidades (IVA, IRPF, Modelo 347 si España, AFIP si Argentina, CFDI si México).
+
+Sobre filosofía del proyecto: alineado con vuestra postura. Implementación práctica con módulos estándar, Studio para customización ligera, cero módulos Python custom que traben en actualizaciones futuras. 5 semanas, 4 milestones, $5-9k USD según Community/Enterprise.
+
+Aleksandr

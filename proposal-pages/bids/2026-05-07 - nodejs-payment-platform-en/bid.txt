@@ -1,0 +1,69 @@
+[Project Description]
+Original: Senior Node.js developer to maintain + grow production payment platform. Must have: Node.js + TS 3+ years, Next.js 16 / React 19 (App Router, Server Components), Express.js, PostgreSQL + Prisma (including raw SQL), payment gateway integration experience, Docker + Git + production deploys. Strong plus: 3DS / EMV 3-D Secure 2.x (CAVV, ECI codes, liability shift, 3RI), subscription billing (MIT vs CIT, retry schedules, dunning, MRR). Stack: Node 22, Next.js 16, React 19, TS 5, Express 4, Prisma 5, PostgreSQL, Tailwind v4, Docker. $10-19/hr, less than 30 hrs/week, 6+ months. 5 screening questions.
+English: Same.
+Client Name: Unknown
+Client Type: Payment platform with technical sophistication (3DS2 + subscription billing nuance signals real fintech operator). Codebase partially AI-generated (they say so explicitly). Long-term hire.
+Project Type: Long-term hourly maintenance + growth of Node.js + Next.js payment platform.
+Complexity Tier: High technical, variable per task. Filter is fit, not project scope.
+
+---
+
+[Expected Budget]
+Client Range: $10-19/hr
+Requested: $18/hr (top of range), 25-30 hrs/week
+
+---
+
+[Proposal]
+
+Your stack is what I run daily. Two production sites I built and maintain:
+
+bichodata.com.br - Next.js + Postgres + Prisma + auth + dashboards + Stripe with webhook handling. Same Node 22 + TS 5 + Next.js + Prisma pattern you described.
+
+beta.voyaju.com - Next.js marketplace with map, booking flow, two-sided onboarding, REST APIs.
+
+Answers to your five questions:
+
+1. AI-generated code: yes, comfortable. Claude Code is my daily IDE. The discipline I bring is reading the diff line by line and never merging code I do not understand. Speed is the tool's, judgment is mine. Reviewing partially-AI codebases is normal work for me.
+
+2. Urgent response: under 2 hours in working window (US Eastern overlap), under 6 hours off-hours. I check for pings every 30 minutes during the day.
+
+3. Portfolio: bichodata.com.br and beta.voyaju.com as production references. Happy to walk through GitHub privately on a call.
+
+4. Availability: 25-30 hrs/week as you specified, flexible up to 40 for sprint windows. Timezone UTC-3, overlaps US Eastern all day, US Pacific mornings.
+
+5. Similar work: building and maintaining Next.js + Postgres + Prisma SaaS with Stripe integration, webhook idempotency, raw SQL when ORM limits hit. Subscription patterns including MIT vs CIT, smart retry schedules, dunning emails. Honest note: 3DS2 specifically (CAVV, ECI codes, 3RI) I have shipped via Stripe's hosted layer where they abstract the protocol. Direct lower-level 3DS implementation on non-Stripe gateways I would ramp on in week 1.
+
+Rate: $18/hr.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Available immediately. Suggest pairing on a small ticket within 24 hours to validate fit.
+
+---
+
+[Initial Message]
+
+Stack is exactly what I work in daily. Two production sites that match: bichodata.com.br (Next.js + Postgres + Prisma + auth + dashboards + Stripe with webhook handling, same Node 22 + TS 5 + Prisma 5 pattern you described) and beta.voyaju.com (Next.js marketplace with map, booking flow, two-sided onboarding, REST APIs).
+
+Direct answers to your five questions:
+
+1. AI-generated code: yes, comfortable. Claude Code is my daily IDE. The discipline is reading every diff line by line and never merging code I do not understand. Reviewing partially-AI codebases is normal work for me, not a stretch.
+
+2. Urgent response: under 2 hours in working window, under 6 hours off-hours. I check for pings every 30 minutes during the day.
+
+3. Portfolio: bichodata.com.br and beta.voyaju.com are production references. Happy to walk through GitHub privately on a call.
+
+4. Availability: 25-30 hrs/week, flexible up to 40 for sprint windows. Timezone UTC-3, overlaps US Eastern all day and US Pacific mornings.
+
+5. Recent similar work: maintaining Next.js + Postgres + Prisma SaaS with Stripe integration, webhook idempotency, raw SQL when ORM hits its limit. Subscription patterns including MIT vs CIT distinction, smart retry schedules, dunning email flows, MRR tracking. Honest note on 3DS2 (CAVV, ECI codes, 3RI): I have shipped 3DS2 via Stripe's hosted checkout where Stripe abstracts the protocol layer. Direct lower-level implementation on non-Stripe gateways (Adyen direct, Authorize.Net, custom) I would ramp on in week 1 if your gateway requires it.
+
+Rate: $18/hr (top of your stated range). Available immediately.
+
+Suggested first step: pair on a small ticket within 24 hours of hire to validate fit before scoping bigger.
+
+Aleksandr

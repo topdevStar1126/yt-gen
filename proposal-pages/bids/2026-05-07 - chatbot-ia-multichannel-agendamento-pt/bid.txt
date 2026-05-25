@@ -1,0 +1,70 @@
+[Project Description]
+Original: Chatbot com IA para automação de atendimento, qualificação de clientes, comunicação. Funcionalidades: respostas automáticas 24h, triagem inicial, captação de informações, integração WhatsApp e/ou Instagram, agendamento e direcionamento de atendimentos, melhor experiência do cliente, otimizar tempo da equipe. Diferenciais: OpenAI/GPT, ManyChat/Botpress/Typebot/N8N/Make, automações para negócios locais, fluxos inteligentes. Proposta deve incluir prazo, tecnologias, valor, experiências anteriores, portfólio.
+English: AI chatbot for WhatsApp + Instagram. Triage, info capture, scheduling, smart routing.
+Client Name: Unknown (Brasil)
+Client Type: Negócio local/pyme (clínica, escola, salão, prestação de serviços) profissionalizando o atendimento. Brief direto, expectativa moderada de orçamento.
+Project Type: N8N + GPT-4o-mini + WhatsApp Business API + Google Calendar + Postgres.
+Complexity Tier: Low-Medium. Trabalho bem delimitado. O diferencial entre bot que converte e bot genérico está no desenho da árvore de decisão, não na tecnologia.
+
+---
+
+[Expected Budget]
+Client Range: Não mencionado
+Requested: Preço fixo, 4 semanas, R$6-10k
+
+Milestones:
+- M1 (Semana 1): conta WhatsApp Business no Meta submetida para aprovação (3-7 dias), Instagram Business verificado (conta Profissional ligada a Page do Facebook), templates de mensagem submetidos para aprovação (24-48h cada), discovery de 60-90 min para mapear o fluxo real (intents, quem trata cada demanda, quando passar para humano), modelo de dados para histórico de conversas
+- M2 (Semanas 2-3): fluxos N8N principais (recepção WhatsApp + Instagram, roteador de intent, gerenciador de estado de conversa), classificação com GPT-4o-mini e function calling para extrair nome/intenção/urgência, integração com Google Calendar para agendamento automático com disponibilidade real, lógica de handoff humano configurável (quando o bot trava ou o lead está pronto)
+- M3 (Semana 4): testes com conversas reais, ajustes finais de prompts e árvore, painel simples de métricas (atendimentos, taxa de conversão, agendamentos), capacitação da equipe para operar e ajustar o fluxo, documentação
+
+---
+
+[Proposal]
+
+Construir chatbot com IA para WhatsApp + Instagram tem três coisas que definem se converte ou não.
+
+Primeiro: aprovação das contas. WhatsApp Business API leva 3-7 dias no Meta. Instagram exige conta Profissional ligada a uma Page do Facebook. Submeto ambos no Dia 1 para não bloquear o cronograma.
+
+Segundo: o "fluxo inteligente" não é mágica do GPT, é o desenho da árvore de decisão. Quais perguntas filtram clientes qualificados, quem trata cada demanda, quando passar para humano. Faço discovery de 60-90 min na Semana 1 para mapear isso baseado em casos reais.
+
+Terceiro: integração com agendamento. Google Calendar é o caminho mais simples (verificação de disponibilidade + criação de evento via API). Outros sistemas (Calendly, próprio) exigem mais trabalho.
+
+Stack: N8N + GPT-4o-mini com function calling (custo controlado, ~$0.001 por conversa) + WhatsApp Business API + Google Calendar + Postgres + handoff humano configurável.
+
+Prazo: 4 semanas, 3 milestones.
+
+- M1 (Semana 1): aprovações Meta + discovery do fluxo + arquitetura
+- M2 (Semanas 2-3): fluxos N8N + classificação IA + agendamento + handoff humano
+- M3 (Semana 4): testes com conversas reais, capacitação, documentação
+
+Valor: R$6-10k fixo dependendo da complexidade dos fluxos.
+
+Experiência: chatbots N8N + GPT para atendimento de clientes, integração WhatsApp Business com múltiplos clientes, automação de agendamento via Google Calendar.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Semana 1:    M1 - Aprovações Meta + discovery + arquitetura
+Semanas 2-3: M2 - Fluxos N8N + IA + agendamento + handoff
+Semana 4:    M3 - Testes reais, capacitação, documentação
+
+---
+
+[Initial Message]
+
+Três pontos antes do M1.
+
+Primeiro, sobre canais. Vocês querem WhatsApp + Instagram desde o início, ou começamos só com WhatsApp (canal de maior volume na maioria dos negócios brasileiros) e adicionamos Instagram em uma fase 2? WhatsApp sozinho é mais rápido para colocar no ar. Os dois desde o M1 também é viável, só agendamos a verificação Meta para os dois em paralelo no Dia 1.
+
+Segundo, sobre agendamento. Qual sistema vocês usam hoje para agenda? Google Calendar é o caminho mais simples (integração via API é direta, gratuita, sem fricção). Calendly funciona via embed mas com menos controle. Sistemas próprios (ERP, software de clínica) requerem trabalho extra de integração.
+
+Terceiro, sobre a árvore de decisão. Esta é a parte que diferencia o bot que converte do bot genérico que só responde "olá". Recomendo uma call de discovery de 60-90 min comigo + quem entende do funil de atendimento de vocês para mapear: perguntas mais frequentes, em que ponto o lead está pronto para humano, quais dados são críticos coletar antes de transferir. Sem isso, o bot fica genérico.
+
+Tecnologias propostas: N8N como orquestrador (vocês podem manter e ajustar depois sem dev), GPT-4o-mini com function calling para classificação (custo controlado), WhatsApp Business API + Instagram Graph API, Google Calendar para agendamento, Postgres para histórico de conversas, handoff humano configurável.
+
+Prazo: 4 semanas, 3 milestones, R$6-10k fixo. Disponível para começar esta semana.
+
+Aleksandr

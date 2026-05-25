@@ -1,0 +1,107 @@
+[Project Description]
+Original: VeraTag MVP, digital provenance and authentication platform for physical artworks and editions. Not crypto/NFT. Physical art auth + ownership infrastructure + artist rights. NFC tamper-evident tags linked to artworks. MVP scope: artist accounts, artwork registration + metadata, edition management with locked sizes, NFC tag linking, public verification pages, collector accounts, ownership transfer workflow, gallery inventory, admin dashboard, provenance/audit logging, tamper review states. Web first, native later.
+English: Same.
+Client Name: VeraTag (founder)
+Client Type: Disciplined founder. Brief is well-scoped, explicit on what it is NOT (not crypto/NFT), asks for stack + timeline + pricing + web vs native recommendation. Wants someone who has shipped SaaS/marketplace/admin patterns, not a hardware specialist. Long evaluation process ("currently speaking with developers and refining scope").
+Project Type: Next.js + Postgres + Prisma + Tailwind + Filament-style admin + NFC URL linking + audit log + RLS.
+Complexity Tier: Medium. Real complexity is not the NFC (tags are hardware, platform side is URL/UUID assignment + tamper state). It is ownership transfer audit trail correctness + edition size enforcement at DB level + admin moderation UX + public verification page speed.
+
+---
+
+[Expected Budget]
+Client Range: Not stated, "ballpark MVP pricing" requested.
+Requested: $18,000-26,000 fixed across 7 milestones over 11-14 weeks. Hourly $45-55/hr if scope is fluid.
+
+Milestones (mid-range $22k example):
+- M1 (Weeks 1-2): Schema + RLS + auth (artist/collector/gallery/admin roles) + Filament-style admin scaffold
+- M2 (Weeks 3-4): Artist accounts + artwork registration + metadata + edition management with DB-enforced locked sizes
+- M3 (Weeks 5-6): NFC tag assignment/linking + public verification pages (server-rendered, fast load, scan-friendly)
+- M4 (Weeks 7-8): Collector accounts + ownership transfer workflow with two-party confirmation + append-only audit log
+- M5 (Weeks 9-10): Gallery inventory + admin dashboard with bulk operations + tamper review states + moderation queue
+- M6 (Week 11): Provenance audit log UI + export (CSV/PDF) + email notifications on transfer
+- M7 (Weeks 12-14): QA, security pass (RLS validation, IDOR, audit log immutability), performance pass, deploy, hand-off docs
+
+---
+
+[Proposal]
+
+Direct answers to your five.
+
+1) Projects. beta.voyaju.com: marketplace with ownership lifecycle, inventory, audit-logged transitions. Tutrx LMS: invite-only with admin moderation queue. bichodata.com.br: production SaaS with RBAC, audit logging, handover-quality admin. All three live under my hand over a year.
+
+2) Stack. Next.js 15 + TypeScript + PostgreSQL 16 + Prisma + RLS + Tailwind + shadcn/ui + Filament-style admin on Next.js. Auth via Lucia or Clerk. Vercel + Supabase or Hetzner Postgres for EU data residency. Resend for transactional email.
+
+3) Timeline. 11-14 weeks across 7 milestones. M7 buffer absorbs MVP scope drift.
+
+4) Pricing. $18,000-26,000 fixed, milestone-released. Final depends on edition rules, transfer rules, admin moderation depth.
+
+5) Web vs native V1. Web, decisively. Your verification UX is scan-tag, see-page. Native means download-before-verify, kills the buyer-confidence moment at point of sale. Web is tap-and-see on any phone. Native makes sense V2 (offline collector wallet, Apple/Google Wallet pass).
+
+Three things I would build right because they are where these platforms break:
+
+a) Edition size locked at the DB level (CHECK or atomic counter), not app code. App-level checks race and you ship 11 of 10 editions.
+
+b) Audit log append-only, no UPDATE/DELETE even for admin. Provenance only matters if immutable.
+
+c) Ownership transfer requires two-party confirmation, both signatures stored in the audit row with timestamp + hash.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Weeks 1-2:   M1 Schema + RLS + auth + admin scaffold
+Weeks 3-4:   M2 Artist accounts + artwork registration + edition management
+Weeks 5-6:   M3 NFC tag linking + public verification pages
+Weeks 7-8:   M4 Collector accounts + ownership transfer + audit log
+Weeks 9-10:  M5 Gallery inventory + admin dashboard + tamper review
+Week 11:     M6 Audit log UI + export + email notifications
+Weeks 12-14: M7 QA + security pass + perf + deploy + handover
+
+---
+
+[Initial Message]
+
+Direct answers to your five application points.
+
+1) Relevant previous projects.
+- beta.voyaju.com: two-sided marketplace with ownership/booking lifecycle, gallery-style inventory listings, audit-logged state transitions. Closest shape match to your platform.
+- Tutrx LMS (on my profile): invite-only platform with admin moderation queue and approval workflow before content goes live. Closest match to your gallery inventory + tamper review states.
+- bichodata.com.br: production SaaS with role-based access, audit logging, clean handover-quality admin panel for non-developers.
+
+All three are live in production under my hand for over a year. Not "I built once and walked away." I host, monitor, run daily encrypted backups with monthly restore tests, respond to incidents.
+
+2) Recommended tech stack.
+- Next.js 15 (App Router) + TypeScript strict
+- PostgreSQL 16 + Prisma + RLS for tenant isolation
+- Tailwind + shadcn/ui for the app
+- Filament-style admin built on Next.js with RBAC, for your admin/moderation UI (saves 3-4 weeks vs hand-rolling admin)
+- Auth: Lucia (lightweight, self-hosted) or Clerk (managed, faster ramp)
+- Email: Resend for transactional (verification, transfer confirmation)
+- Deploy: Vercel for app + Supabase or Hetzner Postgres for DB depending on EU data residency requirements for your collector base
+- File storage: Supabase Storage or Backblaze B2 for artwork high-res images with signed URLs
+
+3) Estimated timeline. 11-14 weeks across 7 milestones (see breakdown above). Buffer in M7 absorbs the scope drift that is normal at MVP stage when collectors and galleries see early builds and have feedback.
+
+4) Ballpark MVP pricing. $18,000-26,000 fixed across 7 milestones, escrowed per milestone. Final number lands within the range based on edition management rules complexity (do editions have sub-states like reserved/in-production/shipped?), ownership transfer rules (gallery-mediated only, peer-to-peer allowed?), and admin moderation depth.
+
+5) Web app or native for V1. Web app first, decisively, and here is the reasoning.
+
+The most important UX moment in your platform is someone scanning the NFC tag and immediately seeing the verification page. A native app means download-before-verify, which kills the buyer-confidence moment at point of sale (gallery floor, art fair, secondary market). A web app means tap-and-see, works on any phone with no install, the URL stored on the NFC tag opens directly in the browser.
+
+Native app makes sense in V2 for offline collector wallet (browse owned artworks without signal), Apple Wallet / Google Wallet pass integration for collection management, and richer NFC features that the Web NFC API does not yet support. V1 is web.
+
+Three things I would build right because they are where this kind of platform usually breaks:
+
+a) Edition size locked at the database level. CHECK constraint or atomic counter with row lock, not application-level "is the count less than max" logic. Application-level checks race under concurrent registration and you end up with 11 of 10 editions issued. I have implemented this exact pattern in production.
+
+b) Audit log as append-only with no UPDATE or DELETE permissions. Even the admin role cannot modify the audit log. The Postgres role used by the app has only INSERT and SELECT on audit_log. Provenance only matters if it is immutable. Anyone who can edit the audit log can fake provenance, which destroys the platform's reason to exist.
+
+c) Ownership transfer requiring two-party confirmation. Transfer initiated by current owner, accepted by new owner, both confirmations stored in the audit row with timestamps and a hash of the transfer state. Single-party "I am giving this to X" creates dispute risk. Two-party confirmation with audit-row hash is the legally defensible pattern.
+
+Operational discipline I bring to the engagement, beyond shipping the MVP: daily encrypted backups restore-tested monthly (most projects never restore-test their backups and silently fail), Sentry crash monitoring from day one, structured logs with correlation IDs, RLS validated by automated tests not just by review.
+
+Available to start within 48 hours of contract. Ukraine (UTC+3), overlaps EU and US East working hours fully.
+
+Aleksandr

@@ -1,0 +1,70 @@
+[Project Description]
+Original: Senior full-stack to build working AI-powered web app prototype in 7 days for live investor demo. $3,500 fixed. Expert tier. 3 screening questions: riskiest part of 7-day AI prototype, 2 production LLM apps, timezone + US Central overlap.
+English: Same.
+Client Name: Unknown
+Client Type: Founder going to investor demo in 7 days. High pressure, no margin for slippage. Filter: 3 specific screening questions. Wants someone who has shipped under deadline before, not theorist.
+Project Type: Sprint-mode AI prototype. Stack open. Likely Next.js + LLM API + lightweight backend.
+Complexity Tier: Medium. Real risk is not the AI, it is scope creep and demo-stability. 7 days means freeze on day 4, polish + rehearse on days 5-7.
+
+---
+
+[Expected Budget]
+Client Range: $3,500 fixed, expert tier.
+Requested: Accept $3,500 fixed at the stated rate. 7 calendar days, daily standup over Loom or Slack.
+
+---
+
+[Proposal]
+
+Direct answers to your three questions.
+
+1) Riskiest part. The risk is never the AI in a 7-day sprint, it is scope creep. The LLM call works on day 1 with 20 lines of code. What kills the demo is "can we also add X" between day 4 and 7. How I handle it: scope freeze on day 4. Days 5-6 are polish, error handling, and demo-path testing. Day 7 is dress rehearsal of the exact investor walkthrough you will give, with fallback states for every external call (rate limit, timeout, malformed JSON). Investors do not forgive a live demo that breaks. Fallbacks are the deliverable, not an afterthought.
+
+2) Two production apps I have built using an LLM API:
+https://aisai-production-c569.up.railway.app/
+http://37.187.250.96:5000
+Both live today, both call LLM APIs in the request path. Happy to walk through code structure, prompt patterns, and error handling on the kickoff call.
+
+3) Timezone and US Central overlap. Ukraine, UTC+3 (EEST). US Central is UTC-5 (CDT) right now, so I am 8 hours ahead. I will shift for these 7 days to give you 5 hours of solid overlap from 9am to 2pm Central daily (4pm-9pm my time). Async outside that window with under 2hr response time during your working day.
+
+Deliverables: working prototype with one rock-solid demo path, fallback states for every external call, deployed and reachable from the investor laptop, dress-rehearsed before they walk in, recorded backup walkthrough.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Day 1: Kickoff call, scope lock, stack decision (Next.js + Vercel + LLM API by default unless you specify otherwise), wireframes signed off
+Day 2: Backend + LLM integration + happy path of demo flow working end to end
+Day 3: Frontend polish of the demo path + state management + loading + error UI
+Day 4: SCOPE FREEZE. No new features after this. Fallback states for every external call (rate limit, timeout, malformed response)
+Day 5: Polish, copy, visual hierarchy, mobile if needed for demo, accessibility pass
+Day 6: Bug fixes, performance pass, deploy to production URL with custom domain if you have one
+Day 7: Dress rehearsal of the exact investor walkthrough you will give, recording for backup if the live demo goes sideways
+
+---
+
+[Initial Message]
+
+Direct answers to the three screening questions.
+
+1) Riskiest part of building an AI-powered prototype in 7 days. The LLM is not the risk. The LLM call works on day 1 with 20 lines of code. What kills the demo is scope creep between day 4 and day 7, and the second killer is unhandled failure modes during the live walkthrough. I handle both with the same discipline.
+
+Scope freezes on day 4. Days 5 and 6 are polish, error handling, and edge case work. Day 7 is dress rehearsal of the exact investor walkthrough you will give, with fallback states for every external API call I have introduced (LLM rate-limited, response too slow, malformed JSON output, network blip on the conference Wi-Fi). Investors do not forgive a live demo that breaks. The fallback states are the deliverable, not an afterthought. I would rather ship 80% of the planned features with bulletproof fallbacks than 100% of the features with a 10% chance of breaking on stage.
+
+Day 7 also includes a recorded backup walkthrough as a literal fallback, in case the live demo machine has any issue you do not control.
+
+2) Two production apps I have built using an LLM API:
+- https://aisai-production-c569.up.railway.app/
+- http://37.187.250.96:5000
+
+Both are live today, both call LLM APIs in their request path, both have the error handling patterns I described above (timeout, retry on 429/529, structured output validation, fallback UI when the model returns something unparseable). Happy to walk through either on a kickoff call so you see the actual code structure, prompt patterns, and the production hardening I apply.
+
+3) Timezone and US Central overlap. Ukraine, UTC+3 (EEST in summer time). US Central is UTC-5 (CDT) right now, so I am 8 hours ahead of you. I will shift my schedule for the 7 days of this engagement to give you 5 hours of solid synchronous overlap from 9am Central to 2pm Central daily (4pm to 9pm my local time). Outside that window I will be reachable async with under 2-hour response time during your working day. Daily 10-minute standup at 9am Central confirmed.
+
+Deliverables: working prototype with a single rock-solid demo path, fallback states for every external call, deployed and reachable from the investor laptop, dress-rehearsed before they walk in, and a recorded backup walkthrough.
+
+Accept $3,500 fixed at your stated rate. Available to start within 24 hours of contract.
+
+Aleksandr

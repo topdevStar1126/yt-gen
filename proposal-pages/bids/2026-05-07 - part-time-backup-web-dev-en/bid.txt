@@ -1,0 +1,61 @@
+[Project Description]
+Original: Part-time web developer (backup support). 15-20 hrs/week remote contract. Support lead dev + marketing team. Build/update landing pages, web integrations, general support. 24-hour response required. Requirements: 2+ years web dev, HTML/CSS/JS + frameworks (React, Vue), backend + APIs, quick learner, GHL experience, CRM/automation tools, Figma/Canva.
+English: Same.
+Client Name: Unknown
+Client Type: Agency or marketing operation with a lead dev needing backup capacity. GHL mention suggests they run funnels/CRM for clients. Want responsive contract devs.
+Project Type: Part-time hourly backup development. Variable tasks per week.
+Complexity Tier: Variable per ticket. Value is in dependability + speed.
+
+---
+
+[Expected Budget]
+Client Range: Not stated
+Requested: $35-45/hr, 15-20 hrs/week, 24-hour response
+
+---
+
+[Proposal]
+
+Most of what you described is what I do in a normal week. I run two production sites in this stack: bichodata.com.br (Next.js SaaS with backend integrations, auth, dashboards) and beta.voyaju.com (Next.js marketplace with map, booking flow, two-sided onboarding). React, HTML, CSS, JS, REST APIs, webhooks, Stripe, Postgres are all daily tools for me.
+
+Landing pages and web integrations are bread and butter. I will be the kind of backup dev who picks up a ticket, asks two sharp questions, and ships in under a day. The 24-hour response window is normal for me, not a stretch.
+
+On GHL: I know my way around it (campaigns, funnels, automations, webhooks) but I have not lived in your specific account. Day 1 or 2 I would want to sit with your lead dev for 30 minutes to understand how you have things set up before I touch anything. CRM and automation tools generally (HubSpot, n8n, Make, ActiveCampaign) are familiar territory.
+
+Figma for design handoff, Canva for quick marketing graphics. Both fine.
+
+I work as an individual, not through an agency. The code I write is the code I review. Rate is $35-45/hr depending on the task. Timezone is UTC-3, which overlaps US Eastern all day and US Pacific mornings.
+
+Best move: hire me on a small ticket first. We both see if the fit is right before scoping bigger.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Available immediately. Suggest pairing on a first ticket within 24 hours of hire to validate fit and cadence.
+
+---
+
+[Initial Message]
+
+Most of what you described is normal week for me. I run two production sites in this stack:
+
+bichodata.com.br is a Next.js SaaS with auth, dashboards, REST APIs, webhooks, Stripe, Postgres. The kind of landing page + web integration work you described is what I do there daily.
+
+beta.voyaju.com is a Next.js marketplace with map, booking flow, two-sided onboarding. Backend APIs every day.
+
+5+ years in web dev, React and Next.js are my daily stack, HTML/CSS/JavaScript fluent. REST + webhooks + auth flows are bread and butter. 24-hour response is normal for me, not a stretch. Async via Slack, Loom, email, whichever your team prefers.
+
+On GHL: I know my way around it (campaigns, funnels, automations, webhooks) but I have not lived in your specific account. Days 1-2 I would want 30 minutes with your lead dev to walk through the setup before I touch anything. CRM and automation tools generally (HubSpot, ActiveCampaign, n8n, Make) are familiar territory.
+
+Figma for design handoff (Dev Mode is my friend), Canva for quick marketing graphics.
+
+Format: individual freelancer, not agency. The code I write is the code I review.
+
+Available immediately. 15-20 hrs/week as specified, with room to flex up to 30 in a week if you need a burst of capacity. Rate is $35-45/hr depending on task. Timezone UTC-3, overlaps US Eastern all day, US Pacific mornings.
+
+Best move: hire me on a small ticket within 24 hours of accept. We both see if the fit is right before committing to anything bigger.
+
+Aleksandr

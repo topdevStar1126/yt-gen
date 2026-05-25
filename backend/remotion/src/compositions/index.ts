@@ -1,1 +1,0 @@
-export { MainComposition } from './main';

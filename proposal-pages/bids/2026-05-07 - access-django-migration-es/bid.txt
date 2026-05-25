@@ -1,0 +1,67 @@
+[Project Description]
+Original: Migrar sistema de gestión existente en Microsoft Access (.accdb) a aplicación web Django + PostgreSQL. Tres áreas: captura y almacenamiento diario, reportes (bajo demanda y programados), control de acceso basado en roles. Cliente provee .accdb con tablas/formularios/consultas/datos, capturas de los flujos, descripción de roles. Alcance: reconstrucción de lógica de negocio en Django, migración de estructura y datos a PostgreSQL, replicación exacta de reportes (HTML + PDF + CSV), autenticación con roles, UI responsive con Bootstrap. Entregables: código en Git, BD en PostgreSQL, scripts de migración, documentación de despliegue Ubuntu + Gunicorn + Nginx, guía de equivalencia Access → URLs. Criterios: formularios validan correctamente, reportes coinciden exactamente con Access, permisos replican comportamiento original.
+English: Migrate MS Access (.accdb) management system to Django + PostgreSQL web app. Forms, reports, role-based access. Pixel-exact report replication required.
+Client Name: Unknown (LATAM)
+Client Type: PME con sistema Access que creció más allá del archivo local. Brief técnicamente sólido (mencionan Gunicorn + Nginx + Ubuntu + scripts de migración + criterios de aceptación claros). Saben lo que quieren.
+Project Type: Django 5 + PostgreSQL 16 + Bootstrap 5 + WeasyPrint para PDFs + Celery para reportes programados + Gunicorn + Nginx + Ubuntu.
+Complexity Tier: Medium. Bien definido pero laborioso. El riesgo escondido: VBA dentro de los formularios de Access que no aparece en capturas.
+
+---
+
+[Expected Budget]
+Client Range: No mencionado
+Requested: Precio fijo, 6 semanas, $8-14k USD según cantidad de reportes y complejidad del VBA
+
+Milestones:
+- M1 (Semanas 1-2): análisis completo del archivo .accdb (esquema de tablas, queries SQL, eventos VBA en formularios, lógica de reportes), modelado en Django ORM, script de migración de datos Access → PostgreSQL con validación de integridad, autenticación y sistema de permisos por rol (groups + permissions de Django)
+- M2 (Semanas 3-4): todos los formularios principales con validación replicando el comportamiento Access (incluyendo lógica VBA portada como métodos clean() de forms, signals post_save, o services), vistas con Bootstrap 5 responsive, navegación equivalente a las pantallas originales
+- M3 (Semana 5): replicación exacta de los reportes (vistas HTML + PDF via WeasyPrint + exportación CSV directa desde el ORM), reportes programados via Celery o cron con persistencia de configuración, validación de que cada reporte coincide byte a byte con el output de Access para los mismos datos
+- M4 (Semana 6): despliegue documentado en Ubuntu con Gunicorn + Nginx + systemd + SSL Let's Encrypt, guía de equivalencia de URLs vs pantallas Access, tests automatizados contra datos reales, capacitación y entrega
+
+---
+
+[Proposal]
+
+Trabajo bien definido. Stack confirmado: Django + PostgreSQL + Bootstrap + Gunicorn + Nginx en Ubuntu.
+
+La parte que requiere atención especial es la lógica NO visible en las capturas: VBA dentro de los formularios de Access (eventos BeforeUpdate, AfterInsert, validaciones custom). Las capturas muestran pantallas, no el código VBA detrás. Necesito el .accdb desde el Día 1 para abrir en Access y mapear todos los eventos VBA antes de codificar Django. Sin esto, las reglas de negocio quedan ocultas y aparecen después como bugs.
+
+Segundo: los reportes. "Replicación exacta" es viable con WeasyPrint para PDF + templates HTML + CSV directo desde el ORM. Cada reporte se replica como vista Django con su template. Si son más de 20-30 reportes, el tiempo crece.
+
+Tercero: permisos. Django tiene grupos y permisos built-in que mapean limpiamente desde la seguridad de Access. La descripción de roles en el brief alcanza para el M1.
+
+Stack: Django 5 + PostgreSQL 16 + Bootstrap 5 + WeasyPrint + Celery + Gunicorn + Nginx.
+
+Milestones:
+
+- M1 (Semanas 1-2): análisis del .accdb (esquema, VBA, queries), modelado Django, migración de datos, auth + permisos
+- M2 (Semanas 3-4): formularios con validación, lógica VBA portada, vistas Bootstrap responsive
+- M3 (Semana 5): replicación de reportes (HTML, PDF via WeasyPrint, CSV), reportes programados via Celery
+- M4 (Semana 6): despliegue documentado en Ubuntu, guía Access → URLs, tests con datos reales
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Semanas 1-2: M1 - Análisis .accdb, modelado Django, migración de datos, auth + permisos
+Semanas 3-4: M2 - Formularios, lógica VBA portada, vistas Bootstrap
+Semana 5:    M3 - Reportes HTML/PDF/CSV, reportes programados
+Semana 6:    M4 - Despliegue Ubuntu, guía equivalencia, tests, entrega
+
+---
+
+[Initial Message]
+
+Tres puntos antes de cerrar el alcance.
+
+Primero, necesito el archivo .accdb desde el Día 1, no solo las capturas. La razón: las capturas muestran las pantallas pero no el código VBA que vive detrás de los formularios (eventos BeforeUpdate, AfterInsert, validaciones custom). Eso es lógica de negocio crítica que no se ve hasta que se abre el .accdb en Access. Sin el archivo, las reglas quedan ocultas y aparecen como bugs después del lanzamiento. Con el archivo, mapeamos todo el VBA en la Semana 1 y lo portamos como métodos clean() de Django forms, signals, o services.
+
+Segundo, ¿cuántos reportes son en total? Si son menos de 15, 6 semanas alcanzan. Si son 30+, el M3 crece a 2 semanas y el proyecto a 7. La replicación exacta de cada reporte es viable con WeasyPrint para PDF, templates Django para HTML, exportación CSV directa desde el ORM. Cada reporte de Access se convierte en una vista Django con su template propio.
+
+Tercero, ¿hay reportes "programados" hoy en Access (vía AutoExec, macros temporizadas, Outlook scheduling)? Esto cambia cómo se implementa la programación: Celery con beat schedule si son varios, o cron simple si son pocos.
+
+Stack: Django 5 + PostgreSQL 16 + Bootstrap 5 + WeasyPrint para PDFs + Celery para reportes programados + Gunicorn + Nginx en Ubuntu. 6 semanas, 4 milestones.
+
+Aleksandr

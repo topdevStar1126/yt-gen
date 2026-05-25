@@ -1,0 +1,86 @@
+[Project Description]
+Original: VeraTag — digital provenance and authentication platform for physical artworks and editions. Links artworks to NFC tamper-evident tags so collectors, galleries and artists can verify authenticity, ownership and provenance. Explicitly NOT a crypto/NFT project — focus is physical art authentication, ownership infrastructure and artist rights. MVP scope: artist accounts/profiles, artwork registration + metadata, edition management with locked sizes, NFC tag assignment/linking, public verification pages, collector accounts/collections, ownership transfer workflow, gallery inventory, admin dashboard, provenance/audit logging, tamper review states. Web-first MVP, native mobile potentially later.
+English: Physical art provenance + NFC tag authentication platform. Multi-role (artist/collector/gallery/admin), public verification touchpoints, append-only audit log, tamper states. Web app for V1.
+Client Name: Unknown
+Client Type: Technical Founder / CTO. Brief is structured, scoped, uses precise vocabulary ("edition management with locked edition sizes", "tamper review states", "provenance/audit logging"). Pre-empts crypto/NFT suggestion. Asks for tech stack + web vs native recommendation. Sophisticated, knows what they want.
+Project Type: Next.js 14 + PostgreSQL + Prisma + Auth.js + NTAG 424 DNA (SUN/SDM) + Vercel + Cloudflare R2.
+Complexity Tier: Complex. The visible scope (CRUD + dashboards) is manageable. The complexity that defines success is (1) doing NFC right — NTAG 424 DNA with SUN authentication, not a URL redirect; (2) append-only provenance log with no admin edit path; (3) tamper-state machine that doesn't auto-resolve; (4) ownership transfer as legal-grade signed attestation, not a DB update.
+Cultural Context: English-language, US/UK/EU client. Art world is conservative and legally exposed — credibility matters more than novelty.
+
+---
+
+[Expected Budget]
+Client Range: Not declared
+Requested: $42-58k USD fixed over 12 weeks, web app V1 + optional $1,800/mo retainer post-launch
+
+Itemized (included in MVP):
+- Architecture, schema design (artist/artwork/edition/tag/owner/transfer/audit), ADR documentation (incluido)
+- Authentication and role-based access for artist / collector / gallery / admin (incluido)
+- Artist account + artwork registration with metadata (medium, dimensions, provenance notes, COA upload) (incluido)
+- Edition management with cryptographically-locked edition sizes (incluido)
+- NFC tag assignment using NTAG 424 DNA SUN-message verification (not URL redirect) (incluido)
+- Public verification page (SEO-optimised, fast first paint, mobile-first) (incluido)
+- Collector accounts + collections + ownership transfer workflow with dual-signature attestation (incluido)
+- Gallery inventory management (incluido)
+- Admin dashboard with tamper review state machine (incluido)
+- Append-only provenance / audit log with no admin override path (incluido)
+- Email notifications via Resend (transfers, tamper events, verifications) (incluido)
+- One round of security review pre-launch (incluido)
+
+Phase 2 / fora do escopo (priced separately):
+- Native iOS/Android app for collector experience
+- AR / 3D artwork viewer
+- Marketplace / secondary sale support
+- Integration with insurance providers (e.g., Markel, Hiscox)
+- Multi-language UI
+
+Milestones:
+- M1 (Weeks 1-2): Architecture, schema, auth + roles, artist account + artwork registration foundation
+- M2 (Weeks 3-5): Edition management with locked sizes, NTAG 424 DNA SUN integration, tag-issuance workflow, sandbox tag-reader prototype
+- M3 (Weeks 6-8): Public verification page (the moment of truth), collector accounts, ownership transfer with dual-signature attestation
+- M4 (Weeks 9-10): Gallery inventory, admin dashboard, tamper review state machine, append-only provenance log
+- M5 (Weeks 11-12): Security review, end-to-end testing with real NTAG 424 DNA tags, documentation, hand-off
+
+Price rationale: Complex multi-role SaaS with a hardware-cryptography integration. NFC-done-correctly is non-trivial work (NTAG 424 DNA SDM SUN-message verification, key management, server-side AES-CMAC validation). Most bidders will quote this as a generic CRUD app and miss the trust primitives entirely. Pricing reflects the trust infrastructure, not the UI.
+
+---
+
+[Proposal]
+
+Hello,
+
+Most VeraTag-style platforms fail at the same point: they treat the NFC tag as a URL redirect. The tag stores a link, you scan, you land on a verification page. That sounds correct until someone clones the tag — which takes ten seconds with a $30 NFC writer and any blank NTAG 213. The verification page still shows green. The whole trust model collapses. This is the failure mode every art-authentication startup walks into in year one, and it is the part of the build that needs to be decided in week one, not week six.
+
+The right primitive here is NTAG 424 DNA with SDM (Secure Dynamic Messaging). Every scan generates a unique cryptographic SUN message signed by an AES-128 key stored inside the chip itself — the chip's secret never leaves the tag, so a cloned blank tag cannot produce a valid SUN message. The server validates the AES-CMAC server-side. A cloned tag fails verification immediately. This is the only NFC architecture I would recommend for an authentication platform — and it determines everything downstream: how tags are issued, how the public verification page works, how tamper events get reported, and how the audit log records evidence. Three further trust primitives matter as much: append-only provenance log with zero admin-edit paths (admin can add events, never remove or modify them), ownership transfer as a dual-signature attestation between current and new owner (not a server-side DB update), and a tamper state machine that requires manual specialist review to clear — never auto-resolving.
+
+On web vs native for V1, my recommendation is web, unambiguously. The public verification flow is the moment of truth for the brand: a collector at a gallery scans a tag and the response must be instant and frictionless. Asking them to install an app at that moment kills the experience. Modern iOS and Android handle NTAG 424 DNA scans natively — they launch the URL directly into the browser. The verification page itself should be a fast statically-generated Next.js route with the dynamic SUN-message check happening server-side in under 200ms. Artist, collector and gallery dashboards run on the same web app. Native makes sense in Phase 2 for the collector experience (offline collection viewing, push notifications on tamper events, AR placement) but not for V1. Portfolio: bichodata.com.br is a production SaaS I host and operate; beta.voyaju.com is a marketplace I deployed with payments and ownership transfer workflows; and my eventvaultlabs.com work covers Web3-adjacent authentication patterns that translate directly to physical-asset provenance without using a blockchain.
+
+Stack: Next.js 14 (App Router) + Postgres + Prisma + Auth.js with role-based access + NTAG 424 DNA SDM integration + Resend for transactional email + Vercel + Cloudflare R2 for artwork imagery. Twelve weeks, five milestones, $42-58k fixed depending on edition-management complexity and how strict you want the tamper-review workflow. I have eight years operating production SaaS and want to be the person who builds this because the NFC-cryptography piece is where most teams under-estimate. Two questions before architecture: first (blocking), which NFC chip are you committed to? If anything other than NTAG 424 DNA or 424 TT, the architecture changes and the trust model weakens significantly. Second, on ownership transfer, do you want the transfer to require both buyer and seller signed attestations (slower, legally cleaner) or seller-initiated with buyer accept (faster, weaker)? That single decision shapes the entire transfer UX.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Weeks 1-2:  M1 - Architecture, schema, auth + roles, artist account + artwork registration
+Weeks 3-5:  M2 - Edition mgmt, NTAG 424 DNA SUN integration, tag-issuance workflow
+Weeks 6-8:  M3 - Public verification page, collector accounts, ownership transfer
+Weeks 9-10: M4 - Gallery inventory, admin dashboard, tamper review state machine, audit log
+Weeks 11-12: M5 - Security review, end-to-end tag testing, documentation, hand-off
+
+---
+
+[Initial Message]
+
+Three pre-questions before the architecture call.
+
+First, the NFC chip choice. The brief mentions "tamper-evident NFC" but not the part number. This is the most important technical decision in the entire build. NTAG 213/215 store a URL and that is it — anyone with $30 of NFC equipment can clone them in ten seconds and the verification page will still show green. NTAG 424 DNA solves this with SDM: every scan generates a cryptographic SUN message signed by an AES-128 secret inside the chip, validated AES-CMAC on the server, and a cloned blank chip fails verification immediately. The entire trust model depends on this choice. I assume you have already decided on 424 DNA — happy to confirm — but if there is any doubt this is the call to lock down in week one.
+
+Second, ownership transfer mechanics. Two options. (a) Dual-signature: both current and new owner sign attestations, transfer only completes when both signatures arrive within a TTL window. Legally cleaner, slower in UX, harder for someone to forge a transfer. (b) Seller-initiated with buyer accept: seller marks intent, buyer accepts within a window, server records the transfer. Faster, but weaker — a compromised seller account can transfer to an attacker. For art ownership where provenance is the entire point, I recommend (a). Worth aligning on this before M3.
+
+Third, web vs native. Web for V1, no hesitation. The public verification flow needs to work the instant a collector scans a tag in a gallery — they should not be asked to install an app. iOS and Android both launch NTAG 424 DNA scans to browser natively. Artist, collector and gallery dashboards all live on the same Next.js app. Native makes sense in Phase 2 for offline collection viewing, push notifications on tamper events, AR placement — not for V1.
+
+Stack: Next.js 14 + Postgres + Prisma + Auth.js + NTAG 424 DNA SDM + Resend + Vercel + Cloudflare R2. Twelve weeks, five milestones, $42-58k fixed. Eight years operating production SaaS. Available to start within the week.
+
+Aleksandr

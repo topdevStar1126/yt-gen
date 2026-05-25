@@ -1,0 +1,98 @@
+[Project Description]
+Original: Superectory.com (Bahamas business directory) needs keyword-based search + admin dashboard for businesses to manage their own keywords. Backend matching (exact + partial, ranked, paginated, fast), admin keyword CRUD, frontend search bar wiring. Search across keywords + business names + descriptions + categories. PHP/Laravel OR Node.js + MySQL. Bonus: ElasticSearch/Algolia/Meilisearch.
+English: Same.
+Client Name: Superectory.com
+Client Type: Directory platform owner, knows what they want. Brief is detailed and well-organized (sign of serious buyer). "Not a basic website task" filters out cheap LIKE-query bidders. Long-term work possible.
+Project Type: Search infrastructure work. Stack open (PHP/Laravel or Node) + MySQL + dedicated search engine.
+Complexity Tier: Low-Medium. Real value is not over-engineering. Meilisearch + weighted index handles everything they listed for $0 self-hosted or $30/mo managed. The mistake bidders make is rolling LIKE '%keyword%' queries against MySQL and calling it search.
+
+---
+
+[Expected Budget]
+Client Range: Not stated.
+Requested: $3,500-5,500 fixed across 4 milestones over 3-4 weeks. Long-term retainer available at $1,200/month for search tuning + admin tweaks + new ranking experiments.
+
+Milestones (mid-range $4,500):
+- M1 (Week 1): Meilisearch setup (self-hosted on your server or Meilisearch Cloud), schema for business documents (keywords, name, description, category, location), index sync hooks from MySQL → Meilisearch on insert/update/delete via existing Laravel/Node ORM events
+- M2 (Week 2): Admin dashboard keyword CRUD inside existing business admin panel (add/edit/remove, bulk paste, validation against duplicates within the same business)
+- M3 (Week 2-3): Frontend search bar wired to Meilisearch with typo tolerance, exact-match priority, pagination, autocomplete-ready API endpoint, mobile-friendly results layout
+- M4 (Week 3-4): Ranking tuning (keyword exact > name match > description match), SEO improvements (server-rendered result pages with /search/best-conch-in-nassau structure for Google indexing), QA + docs
+
+---
+
+[Proposal]
+
+A note on approach, because most bids get search wrong.
+
+The wrong approach is running LIKE queries against MySQL. That approach does not scale past around 500 businesses, ignores ranking, and has no typo tolerance. The right approach is a dedicated search engine alongside your database.
+
+My recommendation is Meilisearch. Algolia would cost over $100/month at your scale. ElasticSearch is overkill for a directory. Meilisearch is open-source and I host it free on your server, or you use Meilisearch Cloud at $30/month. It handles typos, partial matches, and ranks in under 50ms.
+
+Here is how it fits your spec. I index each business as one document with weighted fields: keywords highest, name second, category third, description baseline. A single query returns ranked results across all four. Exact matches are boosted, partial matches handled, pagination native.
+
+Superectory keeps its current stack and I add Meilisearch alongside MySQL. The index syncs automatically on every business create, update, or delete.
+
+Three things beyond the spec. Search URLs will be SEO-friendly (/search/best-conch-in-nassau) so Google indexes them. The autocomplete endpoint ships on day one. The admin panel gets validation so businesses cannot stuff duplicates or game ranking.
+
+Portfolio: bichodata.com.br runs search and filter on a directory dataset. beta.voyaju.com is a marketplace with search, filter, and map browse. Both are live under my hand over a year.
+
+Budget $3,500-5,500 fixed across 4 milestones over 3-4 weeks.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Week 1:    M1 Meilisearch setup + index schema + MySQL sync hooks
+Week 2:    M2 Admin keyword CRUD inside existing business panel
+Weeks 2-3: M3 Frontend search wired to Meilisearch + typo tolerance + pagination + autocomplete API
+Weeks 3-4: M4 Ranking tuning + SEO result URLs + QA + docs
+
+Long-term: $1,200/month retainer optional for search tuning, ranking experiments, admin tweaks, new features.
+
+---
+
+[Initial Message]
+
+Direct on tech stack first, because most bids on this kind of brief get search wrong from the start.
+
+Do not roll LIKE '%keyword%' queries against MySQL. It does not scale past roughly 500 businesses, ignores ranking by relevance, has no typo tolerance (search "Nassu" misses "Nassau"), and returns inconsistent ordering. Use a dedicated search engine.
+
+My recommendation: Meilisearch. Reasons over the alternatives:
+
+- Algolia is excellent but expensive at your scale. Their pricing model bills per record + per search, so 100k searches/month on 5k businesses lands you around $100/month and goes up from there.
+- ElasticSearch is overkill for a directory. Operational burden (cluster management, memory tuning), and Elastic Cloud starts around $95/month.
+- PostgreSQL full-text search is genuinely good but you said MySQL, so not applicable unless you want to migrate.
+- Meilisearch is open-source, self-hostable for free on your existing server, or managed at $30/month on Meilisearch Cloud. Typo-tolerant by default, partial-match capable, has per-field ranking weights built in, sub-50ms response times at your scale.
+
+How it fits your spec:
+- Index each business as one searchable document with weighted fields: keywords (weight 10), business name (weight 5), category (weight 3), description (weight 1). One query returns ranked results across all four.
+- "Best Conch in Nassau" matches the keyword (high score) even if "Best Conch in Nassau" is not in the business name. Exact matches automatically rank above partial matches.
+- Pagination native to the API.
+- The "100 businesses with same keyword" case just works because results are ranked but all matches return.
+
+Stack: stay on whatever Superectory.com is built with today (Laravel or Node). I do not recommend switching stack for this work. I add Meilisearch alongside your existing MySQL. ORM hooks (Eloquent observers in Laravel, Mongoose middleware in Node) keep the index synced when businesses are created/updated/deleted, so the search index never drifts from the source of truth.
+
+Three things I would build right beyond the spec:
+
+1) SEO-friendly result URLs. Server-rendered pages at /search/best-conch-in-nassau (not just client-side query strings) so Google indexes them. This is a long-tail traffic source most directory platforms miss. Sitemap auto-generated from popular keywords.
+
+2) Autocomplete API endpoint included from day one. Your spec says "support future autocomplete." It is one extra line of Meilisearch config to enable it now. Future-you will thank current-me.
+
+3) Admin keyword validation. No duplicates within the same business, sensible length cap (60 chars), basic profanity/spam check on the keyword input so businesses cannot game search by stuffing irrelevant keywords.
+
+Portfolio:
+- bichodata.com.br: production SaaS with search + filtering across a directory-shaped dataset. Live, mine, hosted under my hand over a year.
+- beta.voyaju.com: two-sided marketplace with search + filter + map browse. Same shape as your business discovery use case.
+- eventvaultlabs.com: Web3-adjacent platform.
+
+All three are production work I built and maintain, not just one-off projects walked away from.
+
+Estimated timeline: 3-4 weeks across 4 milestones (Meilisearch setup → admin keyword CRUD → frontend search wiring → ranking + SEO + QA).
+
+Estimated budget: $3,500-5,500 fixed across the 4 milestones, escrow-released per milestone. Final number lands within range depending on how custom your existing admin panel is (more bespoke = more integration time on M2). Long-term retainer available at $1,200/month if you want me on standby for search tuning, ranking experiments, and new directory features as you grow.
+
+Available to start within 48 hours of contract. Ukraine (UTC+3), full overlap with EU and US East working hours.
+
+Aleksandr

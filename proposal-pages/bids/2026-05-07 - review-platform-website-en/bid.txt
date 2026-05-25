@@ -1,0 +1,63 @@
+[Project Description]
+Original: Brand new review platform website using code only. Copy of similar existing platform but unique version. $2,000 fixed for first payment (site fully functional and delivered), then $500/month for 30 hrs/month ongoing work for 2 years. Previous person failed integrity standards. Excellent English required. Screening: 8 years writing code, SEO understanding (editable content per page, meta data per page, WordPress or plugins acceptable), 2-year commitment.
+English: Same.
+Client Name: Unknown
+Client Type: Founder burned by a previous dev who failed integrity standards. Hard filter on reliability and long-term commitment, not just skills.
+Project Type: Custom review platform build + ongoing maintenance retainer.
+Complexity Tier: Medium. $2k in 1 month is tight but doable with focused scope. The ongoing 30 hrs/month at $500 implies they want a long-term partner, not a contractor.
+
+---
+
+[Expected Budget]
+Client Range: $2,000 fixed for build + $500/month × 30 hrs ongoing
+Requested: Match their range. $2,000 build, $500/month ongoing × 24 months.
+
+---
+
+[Proposal]
+
+Three short answers first.
+
+Yes, 8+ years writing code, mostly in production web apps (Next.js, React, Node, Postgres). I am not the type who ships and disappears, which is what it sounds like you need after the last person.
+
+On SEO, yes. For a review platform the non-negotiables are editable title and meta per page through the CMS, Open Graph tags, schema.org Review markup so Google shows star ratings in results, clean URLs, sitemap + robots.txt, Core Web Vitals tuned. Content has to be editable for non-developers. WordPress works but Next.js + Sanity is faster and easier to maintain. Open to either, happy to discuss on call.
+
+On the 2-year commitment at 30 hours/month, yes, I can commit. Steady part-time work is the kind of long-term relationship I prefer over churn.
+
+For the build itself, $2,000 in 1 month is realistic if scope stays tight. The trick is not getting greedy on features in the first version. Get the core right (categories, reviews with ratings, search, user accounts, admin moderation), launch, then iterate during the ongoing months.
+
+Stack I would recommend: Next.js for the frontend (best-in-class SEO out of the box), Sanity for CMS (editable content per page without code), Postgres for review data, Vercel for hosting. Total infrastructure cost stays under $20/month.
+
+Available immediately. Happy to walk through what platform you are copying so I can scope precisely.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Days 1-3: Discovery (which platform you are copying, feature scope locked, design direction)
+Week 1-2: Data model, Sanity CMS, auth, schema.org review markup
+Week 3: Core flows (browse, review submission, ratings, search, moderation)
+Week 4: Polish, SEO, launch
+Then: $500/month, 30 hrs/month ongoing for 24 months
+
+---
+
+[Initial Message]
+
+Short answers to your three questions.
+
+Yes, 8+ years writing code, most of it in production web apps with Next.js, React, Node, and Postgres. After what you said about the last person, I want to be upfront that the kind of work I do is steady and visible. I share progress in small batches so there are no surprises a month in.
+
+On SEO, yes. For a review platform the non-negotiables are: editable title and meta description per page through the CMS (not hardcoded), Open Graph tags per page for social sharing, schema.org Review markup so Google shows star ratings directly in search results (huge for review sites), clean URLs that match the content structure, sitemap.xml + robots.txt configured properly, and Core Web Vitals tuned for mobile. Content has to be editable for non-developers without redeploys. WordPress can do this with plugins, but Next.js + Sanity is faster, more maintainable long-term, and gives perfect SEO scores out of the box. I am open to either path, but I would recommend the Next.js route.
+
+On the 2-year commitment at 30 hours/month, yes, I can commit. That kind of steady long-term work suits me better than constant new clients.
+
+On the $2,000 build budget for 1 month: realistic if we keep scope tight in the first version. The core (categories, reviews with star ratings, search, user accounts, admin moderation, SEO basics) fits in $2k. Anything fancier (advanced filtering, reputation systems, payment integration, custom analytics) goes into the ongoing months.
+
+Stack I would recommend: Next.js + Sanity + Postgres + Vercel. Infrastructure stays under $20/month.
+
+Available immediately. If you can share which platform you are modeling on, I can scope more precisely on a quick call.
+
+Aleksandr

@@ -1,0 +1,84 @@
+[Project Description]
+Original: Integrate custom SaaS ticketing app with Slack to create, update, close tickets using AI agents. Build custom Slack App as interface between Slack conversational surface (Block Kit) and the ticketing backend API.
+English: Same.
+Client Name: Unknown
+Client Type: SaaS operator with existing ticketing platform, wants conversational layer in Slack driven by AI agents. Likely small team, probably technical founder. Brief is short, suggests they already have a stack picture and want execution.
+Project Type: Slack App (Bolt SDK) + Block Kit + LLM agent + REST integration with existing ticketing API.
+Complexity Tier: Medium. The Slack part is well-trodden. Real complexity sits in three places: agent prompt design (which intent maps to which API call), bidirectional state sync (Slack thread reflects ticket state and vice versa), and OAuth/multi-workspace if they sell this to other teams.
+
+---
+
+[Expected Budget]
+Client Range: Not stated.
+Requested: Discovery call first to confirm scope. Initial estimate $2,500-4,500 fixed over 2-3 weeks for the MVP. Hourly $50/hr alternative if scope is fluid.
+
+Scope assumptions for the MVP quote:
+- Single-workspace install (no public Slack App Directory submission)
+- Slash commands /ticket create, /ticket update, /ticket close, plus shortcut and message action
+- Block Kit modals for ticket creation + inline ticket cards with action buttons
+- Backend webhook from ticketing app posts updates back to the originating Slack thread
+- AI agent on Claude or OpenAI (Anthropic preferred for tool-use reliability) maps natural-language requests to ticketing API calls via a small set of tools
+- Signing secret verification, idempotency on slash command retries, event acknowledgement under 3 seconds
+
+Out of scope for MVP, can be added: public app directory submission, multi-workspace OAuth, billing, audit logging beyond what the ticketing app already records, custom AI tool training.
+
+---
+
+[Proposal]
+
+Three observations on the brief before scope.
+
+First, the 3-second event ack rule is the hidden constraint. Slack rejects interactions that do not respond within 3 seconds. Anything that calls an LLM has to ack first, then do the work in a background job, then update the message via response_url or chat.update. Building this synchronously is the most common failure I see in Slack integrations.
+
+Second, the AI agent layer should use tool-use rather than free-form text parsing. Define a small fixed set of tools (create_ticket, update_status, assign, close_with_reason) and let the model pick. Free-form NL to API parsing breaks under ambiguity and is hard to debug. Tool-use gives you logs you can replay.
+
+Third, bidirectional sync is where this usually grows. Ticket updated outside Slack needs to post back to the originating thread. I store thread_ts and channel against ticket_id at creation, then the backend webhook hits a small endpoint that calls chat.postMessage to that thread.
+
+Stack: Slack Bolt SDK (Node/TypeScript) for HTTP mode (no Socket Mode in production), Block Kit, Anthropic Claude API with tool-use for the agent, Redis for slash-command idempotency and the 3-second ack pattern, your existing ticketing REST API for create/update/close.
+
+MVP: $2,500-4,500 fixed over 2-3 weeks. Discovery call first to confirm scope.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Week 1:
+- Day 1-2: Slack App scaffolding, signing secret verification, slash command registration, /ticket create end-to-end with stubbed API
+- Day 3-4: Wire to your real ticketing API, Block Kit modal for creation, inline ticket card with action buttons
+- Day 5: AI agent integration (Claude tool-use), natural language intent routing
+
+Week 2:
+- Day 6-7: Update + close flows, status change webhook from ticketing app back to Slack thread (chat.update / chat.postMessage)
+- Day 8-9: Error handling, retry logic, idempotency on slash command retries, response_url pattern for long operations
+- Day 10: Staging deploy, internal test pass
+
+Week 3 (buffer):
+- Bug fixes, polish, install docs for your team, hand-off
+
+---
+
+[Initial Message]
+
+Three observations on the brief before I quote.
+
+First, the 3-second event acknowledgement rule is the hidden constraint of every Slack integration. Slack rejects interactions that do not respond within 3 seconds, and anything that calls an LLM cannot respond in 3 seconds. The correct pattern is acknowledge immediately, do the work in a background job, then update the message via response_url or chat.update. Building this synchronously is the most common failure mode I see in Slack integrations and the reason most "AI in Slack" demos work in dev and fail in production. I build it async from day one.
+
+Second, the AI agent layer should use tool-use, not free-form text parsing. Define a small fixed set of tools (create_ticket, update_status, assign, close_with_reason, link_to_existing) and let the model pick which to call and with what arguments. Free-form natural-language-to-API parsing breaks under ambiguity (was that an update or a creation?) and is nearly impossible to debug when it goes wrong. Tool-use gives you structured logs you can replay, deterministic input schemas, and clean rollback when a tool fails validation. Claude tool-use in particular handles this well in production.
+
+Third, bidirectional sync is where this scope usually grows. A ticket updated outside Slack (web UI, email, mobile) needs to post back to the originating Slack thread. The pattern I use: store thread_ts + channel_id + ticket_id mapping at creation, then a webhook from your ticketing app hits a small endpoint that calls chat.postMessage or chat.update against the stored thread. Without this, half your customers will complain that Slack and the ticketing UI show different state.
+
+Stack I would build on: Slack Bolt SDK (Node/TypeScript) in HTTP mode (Socket Mode is fine for dev but I never ship it to production), Block Kit for modals and inline cards, Anthropic Claude API with tool-use for the agent layer, Redis for slash-command idempotency (Slack retries on 5xx and you do not want double tickets) and for the 3-second ack pattern, your existing ticketing REST API for create/update/close.
+
+What I run in production today that maps directly: bichodata.com.br has webhook handlers for Stripe with the same 3-second-ack-then-background-process pattern, deployed under Horizon queue workers. Same shape of problem, different vendor. The Slack 3-second rule and Stripe webhook timeout are essentially the same constraint.
+
+MVP scope: single-workspace install, slash commands plus shortcut and message action, Block Kit modals, AI agent with tool-use, bidirectional sync. $2,500-4,500 fixed over 2-3 weeks. Hourly at $50/hr if you prefer flexible scope.
+
+Two questions before I lock the quote:
+1) Is this a single-workspace internal tool or do you plan to publish it to the Slack App Directory? Public listing adds OAuth flows, app review prep, and 1-2 weeks of work.
+2) Which AI provider do you have an account with already (Anthropic, OpenAI, Bedrock)? Affects which SDK I wire in and rate-limit handling.
+
+Available to start within 24 hours of contract.
+
+Aleksandr

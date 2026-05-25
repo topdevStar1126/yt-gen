@@ -1,0 +1,69 @@
+[Project Description]
+Original: Sistema web completo para digitalización y gestión de documentos con foco en accesibilidad. Subir imágenes o PDFs escaneados, OCR para extraer texto, conversión a audio en español. Funcionalidades: carga de documentos, extracción de texto, conversión a audio, repositorio, búsqueda avanzada por palabras clave, historial, generación de PDFs accesibles (WCAG), gestión de usuarios, UI sencilla intuitiva y responsive. Destinado a municipalidades, colegios, clínicas, estudios contables.
+English: Web system for document digitization with OCR + Spanish TTS + accessible PDFs. Repository, search, history, user management. Target: institutional users (municipalities, schools, clinics).
+Client Name: Unknown (LATAM)
+Client Type: Consultor o empresa vendiendo solución de accesibilidad a sector público/educación/salud. Brief estructurado y socialmente alineado. Saben que la calidad de OCR/TTS define el producto.
+Project Type: Next.js + PostgreSQL FTS + S3 + BullMQ + AWS Textract o Google Document AI para OCR + Azure TTS para audio.
+Complexity Tier: Medium-High. Las partes técnicas son standard, pero (1) calidad OCR define todo lo demás, (2) TTS a escala es costo operativo continuo, (3) PDFs accesibles tagged es trabajo específico, (4) WCAG 2.1 AA en la UI es requisito por la audiencia.
+
+---
+
+[Expected Budget]
+Client Range: No mencionado
+Requested: Precio fijo, 5 semanas, $8-14k USD
+
+Milestones:
+- M1 (Semana 1): modelo de datos (documentos, OCR output, audio, usuarios, historial de procesamiento), auth y roles, infraestructura (S3 o equivalente para archivos, PostgreSQL con FTS español, Redis para BullMQ), integración con AWS Textract o Google Document AI para OCR y Azure TTS para audio
+- M2 (Semanas 2-3): pipeline async de procesamiento (subida → OCR → almacenamiento de texto → TTS por capítulos → audio cacheado), repositorio de documentos con metadatos, búsqueda full-text en español (ts_vector con configuración 'spanish'), historial de procesamiento por usuario
+- M3 (Semana 4): generación de PDFs accesibles tagged según PDF/UA (árbol de estructura + orden de lectura + alt text), gestión completa de usuarios y roles, dashboard con estadísticas básicas
+- M4 (Semana 5): UI WCAG 2.1 AA (navegación por teclado, soporte de lectores de pantalla NVDA/JAWS/VoiceOver, contraste verificado, indicadores de foco, ARIA labels), pruebas reales con lectores de pantalla, deploy en producción, capacitación
+
+---
+
+[Proposal]
+
+Sistema OCR + TTS para accesibilidad tiene tres pilares donde las decisiones tempranas definen la calidad final:
+
+1. Calidad de OCR. Tesseract español rinde ~85-90% en escaneos reales. Mala OCR = mal audio y mala búsqueda. AWS Textract o Google Document AI (~95%+) a ~$0.0015/página. Para accesibilidad, vale la calidad.
+
+2. TTS en español. ElevenLabs es el mejor pero caro a escala. Azure Cognitive Services Spanish tiene buena calidad a precio predecible. Azure como base + ElevenLabs opcional para premium. Cachear el audio por documento.
+
+3. PDFs accesibles. PDF/UA tagged requiere árbol de estructura + orden de lectura + alt text. No es "exportar a PDF". Generación específica con biblioteca o Adobe PDF Services API.
+
+La UI también necesita WCAG 2.1 AA. Para audiencia con discapacidad visual no es opcional, es la razón del producto.
+
+Stack: Next.js + PostgreSQL FTS español + S3 + BullMQ para async (OCR/TTS son lentos, 5-30s por página) + AWS Textract para OCR + Azure TTS.
+
+Milestones:
+
+- M1 (Semana 1): modelo, auth, infraestructura, integraciones OCR y TTS, job queue
+- M2 (Semanas 2-3): pipeline async, repositorio, búsqueda, historial
+- M3 (Semana 4): PDFs accesibles tagged, gestión de usuarios, dashboard
+- M4 (Semana 5): UI WCAG 2.1 AA, pruebas con lectores de pantalla, deploy
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Semana 1:    M1 - Modelo, auth, infraestructura, OCR + TTS integrados
+Semanas 2-3: M2 - Pipeline async OCR/TTS, repositorio, búsqueda
+Semana 4:    M3 - PDFs accesibles, gestión usuarios, dashboard
+Semana 5:    M4 - UI WCAG 2.1 AA, pruebas con lectores de pantalla, deploy
+
+---
+
+[Initial Message]
+
+Tres decisiones antes del M1.
+
+Primera, sobre OCR. Hay tres caminos: (1) Tesseract self-hosted, gratis pero ~85-90% precisión en documentos escaneados reales en español, (2) AWS Textract, ~95%+, costo ~$0.0015 por página, (3) Google Document AI, similar a Textract en precisión y precio. Para audiencia con discapacidad visual, la calidad de OCR define la utilidad del producto: si el OCR transcribe mal, el audio dice cosas equivocadas. Recomiendo opción 2 o 3.
+
+Segunda, sobre TTS. ElevenLabs tiene la voz más natural en español pero cuesta ~$0.20 por 1000 chars (a escala se siente). Azure Cognitive Services tiene voz "Dalia" (México) y "Elvira" (España) muy aceptable a precio predecible (~$4 por 1M chars). Recomiendo Azure como base, con opción premium ElevenLabs activable por usuario o por tipo de documento. Cachear el audio resultante para no regenerar.
+
+Tercera, sobre PDFs accesibles. PDF/UA (estándar de accesibilidad) requiere árbol de estructura, orden de lectura, y alt text en imágenes. No basta con "exportar a PDF" desde HTML. Generación específica con biblioteca (puede ser server-side con ReportLab + tagging manual, o Adobe PDF Services API). Vale alinear si el objetivo es PDF/UA estricto o solo PDF legible por screen reader (menos exigente).
+
+Stack: Next.js + PostgreSQL con full-text search español + S3 para archivos + BullMQ para procesamiento async + AWS Textract para OCR + Azure TTS para audio. UI completa con WCAG 2.1 AA (no opcional para esta audiencia). 5 semanas, 4 milestones, $8-14k USD según calidad de OCR y volumen estimado de TTS.
+
+Aleksandr

@@ -1,0 +1,69 @@
+[Project Description]
+Original: Software propio o intranet a medida para gestión integral de óptica, en dos fases. Fase 1: POS + inventario (control detallado de productos/existencias/movimientos, login con roles, acceso remoto multi-sucursal, base de datos de clientes con historial de compras como punto crítico, integración WhatsApp para mensajes automáticos tipo "pedido listo para retiro"). Similar a Eleventa pero adaptado a óptica + multi-sucursal + remoto. Fase 2 (evaluación posterior): módulo para optómetras con ficha clínica, historial de atenciones, registro de nuevas atenciones.
+English: Custom POS + inventory + customer DB + WhatsApp pickup notifications for optical store. Multi-branch cloud. Phase 2 (later): optometrist clinical records.
+Client Name: Unknown (LATAM, probable México por referencia a Eleventa)
+Client Type: Dueño de óptica con uno o más locales, profesionalizando la gestión. Brief estructurado, mencionan herramienta de referencia (Eleventa) y dejan Fase 2 explícitamente para después.
+Project Type: Laravel + Filament + PostgreSQL + WhatsApp Business API + hosting cloud (VPS o Odoo.sh-equivalente).
+Complexity Tier: Medium. Las partes técnicas están bien delimitadas. Real value es entender la diferencia entre POS local (Eleventa) y cloud multi-sucursal (lo que piden).
+
+---
+
+[Expected Budget]
+Client Range: No mencionado
+Requested: Precio fijo Fase 1 en 6 semanas, $7-12k USD. Fase 2 a presupuestar después con alcance preciso.
+
+Milestones:
+- M1 (Semanas 1-2): modelo de datos multi-sucursal con multi-tenancy por local, login con roles/permisos (vendedor, encargado de local, dueño), infraestructura cloud, WhatsApp Business API submitida para aprobación de Meta (3-7 días)
+- M2 (Semanas 3-4): módulo de inventario completo (productos con variantes de lentes y armaduras, stock por sucursal, movimientos entre sucursales), ventas POS con caja + ticket impreso/electrónico + descuentos + métodos de pago, base de datos de clientes con historial de compras y preferencias
+- M3 (Semana 5): integración WhatsApp para notificaciones automáticas (pedido listo, recordatorios, promociones), panel de administración para dueños con visión consolidada de todas las sucursales, dashboard de ventas básico
+- M4 (Semana 6): testing en escenarios reales, capacitación por papel (vendedor, encargado, dueño) y por sucursal, go-live con soporte presencial vía videollamada los primeros días, documentación
+
+---
+
+[Proposal]
+
+Software de gestión para óptica funciona bien cuando está pensado como SaaS multi-sucursal desde el día 1, no como Eleventa local. Lo que ustedes pidieron (acceso remoto, múltiples locales, base de datos centralizada de clientes, WhatsApp para retiros) ya es eso aunque no lo llamen así. Lo diseño con esa premisa desde el inicio.
+
+Para la Fase 1 propongo Laravel 11 + Filament 3. Filament genera CRUD, permisos y exports automáticamente, lo que comprime mucho el tiempo de admin (que en un POS es 60-70% del trabajo). PostgreSQL con multi-tenancy por sucursal. Acceso remoto cubierto por estar en cloud desde el principio.
+
+Sobre WhatsApp, la integración para mandar "tu pedido está listo" pasa por la WhatsApp Business API. Necesita aprobación de Meta del template y verificación de la cuenta Business (3-7 días). Lo dejo en marcha el día 1 para que esté listo cuando el resto del sistema lo necesite.
+
+Sobre Eleventa, la diferencia clave es que Eleventa es local (en el computador de la tienda) y lo que ustedes piden es cloud (acceso desde cualquier lugar, sucursales sincronizadas). La funcionalidad de POS es la misma idea, pero con sincronización en tiempo real entre locales.
+
+Sobre la Fase 2, respeto que sea para evaluar después. Diseño el modelo de datos de Fase 1 con espacio para que la ficha clínica entre limpio cuando llegue, sin retrabajo.
+
+Stack: Laravel 11 + Filament 3 + PostgreSQL + WhatsApp Business API + hosting cloud.
+
+Milestones Fase 1:
+
+- M1 (Semanas 1-2): modelo multi-sucursal, login con roles, infraestructura cloud, WhatsApp Business submitida
+- M2 (Semanas 3-4): inventario + POS + base de datos de clientes
+- M3 (Semana 5): WhatsApp para notificaciones, panel para dueños, dashboard
+- M4 (Semana 6): testing, capacitación, go-live
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Semanas 1-2: M1 - Modelo multi-sucursal, login, cloud, WhatsApp submitido
+Semanas 3-4: M2 - Inventario + POS + clientes
+Semana 5:    M3 - WhatsApp para notificaciones + panel + dashboard
+Semana 6:    M4 - Testing, capacitación, go-live
+
+---
+
+[Initial Message]
+
+Tres puntos antes del M1.
+
+Primero, sobre Eleventa. Es buena referencia para la funcionalidad de POS (caja, ticket, inventario) pero hay una diferencia importante: Eleventa es local (corre en el computador de la tienda) y lo que ustedes piden con "acceso remoto + multi-sucursal" requiere cloud. Lo diseño desde el inicio como cloud para que el acceso remoto y la sincronización entre locales funcionen de forma natural, no como parche. ¿Cuántas sucursales tienen hoy y a cuántas piensan crecer en 2-3 años? Define la arquitectura de multi-tenancy.
+
+Segundo, sobre WhatsApp. La integración para "tu pedido está listo" se hace vía WhatsApp Business API de Meta. Necesita verificación de la cuenta Business (3-7 días) y aprobación de los templates de mensaje (24-48h por template). Lo submitido el Día 1 para que esté listo en el M3. ¿Tienen ya cuenta WhatsApp Business activa o se crea desde cero? Cambia el cronograma.
+
+Tercero, sobre Fase 2. Respeto que sea para evaluar después. Pero diseño el modelo de datos de Fase 1 dejando espacio para que la ficha clínica (paciente, historial, atenciones, prescripciones) entre limpio cuando se active, sin retrabajo. Eso significa que el modelo de "cliente" del POS se construye desde el inicio como compatible con "paciente" del optómetra.
+
+Stack: Laravel 11 + Filament 3 + PostgreSQL + WhatsApp Business API + cloud (VPS u Odoo.sh). 6 semanas, 4 milestones, $7-12k USD para Fase 1. Disponible para empezar esta semana.
+
+Aleksandr

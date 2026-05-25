@@ -1,0 +1,61 @@
+[Project Description]
+Original: Vibe coding company building specific tools. First project: vehicle + maintenance tracker MVP that needs completion. After that, more projects coming. Looking for someone who can complete the MVP and potentially work on future projects.
+English: Same.
+Client Name: Unknown
+Client Type: Founder operating as a "vibe coder" — AI-native developer mindset. Builds with Claude Code/Cursor as primary IDE. Wants a partner who works the same way, not someone who fights AI tools.
+Project Type: Complete an existing MVP + long-term partnership potential.
+Complexity Tier: Variable per ticket. Filter is workflow fit, not specific tech.
+
+---
+
+[Expected Budget]
+Client Range: Not stated
+Requested: $35-45/hr depending on task, open to fixed-price per milestone or weekly retainer once we have rhythm.
+
+---
+
+[Proposal]
+
+Vibe coding is how I ship every day. Claude Code is my daily IDE. The speed comes from the tool, the judgment is mine. I do not merge code I do not understand and I do not refactor what already works.
+
+Two portfolio pieces that map directly:
+
+bichodata.com.br is a full vibe-coded production app. Built end-to-end with AI-assisted development from data model to deploy. Same workflow you are describing.
+
+beta.voyaju.com is partially vibe-coded. The iCal and Google Calendar integration and the mobile responsive layer specifically were shipped using the same Claude Code workflow. The legacy parts of the project were not.
+
+For your vehicle + maintenance tracker, finishing an MVP is mostly the same shape: read the existing code first, find the half-done flows, ship them one by one in small PRs. That is the pattern Claude Code is best at. I do not over-engineer in flight, do not scope-creep, and do not silently rewrite things that already work.
+
+Available immediately. Open to long-term once we finish this first one. Rate is $35-45/hr depending on the task, or fixed price per milestone if you prefer.
+
+Best move is probably one ticket on the MVP first so we both see if the rhythm works.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Available immediately. Suggest one ticket within 24 hours of hire to validate the rhythm.
+
+---
+
+[Initial Message]
+
+Vibe coding is how I ship every day. Claude Code is my daily IDE and the workflow you describe is the workflow I run. The speed comes from the tool, the judgment is still mine. I do not merge code I have not read line by line.
+
+Two portfolio pieces that map directly to your style:
+
+bichodata.com.br is a full vibe-coded production app. End-to-end with AI-assisted development from data model to deploy. Same workflow.
+
+beta.voyaju.com is partially vibe-coded. Specifically the iCal + Google Calendar integration and the mobile responsive layer were shipped using the Claude Code workflow. The rest of the project predated that.
+
+For your vehicle + maintenance tracker, completing an MVP is mostly the same loop: read the existing code first, identify the half-done flows, ship them one at a time in small PRs that are easy to review and roll back. That is the pattern Claude Code is best at. I do not over-engineer in flight, do not push scope, and do not silently rewrite things that already work.
+
+How I approach a partially-built codebase on day 1: I spend a couple of hours reading before I touch anything. Map the directory structure, the conventions, what is actually finished vs what is stubbed. Then I ship a small visible change in the first 48 hours so we both see the fit early.
+
+Available immediately. Rate is $35-45/hr depending on the task, or fixed price per milestone if you prefer that. Open to long-term once we finish this first one, that is the part of the gig I actually want.
+
+Best move is probably one ticket on the MVP first so we both see if the rhythm works before committing to anything bigger.
+
+Aleksandr

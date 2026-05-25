@@ -1,0 +1,98 @@
+[Project Description]
+Original: Working AI app needs production deployment. Frontend Next.js 14 (7 pages), backend Express (6 endpoints), Anthropic Claude integration. Deliver: deploy both, set up PostgreSQL + Redis, monitoring, security best practices, end-to-end test. Live URLs + monitoring + docs + 1 week post-launch support.
+English: Same.
+Client Name: Unknown
+Client Type: Founder with working app ready to ship. Tight, specific brief. Filter on actual Next.js deploy experience + infrastructure judgment.
+Project Type: Production deployment + ops hardening, no new feature work.
+Complexity Tier: Low. Scope is bounded. Real value is Railway config done right (env vars, build/start commands, health checks), Anthropic API key hygiene, idempotency on Claude calls in production, sensible monitoring before launch.
+
+---
+
+[Expected Budget]
+Client Range: Not stated.
+Requested: $1,200 fixed for 1 week + 1 week post-launch support included. Hourly $50/hr alternative if scope is fluid.
+
+What you get:
+- Day 1-2: Railway projects set up for frontend + backend, Postgres + Redis provisioned, env vars wired, custom domain + SSL
+- Day 3: Anthropic Claude API hardening (key rotation pattern, idempotency on retried calls, retry-on-529 with jitter, rate limit awareness via Anthropic-Ratelimit-* headers, structured logging on every call)
+- Day 4: Monitoring (Sentry for errors + UptimeRobot for endpoint health), structured logs via Logtail/Better Stack, basic dashboards
+- Day 5: Security pass (env var audit, CORS lockdown, rate limiting on Claude-using endpoints, secrets out of git, dependency audit), end-to-end smoke test on production
+- Days 6-7: Documentation (README + runbook), handover walkthrough Loom
+- Week 2: 1 week post-launch support, free fixes for bugs introduced during deployment
+
+---
+
+[Proposal]
+
+Direct answers to your three questions.
+
+1) Next.js deployment. Multiple production Next.js apps under my hand on Railway today: bichodata.com.br + internal projects. App Router + Server Actions + Server Components in production, ISR, middleware. SSL automation, custom domains, env separation across dev/staging/prod.
+
+2) Recommended infra. Railway for both frontend and backend with Railway-managed Postgres + Redis on the same project. One platform, one dashboard, one billing. Git push to deploy, predictable pricing, clean rollback button. I run bichodata.com.br on Railway today with this exact pattern.
+
+Not Vercel for the Express backend. Vercel's serverless fights long-lived Express (cold starts, function timeouts, no persistent connections, weird streaming for Claude responses). Railway runs your Express container as-written.
+
+3) Timeline. 1 week to production + 1 week post-launch support.
+
+What I would harden beyond "make it run":
+- Claude API: idempotency keys on retries, retry-on-429/529 with jitter, watch Anthropic-Ratelimit-* headers, structured log per call with correlation ID + token counts
+- Rate limiting on Claude endpoints (Redis counter) to prevent runaway cost from abusive clients
+- Env var audit: NEXT_PUBLIC_* only for public values, server keys never in client bundle
+- Sentry + UptimeRobot wired before launch
+- End-to-end smoke test on production after deploy
+
+$1,200 fixed, 1 week + 1 week post-launch.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Day 1-2: Railway projects (frontend + backend) + managed Postgres + managed Redis + env vars + custom domain + SSL
+Day 3:   Claude API hardening (idempotency, retry on 429/529 with jitter, rate-limit header awareness, structured logging)
+Day 4:   Monitoring (Sentry + UptimeRobot) + structured logs + basic dashboards
+Day 5:   Security pass (CORS, rate limiting on Claude endpoints, secrets audit, dependency audit) + end-to-end smoke test
+Days 6-7: Documentation + runbook + handover Loom
+Week 2:   Post-launch support (free fixes for deployment-introduced bugs)
+
+Available immediately. Ukraine (UTC+3).
+
+---
+
+[Initial Message]
+
+Direct answers to your three application questions.
+
+1) Next.js deployment experience. Multiple production Next.js apps under my hand today on Railway: bichodata.com.br is a Next.js + Postgres SaaS I host and maintain on Railway. App Router with Server Actions and Server Components in production, ISR for marketing pages, middleware for auth gates, custom domain with automated SSL renewal. Same shape as your app. Other internal projects on the same pattern. I run them, monitor them, restore-test backups monthly, respond when alerts fire.
+
+2) Recommended infrastructure and why. Railway for both frontend and backend, with Railway-managed Postgres and Railway-managed Redis on the same project. Reasoning:
+
+- One platform, one dashboard, one billing. You do not have DevOps capacity to lose to juggling Vercel + Render + Supabase + Upstash. Railway gives you all four in one place.
+- Git push to deploy, predictable pricing (no surprise AWS bill at end of month), managed Postgres + Redis on the same dashboard, env vars and logs in one UI, clean rollback button.
+- I run bichodata.com.br on Railway today with this exact pattern. Same approach maps directly to your stack.
+- Hetzner or DigitalOcean are cheaper long-term at scale, but at your current stage (post-MVP, pre-traction) the operational simplicity of Railway is worth more than the cost savings. We revisit infra if you outgrow Railway pricing, which happens around the point you have real revenue.
+
+What I would NOT recommend:
+- Vercel for your Express backend. Vercel's serverless Node runtime fights long-lived Express apps: cold starts on every invocation, hard function timeouts, no persistent DB connections, weird semantics for streaming Anthropic responses. Railway runs your Express container exactly as you wrote it, no rewrite required.
+- Separate platforms for frontend and backend just to "optimize each." Splitting Vercel for the Next.js + Railway for the Express adds latency between them, doubles your monitoring surface, and complicates env var coordination. One platform is the right call for an app at your stage.
+
+3) Timeline. 1 week to production + 1 week of included post-launch support. 5 working days of deploy + ops hardening + monitoring + security + docs, then a week where I am on call for fixes if anything surfaces.
+
+What I would harden beyond just "make it run":
+
+a) Anthropic Claude API calls in production. Idempotency keys on every Claude request so retries do not double-bill tokens. Retry on 429 (rate limit) and 529 (overloaded) with exponential backoff + jitter, not flat retry that creates thundering-herd patterns. Watch Anthropic-Ratelimit-Requests-Remaining and Anthropic-Ratelimit-Tokens-Remaining response headers to gate ahead of hitting hard limits. Structured log of every Claude call with correlation ID + token counts for debugging cost spikes and latency regressions in production.
+
+b) Rate limiting on Claude-using endpoints. Redis-backed counter per IP or per user to prevent runaway cost from a script kiddie or abusive client burning your Anthropic credits.
+
+c) Env var audit before launch. NEXT_PUBLIC_* prefix only for genuinely public values. Server-only API keys never exposed to the client bundle. Secrets out of git. Different keysets in dev/staging/prod.
+
+d) Monitoring before launch, not after the first incident. Sentry for errors with source maps uploaded so stack traces are readable, UptimeRobot for synthetic checks against your 6 endpoints, structured logs via Logtail or Better Stack so you can query "all Claude calls with latency over 10s" without grep.
+
+e) End-to-end smoke test on production after deploy: hit every endpoint, every Claude flow, verify Sentry catches a synthetic error, verify backup restore actually works.
+
+Pricing: $1,200 fixed for the 5-day deploy + 1 week of included post-launch support. Hourly $50/hr if you prefer flexible scope.
+
+Available immediately. Ukraine (UTC+3), overlaps EU and US East working hours.
+
+Aleksandr

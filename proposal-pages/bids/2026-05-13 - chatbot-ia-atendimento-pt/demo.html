@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Demo · Chatbot IA WhatsApp</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background:
+      radial-gradient(ellipse at top left, #1a3a5c 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, #0d4d3d 0%, transparent 50%),
+      linear-gradient(135deg, #0a1426 0%, #0f2942 50%, #052f24 100%);
+    min-height: 100vh;
+    color: #fff;
+    overflow-x: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(37,211,102,0.08) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(94,170,255,0.06) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .stage {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 36px;
+    max-width: 1100px;
+    width: 100%;
+    align-items: center;
+  }
+
+  /* ============ LEFT: COPY ============ */
+  .copy {
+    padding-right: 0;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    background: rgba(37,211,102,0.12);
+    border: 1px solid rgba(37,211,102,0.3);
+    color: #25d366;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: 18px;
+    backdrop-filter: blur(10px);
+  }
+  .badge .live-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #25d366;
+    box-shadow: 0 0 8px #25d366;
+    animation: pulseLive 2s infinite;
+  }
+  @keyframes pulseLive {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  h1 {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    margin-bottom: 14px;
+    background: linear-gradient(135deg, #ffffff 0%, #b8d4ff 60%, #a3f0c8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .sub {
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: rgba(255,255,255,0.78);
+    margin-bottom: 22px;
+    max-width: 480px;
+  }
+  .scenarios {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .scn {
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+    color: #fff;
+    font-family: inherit;
+  }
+  .scn:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(255,255,255,0.2);
+    transform: translateY(-1px);
+  }
+  .scn.active {
+    background: linear-gradient(135deg, rgba(37,211,102,0.15) 0%, rgba(37,211,102,0.05) 100%);
+    border-color: rgba(37,211,102,0.4);
+    box-shadow: 0 0 0 1px rgba(37,211,102,0.2), 0 8px 24px rgba(37,211,102,0.12);
+  }
+  .scn-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(37,211,102,0.25), rgba(37,211,102,0.1));
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-size: 15px;
+  }
+  .scn-text { flex: 1; min-width: 0; }
+  .scn-title { font-size: 13.5px; font-weight: 700; margin-bottom: 2px; }
+  .scn-desc { font-size: 11.5px; color: rgba(255,255,255,0.55); line-height: 1.35; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 16px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    backdrop-filter: blur(10px);
+  }
+  .stat-val {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #25d366, #a3f0c8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stat-lbl {
+    font-size: 10.5px;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* ============ RIGHT: PHONE ============ */
+  .phone {
+    width: 360px;
+    height: 720px;
+    background: #0a1426;
+    border-radius: 44px;
+    padding: 12px;
+    box-shadow:
+      0 0 0 2px rgba(255,255,255,0.06),
+      0 30px 80px rgba(0,0,0,0.5),
+      0 0 60px rgba(37,211,102,0.15);
+    position: relative;
+    margin: 0 auto;
+  }
+  .phone::before {
+    content: '';
+    position: absolute;
+    top: 22px; left: 50%; transform: translateX(-50%);
+    width: 100px; height: 26px;
+    background: #000;
+    border-radius: 14px;
+    z-index: 10;
+  }
+  .screen {
+    width: 100%; height: 100%;
+    background: #0a1014;
+    border-radius: 32px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* WhatsApp clone */
+  .wa-bar {
+    background: #1f2c34;
+    color: #fff;
+    padding: 50px 14px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .wa-back {
+    color: #fff;
+    font-size: 20px;
+    width: 24px;
+    cursor: pointer;
+    opacity: 0.7;
+  }
+  .wa-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    color: #fff;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .wa-who { flex: 1; min-width: 0; }
+  .wa-name {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #e9edef;
+  }
+  .wa-status {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.55);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .wa-status::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #25d366;
+    box-shadow: 0 0 6px #25d366;
+    animation: pulseLive 1.6s infinite;
+  }
+  .wa-icons {
+    display: flex;
+    gap: 14px;
+    color: rgba(255,255,255,0.7);
+  }
+  .wa-icons svg { width: 18px; height: 18px; }
+
+  .wa-chat {
+    flex: 1;
+    background:
+      linear-gradient(rgba(11,21,28,0.95), rgba(11,21,28,0.95)),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><circle cx='4' cy='4' r='1' fill='%2325d366' opacity='0.05'/></svg>");
+    background-color: #0b151c;
+    overflow-y: auto;
+    padding: 12px 8px 70px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    scrollbar-width: thin;
+  }
+  .wa-chat::-webkit-scrollbar { width: 4px; }
+  .wa-chat::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 2px; }
+
+  .bubble {
+    max-width: 80%;
+    padding: 7px 10px 5px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.38;
+    position: relative;
+    word-wrap: break-word;
+    animation: bubbleIn 0.28s ease;
+  }
+  @keyframes bubbleIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .bubble.bot {
+    background: #1f2c34;
+    color: #e9edef;
+    align-self: flex-start;
+    border-top-left-radius: 2px;
+    margin-left: 6px;
+  }
+  .bubble.bot::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -6px;
+    width: 0; height: 0;
+    border: 6px solid transparent;
+    border-right-color: #1f2c34;
+    border-top: 0;
+  }
+  .bubble.user {
+    background: #005c4b;
+    color: #e9edef;
+    align-self: flex-end;
+    border-top-right-radius: 2px;
+    margin-right: 6px;
+  }
+  .bubble.user::before {
+    content: '';
+    position: absolute;
+    top: 0; right: -6px;
+    width: 0; height: 0;
+    border: 6px solid transparent;
+    border-left-color: #005c4b;
+    border-top: 0;
+  }
+  .bubble .time {
+    font-size: 10px;
+    color: rgba(255,255,255,0.45);
+    margin-left: 8px;
+    float: right;
+    margin-top: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .bubble.user .time::after {
+    content: '✓✓';
+    color: #53bdeb;
+    margin-left: 1px;
+    letter-spacing: -2px;
+  }
+  .bubble.system {
+    align-self: center;
+    background: rgba(31,44,52,0.7);
+    color: rgba(255,255,255,0.65);
+    font-size: 11.5px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    margin: 4px 0;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .bubble .ai-tag {
+    display: inline-block;
+    font-size: 9.5px;
+    background: rgba(37,211,102,0.18);
+    color: #25d366;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .bubble .quick-options {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .qo-btn {
+    background: rgba(37,211,102,0.1);
+    border: 1px solid rgba(37,211,102,0.25);
+    color: #25d366;
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 500;
+    text-align: center;
+    transition: background 0.15s;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .qo-btn:hover {
+    background: rgba(37,211,102,0.18);
+  }
+  .bubble .card {
+    background: #0b151c;
+    border-radius: 6px;
+    padding: 8px;
+    margin: 6px 0 2px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .card-thumb {
+    width: 38px; height: 38px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .card-body { font-size: 12px; }
+  .card-title { font-weight: 700; color: #fff; }
+  .card-sub { color: rgba(255,255,255,0.55); font-size: 11px; }
+
+  /* Typing indicator */
+  .typing {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 10px 12px;
+    background: #1f2c34;
+    align-self: flex-start;
+    border-radius: 8px;
+    border-top-left-radius: 2px;
+    margin-left: 6px;
+    animation: bubbleIn 0.2s ease;
+  }
+  .typing span {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    animation: typingDot 1.2s infinite;
+  }
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingDot {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-4px); opacity: 1; }
+  }
+
+  /* Input bar */
+  .wa-input {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: #1f2c34;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .wa-input-box {
+    flex: 1;
+    background: #2a3942;
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.4);
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+  }
+  .wa-mic {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: #25d366;
+    display: grid;
+    place-items: center;
+    color: #0a1014;
+    flex-shrink: 0;
+  }
+  .wa-mic svg { width: 18px; height: 18px; }
+
+  /* Handoff banner */
+  .handoff-banner {
+    margin: 8px 6px;
+    padding: 10px 12px;
+    background: linear-gradient(135deg, rgba(255,180,0,0.15), rgba(255,180,0,0.05));
+    border: 1px solid rgba(255,180,0,0.3);
+    border-radius: 10px;
+    font-size: 11.5px;
+    color: #ffd166;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: bubbleIn 0.4s ease;
+  }
+  .handoff-banner::before {
+    content: '👤';
+    font-size: 14px;
+  }
+
+  /* ============ FLOATING CONTROLS ============ */
+  .restart-btn {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    z-index: 1000;
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 100px;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    backdrop-filter: blur(20px);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .restart-btn:hover {
+    background: rgba(255,255,255,0.18);
+    transform: translateY(-1px);
+  }
+
+  /* ============ DASHBOARD UNDER PHONE ============ */
+  .meta {
+    margin-top: 18px;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    backdrop-filter: blur(10px);
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .meta-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(37,211,102,0.2), rgba(37,211,102,0.05));
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .meta strong { color: #fff; font-weight: 700; display: block; font-size: 13px; margin-bottom: 2px; }
+
+  @media (max-width: 980px) {
+    .stage { grid-template-columns: 1fr; gap: 24px; }
+    .phone { margin: 0 auto; }
+    h1 { font-size: 30px; }
+    .scenarios { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <!-- ============ LEFT ============ -->
+  <div class="copy">
+    <div class="badge"><span class="live-dot"></span>WhatsApp Business · OpenAI · Typebot</div>
+    <h1>Chatbot que qualifica, agenda e<br>sabe quando passar para humano.</h1>
+    <p class="sub">Quatro cenários reais rodando ao vivo. Toque em um para ver o fluxo. O bot fala dentro de tópicos permitidos. Fora deles, o fluxo controla. Quando o cliente quer pessoa, a equipe é notificada.</p>
+
+    <div class="scenarios">
+      <button class="scn active" data-scn="agenda">
+        <div class="scn-icon">📅</div>
+        <div class="scn-text">
+          <div class="scn-title">Agendamento</div>
+          <div class="scn-desc">Cliente marca horário sem falar com ninguém</div>
+        </div>
+      </button>
+      <button class="scn" data-scn="qualif">
+        <div class="scn-icon">🎯</div>
+        <div class="scn-text">
+          <div class="scn-title">Qualificação de lead</div>
+          <div class="scn-desc">Captura dados e classifica antes da equipe entrar</div>
+        </div>
+      </button>
+      <button class="scn" data-scn="faq">
+        <div class="scn-icon">💬</div>
+        <div class="scn-text">
+          <div class="scn-title">FAQ com IA</div>
+          <div class="scn-desc">GPT responde dentro de tópicos definidos</div>
+        </div>
+      </button>
+      <button class="scn" data-scn="handoff">
+        <div class="scn-icon">👤</div>
+        <div class="scn-text">
+          <div class="scn-title">Handoff humano</div>
+          <div class="scn-desc">Bot detecta intenção e chama a equipe</div>
+        </div>
+      </button>
+    </div>
+
+    <div class="stats">
+      <div>
+        <div class="stat-val">24/7</div>
+        <div class="stat-lbl">Atendimento</div>
+      </div>
+      <div>
+        <div class="stat-val">~3s</div>
+        <div class="stat-lbl">Resposta média</div>
+      </div>
+      <div>
+        <div class="stat-val">70-80%</div>
+        <div class="stat-lbl">Automatizado</div>
+      </div>
+    </div>
+
+    <div class="meta">
+      <div class="meta-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#25d366" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </div>
+      <div>
+        <strong>WhatsApp Business API oficial (Meta)</strong>
+        Templates pré-aprovados, multi-dispositivo, compliance Meta.
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ RIGHT: PHONE ============ -->
+  <div class="phone">
+    <div class="screen">
+      <div class="wa-bar">
+        <div class="wa-back">‹</div>
+        <div class="wa-avatar">AC</div>
+        <div class="wa-who">
+          <div class="wa-name">Atendimento Clínica</div>
+          <div class="wa-status">online · responde em 3s</div>
+        </div>
+        <div class="wa-icons">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+      </div>
+      <div class="wa-chat" id="chat"></div>
+      <div class="wa-input">
+        <div class="wa-input-box" id="inputBox">Digite uma mensagem</div>
+        <div class="wa-mic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="restart-btn" id="restart">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+  Reiniciar demo
+</button>
+
+<script>
+const $ = (q, c = document) => c.querySelector(q);
+const $$ = (q, c = document) => Array.from(c.querySelectorAll(q));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const now = () => {
+  const d = new Date();
+  return d.getHours().toString().padStart(2, '0') + ':' + d.getMinutes().toString().padStart(2, '0');
+};
+
+const scenarios = {
+  agenda: [
+    { from: 'system', text: '13 de maio, 14:32' },
+    { from: 'user', text: 'oi, queria marcar uma consulta' },
+    { typing: 1200 },
+    { from: 'bot', text: 'Olá! 👋 Sou a assistente virtual da Clínica.<br>Posso te ajudar a agendar agora mesmo.<br>Qual especialidade você procura?', tag: true },
+    { typing: 800 },
+    { from: 'user', text: 'cardiologia' },
+    { typing: 1100 },
+    { from: 'bot', text: 'Cardiologia tem 2 profissionais disponíveis esta semana:', tag: true, options: [
+      'Dr. Pedro Almeida · qua 15h',
+      'Dra. Júlia Mendes · qui 9h30',
+      'Outros horários'
+    ]},
+    { typing: 700 },
+    { from: 'user', text: 'qua 15h' },
+    { typing: 1300 },
+    { from: 'bot', text: '✓ Pré-reservado: <strong>Dr. Pedro Almeida</strong> · qua 15/05 às 15h.<br>Para confirmar, me passa seu nome completo?', tag: true },
+    { typing: 700 },
+    { from: 'user', text: 'Marina Souza Pereira' },
+    { typing: 1100 },
+    { from: 'bot', text: 'Convênio ou particular, Marina?', tag: true, options: ['Unimed', 'SulAmérica', 'Particular'] },
+    { typing: 700 },
+    { from: 'user', text: 'Unimed' },
+    { typing: 1500 },
+    { from: 'bot', text: '✓ Agendamento confirmado.<br><br><strong>Dr. Pedro Almeida</strong><br>Quarta, 15/05 · 15h00<br>Convênio: Unimed<br><br>Você vai receber lembrete 24h e 2h antes. 💚', tag: true },
+    { from: 'system', text: 'Evento criado no Google Calendar · CRM atualizado' }
+  ],
+
+  qualif: [
+    { from: 'system', text: 'Lead novo · veio do anúncio Instagram' },
+    { from: 'user', text: 'oi! vi o anúncio da consultoria' },
+    { typing: 1100 },
+    { from: 'bot', text: 'Olá! Que bom que veio. 🌱<br>Sou a Vera, assistente virtual da consultoria.<br>Para entender o seu momento, posso te fazer 3 perguntinhas rápidas?', tag: true, options: ['Pode sim', 'Prefiro falar com alguém'] },
+    { typing: 700 },
+    { from: 'user', text: 'pode sim' },
+    { typing: 1000 },
+    { from: 'bot', text: '<strong>1/3</strong> Sua empresa fatura quanto por mês, aproximadamente?', tag: true, options: ['Até R$ 50k', 'R$ 50k a R$ 200k', 'Acima de R$ 200k'] },
+    { typing: 700 },
+    { from: 'user', text: 'R$ 50k a R$ 200k' },
+    { typing: 900 },
+    { from: 'bot', text: '<strong>2/3</strong> Quantas pessoas no time hoje?', tag: true, options: ['1 a 5', '6 a 15', 'Mais de 15'] },
+    { typing: 700 },
+    { from: 'user', text: '6 a 15' },
+    { typing: 900 },
+    { from: 'bot', text: '<strong>3/3</strong> Qual o maior gargalo agora?', tag: true, options: ['Captação', 'Conversão', 'Operação', 'Outro'] },
+    { typing: 700 },
+    { from: 'user', text: 'Conversão' },
+    { typing: 1400 },
+    { from: 'bot', text: 'Perfeito, Marina! 🎯<br>Seu perfil é compatível com o programa <strong>Crescimento Acelerado</strong>.<br><br>Vou agendar uma conversa com nossa equipe de estratégia. Qual o melhor horário esta semana?', tag: true, options: ['Manhã (9h-12h)', 'Tarde (14h-17h)', 'Me ligue agora'] },
+    { from: 'system', text: 'Lead classificado: A · enviado para CRM · etiqueta "Conversão"' }
+  ],
+
+  faq: [
+    { from: 'system', text: '13 de maio, 09:15' },
+    { from: 'user', text: 'vcs atendem aos sábados?' },
+    { typing: 1200 },
+    { from: 'bot', text: 'Sim, atendemos de segunda a sábado.<br>Sábado: 9h às 13h (consultas eletivas).<br>Posso agendar para você? 🗓️', tag: true },
+    { typing: 700 },
+    { from: 'user', text: 'qual o endereço?' },
+    { typing: 1100 },
+    { from: 'bot', text: 'Estamos na <strong>Av. Paulista, 1842 · cj 504</strong>, próximo ao metrô Consolação.<br><br>Tem estacionamento conveniado no prédio (R$ 12/3h).', tag: true },
+    { typing: 700 },
+    { from: 'user', text: 'aceitam unimed?' },
+    { typing: 1200 },
+    { from: 'bot', text: 'Sim, aceitamos Unimed, SulAmérica, Bradesco Saúde e Amil.<br>Para particular, temos preço diferenciado.<br><br>Quer que eu já reserve um horário?', tag: true, options: ['Quero agendar', 'Quero saber preços', 'Outra pergunta'] },
+    { typing: 700 },
+    { from: 'user', text: 'qual o preço da consulta particular?' },
+    { typing: 1300 },
+    { from: 'bot', text: 'Consulta particular: <strong>R$ 280</strong> (60 min).<br>Retorno em até 30 dias: incluído.<br>Pacote 4 sessões: R$ 980 (R$ 245/sessão).', tag: true, options: ['Quero agendar particular', 'Tirar mais dúvidas'] },
+    { from: 'system', text: 'IA respondeu dentro de FAQ aprovada · dados puxados do CRM em tempo real' }
+  ],
+
+  handoff: [
+    { from: 'system', text: '13 de maio, 16:48' },
+    { from: 'user', text: 'oi' },
+    { typing: 1000 },
+    { from: 'bot', text: 'Olá! 👋 Sou a assistente virtual.<br>Como posso te ajudar?', tag: true, options: ['Agendar', 'Tirar dúvida', 'Falar com atendente'] },
+    { typing: 700 },
+    { from: 'user', text: 'meu cartão foi cobrado errado mês passado, tô muito brava' },
+    { typing: 1400 },
+    { from: 'bot', text: 'Sinto muito por isso, Marina.<br>Esse tipo de situação eu prefiro passar direto para uma pessoa do time financeiro, para que ela veja seu caso com atenção.<br><br>Vou chamar agora. 🙏', tag: true },
+    { handoff: true },
+    { typing: 2400 },
+    { from: 'system', text: 'Mariana (Financeiro) entrou na conversa' },
+    { from: 'bot', text: 'Oi Marina, aqui é a Mariana do financeiro. Já estou olhando seu histórico. Me dá 1 minutinho que volto com a posição.', human: true }
+  ]
+};
+
+let activeRun = 0;
+
+async function runScenario(key) {
+  const myRun = ++activeRun;
+  const chat = $('#chat');
+  chat.innerHTML = '';
+
+  const script = scenarios[key];
+  for (const step of script) {
+    if (myRun !== activeRun) return;
+
+    if (step.typing) {
+      await typing(step.typing, myRun);
+      continue;
+    }
+
+    if (step.handoff) {
+      const b = document.createElement('div');
+      b.className = 'handoff-banner';
+      b.innerHTML = 'Bot detectou: tom emocional + assunto financeiro → handoff para equipe';
+      chat.appendChild(b);
+      scrollDown();
+      await sleep(400);
+      continue;
+    }
+
+    if (step.from === 'system') {
+      const b = document.createElement('div');
+      b.className = 'bubble system';
+      b.textContent = step.text;
+      chat.appendChild(b);
+      scrollDown();
+      await sleep(500);
+      continue;
+    }
+
+    const b = document.createElement('div');
+    b.className = 'bubble ' + step.from;
+    let html = '';
+    if (step.from === 'bot' && step.tag) html += '<div class="ai-tag">' + (step.human ? '👤 Mariana · humano' : '🤖 IA · Typebot + GPT') + '</div>';
+    if (step.human) {
+      b.classList.remove('bot');
+      b.classList.add('bot');
+      // recolor for human
+      b.style.background = '#0d3a30';
+      const beforeStyle = document.createElement('style');
+    }
+    html += step.text + '<span class="time">' + now() + '</span>';
+    if (step.options) {
+      html += '<div class="quick-options">';
+      step.options.forEach(o => html += '<button class="qo-btn">' + o + '</button>');
+      html += '</div>';
+    }
+    b.innerHTML = html;
+    chat.appendChild(b);
+    scrollDown();
+    await sleep(step.from === 'user' ? 380 : 600);
+  }
+}
+
+function scrollDown() {
+  const chat = $('#chat');
+  chat.scrollTop = chat.scrollHeight;
+}
+
+async function typing(dur, myRun) {
+  const chat = $('#chat');
+  const t = document.createElement('div');
+  t.className = 'typing';
+  t.innerHTML = '<span></span><span></span><span></span>';
+  chat.appendChild(t);
+  scrollDown();
+  await sleep(dur);
+  if (myRun === activeRun) t.remove();
+}
+
+$$('.scn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $$('.scn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    runScenario(btn.dataset.scn);
+  });
+});
+
+$('#restart').addEventListener('click', () => {
+  const active = $('.scn.active');
+  runScenario(active ? active.dataset.scn : 'agenda');
+});
+
+// initial
+runScenario('agenda');
+</script>
+</body>
+</html>

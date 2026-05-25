@@ -1,0 +1,72 @@
+[Project Description]
+Original: Refazer completamente site atual em HTML + sistema PHP que deve ser mantido e integrado à nova estrutura. Modernizar design, melhorar UX, otimizar performance especialmente para redes sociais (Open Graph + botões de compartilhamento). Integrar ferramenta de agendamento de contato. Profissional com expertise em desenvolvimento web, garantir compatibilidade com PHP existente, entregar site responsivo de alta qualidade.
+English: Modernize existing HTML + PHP site frontend while keeping PHP backend untouched. Open Graph + share buttons, scheduling tool, responsive, performance.
+Client Name: Unknown (Brasil)
+Client Type: Empresário com site funcional mas datado. Pragmático: quer mantém o que funciona (PHP) e renovar só o visual + extras de marketing. Brief estruturado.
+Project Type: HTML5 + CSS moderno + JS mínimo + PHP existente intocado + Calendly embed + Cloudflare CDN + WebP.
+Complexity Tier: Low-Medium. Trabalho bem definido. A complexidade está em integrar o novo visual aos templates PHP sem quebrar a lógica existente.
+
+---
+
+[Expected Budget]
+Client Range: Não mencionado
+Requested: Preço fixo, 4 semanas, R$5-9k
+
+Milestones:
+- M1 (Semana 1): auditoria do PHP atual (estrutura de templates, dependências, pontos de integração, problemas de performance), design da nova UI alinhado ao branding, estrutura de templates modernizada mantendo a saída de dados igual à atual
+- M2 (Semanas 2-3): implementação completa das páginas com HTML5 + CSS moderno + JS mínimo (Tailwind ou Grid/Flexbox vanilla conforme estilo desejado), Open Graph dinâmico por página (título, descrição, imagem expostos via variáveis PHP), botões de compartilhamento nativos para WhatsApp + LinkedIn + X + Facebook (sem libs pesadas), integração de Calendly ou Cal.com para agendamento (recomendo Calendly para velocidade)
+- M3 (Semana 4): otimização de performance (Cloudflare como CDN, conversão automática para WebP, cache headers corretos, lazy loading de imagens), meta Lighthouse 90+ em mobile, testes em devices reais, deploy no servidor existente sem downtime
+
+---
+
+[Proposal]
+
+Refazer site mantendo o PHP existente é o caminho certo. Reescrever tudo é mais caro e o sistema PHP já funciona. Modernizo o frontend dentro da estrutura atual, sem tocar na lógica de negócio.
+
+Como vou executar:
+
+1. Auditoria do PHP atual no Dia 1 (estrutura, templates, dependências, pontos de integração). Não toco no que está funcionando, só substituo a camada visual.
+
+2. Frontend novo: HTML5 + CSS moderno + JS mínimo. Templates PHP existentes recebem o novo layout, mantendo a saída de dados igual.
+
+3. Open Graph + redes sociais: meta tags dinâmicas por página (variáveis PHP para título, descrição, imagem), botões de share nativos sem libs pesadas. LinkedIn, WhatsApp, Twitter, Facebook mostram prévia bonita do conteúdo.
+
+4. Agendamento: Calendly ou Cal.com embeddados. Calendly é padrão de mercado, configuração rápida. Cal.com é open source se quiserem self-hosted. Recomendo Calendly para velocidade.
+
+5. Performance: Cloudflare CDN, conversão automática para WebP, cache headers, lazy loading. Meta: Lighthouse 90+ em mobile.
+
+Stack: HTML5 + CSS moderno + JS mínimo + PHP existente intocado + Calendly + Cloudflare.
+
+Milestones:
+
+- M1 (Semana 1): auditoria do PHP, design, templates modernizados
+- M2 (Semanas 2-3): páginas completas, Open Graph + share, agendamento
+- M3 (Semana 4): performance Cloudflare/WebP, Lighthouse 90+, deploy
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Semana 1:    M1 - Auditoria PHP, design, templates modernizados
+Semanas 2-3: M2 - Páginas, Open Graph + share, agendamento Calendly
+Semana 4:    M3 - Performance, Lighthouse 90+, deploy
+
+---
+
+[Initial Message]
+
+Três pontos antes do M1.
+
+Primeiro, sobre o PHP existente. Posso receber acesso ao código no Dia 1 (FTP/SSH/Git, o que preferirem) para a auditoria? Vou mapear a estrutura de templates, dependências, pontos de integração e problemas de performance atuais antes de tocar em qualquer coisa. Não reescrevo o que funciona, só substituo a camada visual.
+
+Segundo, sobre design. Têm Figma, manual de marca, ou referências de sites que admiram? Se sim, aplico direto. Se não, parte do M1 inclui uma sessão curta de discovery visual + uma proposta de design para vocês aprovarem antes de eu codar.
+
+Terceiro, sobre agendamento. Calendly é o mais usado, configura em 10 minutos, embed direto no site, sincroniza com Google Calendar/Outlook. Cal.com é alternativa open source que self-hosted dá controle total mas requer manutenção. Para velocidade e zero burocracia, recomendo Calendly. Plano gratuito cobre se for até 1 link de agendamento; planos pagos a partir de US$12/mês liberam múltiplos links e team scheduling.
+
+Stack: HTML5 + CSS moderno (Tailwind ou Grid/Flexbox vanilla conforme estilo) + JavaScript mínimo + PHP intocado + Calendly embed + Cloudflare como CDN + WebP automático. 4 semanas, 3 milestones, R$5-9k.
+
+Disponível para começar esta semana.
+
+Aleksandr

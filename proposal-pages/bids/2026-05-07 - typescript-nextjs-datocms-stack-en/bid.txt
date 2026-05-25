@@ -1,0 +1,55 @@
+[Project Description]
+Original: Developer role. Required: TypeScript (84% of code, non-negotiable), Next.js App Router + React, GraphQL (querying + codegen), SCSS, DatoCMS, PostgreSQL + Drizzle ORM, pnpm + monorepo tooling, Git / GitHub Flow. Nice to have: Vercel, Docker for local dev, Neon serverless Postgres, Typesense, Zod, Three.js, i18n / next-intl, TanStack Query / Zustand.
+English: Same.
+Client Name: Unknown
+Client Type: Modern agency or product team. The mention of "84% TypeScript" + GraphQL codegen + Drizzle + pnpm monorepo signals senior team with strong opinions.
+Project Type: Long-term developer role.
+Complexity Tier: Variable per task. Filter is stack fluency.
+
+---
+
+[Expected Budget]
+Client Range: Not stated
+Requested: $40-50/hr depending on task. Open to retainer once we have rhythm.
+
+---
+
+[Proposal]
+
+Your stack overlaps almost exactly with what I work in every day. Two production sites that show it: bichodata.com.br is Next.js App Router + React + TypeScript strict on top of Postgres, with SCSS where global styles still made sense. beta.voyaju.com is the same shape, a marketplace with map and booking, set up as a pnpm workspaces monorepo.
+
+TypeScript strict with no any is non-negotiable on my side too. App Router with Server Components and Server Actions is my daily setup. I use graphql-codegen for type-safe queries, which sounds like what you mean by GraphQL with codegen. SCSS I am comfortable with — I prefer Tailwind for greenfield but I will not fight a project that already lives in SCSS.
+
+I should be honest about two things. On Drizzle, I am stronger on Prisma. The concepts are the same, so productive in Drizzle within a day or two, but not years of it. On DatoCMS, same kind of note: I have shipped a lot of Sanity and Payload (same headless CMS pattern), would pick up DatoCMS in week 1.
+
+The nice-to-haves I am strong on: Vercel daily, Docker for local dev, Zod for validation, TanStack Query for client-heavy bits, next-intl for i18n. Three.js and Typesense I have only touched in side projects, would flag before committing if either is core.
+
+Rate $40-50/hr depending on the task. Available within 24 hours. Timezone UTC-3, overlaps US Eastern all day, US Pacific mornings.
+
+Best move is a small ticket first so we both see if the fit works.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Available immediately. Suggest a small ticket within 24 hours to validate fit.
+
+---
+
+[Initial Message]
+
+Your stack overlaps almost exactly with what I work in every day. Two production sites that show it: bichodata.com.br is Next.js App Router + React + TypeScript strict, with Postgres underneath and SCSS where global styles still made sense. beta.voyaju.com is the same shape, a marketplace with map and booking, organized as a pnpm workspaces monorepo.
+
+TypeScript strict with no any is non-negotiable on my side too. App Router with Server Components and Server Actions is my daily setup. I use graphql-codegen for type-safe queries, which sounds like what you mean by GraphQL with codegen. SCSS I am comfortable with — I prefer Tailwind for greenfield work but I will not fight a project that already lives in SCSS.
+
+I have to be honest about two things. On Drizzle, I am stronger on Prisma. The concepts are the same, so I would expect to be productive in Drizzle within a day or two, but it would not be fair to say I have shipped years of Drizzle. On DatoCMS, same kind of note. I have shipped a lot of Sanity and Payload CMS, which is the same headless CMS pattern — DatoCMS specifically I would pick up in week 1.
+
+The nice-to-haves I am strong on: Vercel deployments daily, Docker for local dev, Zod for validation, TanStack Query for client-heavy bits, next-intl for i18n. Three.js and Typesense I have only touched in side projects, not in production. If either is core to the role I would flag that before committing.
+
+Rate is $40-50/hr depending on the task. Available within 24 hours of hire. Timezone UTC-3, overlaps US Eastern all day and US Pacific in the morning.
+
+Best move is probably a small ticket first so we both see if the fit works in practice.
+
+Aleksandr

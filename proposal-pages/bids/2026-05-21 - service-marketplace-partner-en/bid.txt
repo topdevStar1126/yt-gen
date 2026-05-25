@@ -1,0 +1,88 @@
+[Project Description]
+Original: Service marketplace (web + app). Owner of multiple companies, no time or skills to build/manage. Wants close partner. Fixed price OR % of revenue. Ambitious, hard-working, long-game partner sought.
+English: Same.
+Client Name: Unknown
+Client Type: Multi-company owner looking for a long-term technical partner, not a one-off freelancer. The "% of revenue" option signals tech-cofounder-shape relationship. Brief is intentionally short to filter for replies that engage with the partnership framing rather than the spec.
+Project Type: Two-sided service marketplace, scope TBD after discovery.
+Complexity Tier: Medium-High depending on category. Service marketplaces have all the standard pieces (auth, listings, search, booking, payments, reviews, two-sided messaging) plus specific verticals add complexity (insurance, KYC, scheduling, real-time dispatch).
+
+---
+
+[Expected Budget]
+Client Range: Not stated, fixed or revenue share offered.
+Requested: Discovery call first, no quote without category + market clarity.
+
+After discovery, two structures available:
+1) Fixed price MVP $15,000-25,000 over 10-14 weeks + monthly retainer $2,000-3,500 for ongoing development and ops.
+2) Reduced fixed + revenue share: $8,000-12,000 fixed MVP + 5-10% revenue share for 24 months (capped). Only relevant if there are real grounds to expect revenue inside 6 months.
+
+Five questions before quoting:
+1) What service category? On-demand (cleaning, handyman), professional services (consultants, lawyers), trades (plumbing, electrical), wellness, etc. Drives everything.
+2) Geography and target market? Affects payment gateway choice, KYC requirements, language, currency.
+3) Existing customers/revenue, or pre-launch? Changes risk profile and which structure makes sense.
+4) Pricing model on the marketplace: commission %, subscription, lead-gen, hybrid?
+5) Other companies you operate: do any of them feed this marketplace (existing provider base, existing demand)?
+
+---
+
+[Proposal]
+
+Your brief is short on purpose. Replies that miss the partner framing and pitch a generic spec are what you are filtering out. So before scope, what I bring to the partner side.
+
+Operational reality. beta.voyaju.com is a two-sided marketplace I built and run in production. Provider profiles, search, booking with availability, two-sided messaging, Stripe Connect split payments, dispute handling. bichodata.com.br is a production SaaS I host on Hetzner with daily encrypted backups restore-tested monthly, monitoring, incident response. Both live under my hand over a year. What makes the long game work is running marketplaces in production, not just shipping the MVP.
+
+Long-game alignment. I am not the cheapest bid you will get. I am the one still reachable in month 8 when there are 200 providers and the support load needs structure.
+
+Structure. Open to both fixed and revenue share, honest about which makes sense when. Revenue share looks attractive on paper and burns both sides when revenue takes 18 months instead of 6. Default is fixed MVP + monthly retainer for ops, with optional revenue-share kicker on a real growth milestone (you hit X providers or Y MRR). Cleaner alignment.
+
+Stack: Next.js + Postgres + Prisma + Stripe Connect + Tailwind + shadcn/ui for web, React Native (Expo) for V2 app, Hetzner + Cloudflare WAF. All production-shipped on the marketplace I run.
+
+5 qualifying questions in the Initial Message. Discovery call before quoting.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Discovery call (45 minutes) → engagement structure proposal + fixed price + milestone plan within 48 hours.
+
+Typical service marketplace MVP: 10-14 weeks, 6-7 milestones. App V2 separate engagement after MVP traction.
+
+---
+
+[Initial Message]
+
+Your brief is short on purpose. Replies that miss the partner framing and pitch you a generic 50-page spec are the ones you are filtering out. So before I ask any scope questions, what I actually bring to the partner side.
+
+Operational reality. beta.voyaju.com is a two-sided marketplace I built and run in production. Same shape as a service marketplace: provider profiles, search and filtering, booking flow with availability and time-bound state, two-sided messaging, Stripe Connect for split payments, ownership and dispute handling. bichodata.com.br is a production SaaS I host on Hetzner with daily encrypted backups restore-tested monthly, monitoring on, incident response when alerts fire. Both have been live under my hand for over a year, no surprise outages.
+
+The skill that makes long-game marketplace work is not shipping the MVP, it is running the marketplace after launch when there are 200 providers, payment disputes happen weekly, support tickets pile up, and a feature you shipped 3 months ago needs to evolve. I have done that work. Most freelancers have not.
+
+Long-game alignment. I am not the cheapest bid you will get. I am the one still reachable in month 8 when the platform needs structure. The retainer model is how I work because partner work is a relationship, not a project.
+
+On structure (fixed vs revenue share). I am open to both, but I will be honest about which makes sense when.
+
+- Fixed price MVP + monthly retainer is the default. Predictable for both sides. $15,000-25,000 MVP over 10-14 weeks + $2,000-3,500/month retainer for ongoing dev + ops.
+
+- Revenue share looks attractive on paper and often burns both sides when revenue takes 18 months instead of 6. I would only do pure revenue share if you have existing provider base + existing demand from your other companies that feeds this marketplace from day one (i.e. there is real grounds for revenue inside 6 months, not "if we build it they will come"). Otherwise the math punishes the technical partner.
+
+- Hybrid I default to: lower fixed MVP ($8,000-12,000) + smaller monthly retainer + revenue-share kicker that triggers at a real growth milestone (e.g. 5% of revenue after you cross 100 active providers or $20k MRR). Cleaner alignment, less rope to hang both of us with.
+
+Five questions before I can engage with the scope:
+
+1) What service category? On-demand services (cleaning, handyman, deliveries), professional services (consultants, lawyers, accountants), trades (plumbing, electrical, HVAC), wellness/beauty, education/tutoring, other. The category drives architecture, payment model, KYC requirements, scheduling complexity, dispute handling.
+
+2) Geography and market. Country, languages, currencies. Affects payment gateway choice (Stripe global, Asaas/Pagar.me Brazil, Mercado Pago LatAm), KYC vendor selection, regulatory requirements.
+
+3) Existing customers/revenue or pre-launch? You mentioned multiple companies. Are any of them existing customer-acquisition channels for this marketplace (providers already on your books, demand from existing audience)? Changes everything about risk profile and which engagement structure makes sense.
+
+4) Marketplace pricing model. Commission % on each transaction, subscription from providers, lead-gen fee per qualified intro, freemium with paid tiers, hybrid? Defines the payment integration scope.
+
+5) App scope. Web-first MVP with mobile-responsive design, then native app in V2 (my recommendation)? Or are you set on shipping web + native app simultaneously? The first path is faster to market and cheaper. The second is more expensive and slower but matters if your category is heavily mobile-driven (food delivery, on-demand transportation).
+
+Stack I would build on (production-shipped on the marketplace I run today): Next.js 15 + TypeScript + PostgreSQL 16 + Prisma + Stripe Connect + Tailwind + shadcn/ui + Filament-style admin for ops + React Native (Expo) for V2 app + Hetzner deploy + Cloudflare WAF.
+
+Available for a discovery call within 48 hours of your reply. Ukraine (UTC+3), overlaps EU and US East working hours.
+
+Aleksandr

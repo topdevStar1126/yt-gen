@@ -1,0 +1,81 @@
+[Project Description]
+Original: Long-term takeover of existing white-label crypto exchange platform. Stack PHP/MySQL/HTML/CSS/JS/jQuery. Hosting, deployment, maintenance, new features, security, performance, support. $2,500/month retainer + initial mods paid separately. Crypto/fintech experience preferred.
+English: Same.
+Client Name: Unknown
+Client Type: Operator of existing platform, wants offload of full technical responsibility. Has internal devs as backup. Long-term relationship, not freelancer-for-task. Wants reliability over hourly speed.
+Project Type: PHP/LAMP maintenance + ops + ongoing dev.
+Complexity Tier: Medium. Stack is standard. Real risk is custodial-vs-non-custodial scope (hot wallet exposure changes everything) and unknown code quality of inherited platform.
+
+---
+
+[Expected Budget]
+Client Range: $2,500/month retainer stated. Initial mods separate.
+Requested: Accept $2,500/month retainer for ongoing maintenance + hosting management + security updates. Initial modifications quoted per-task at $50/hour or fixed price per spec.
+
+Hosting setup proposed:
+- Hetzner dedicated or VPS depending on traffic (CX31 or AX41-NVMe baseline)
+- Cloudflare in front for WAF, DDoS, and rate limiting
+- Daily encrypted DB backups to offsite S3-compatible storage (Backblaze B2 or Wasabi)
+- UptimeRobot + custom Healthchecks.io for critical endpoints
+- fail2ban, automatic security updates, SSH key only, no root login
+- Staging environment mirrored from production for safe testing of mods
+
+Monthly retainer covers: hosting management, security patching, dependency updates, bug fixes under 2hr each, monitoring, incident response, monthly health report.
+
+---
+
+[Proposal]
+
+What you are buying with a maintenance retainer is not coding capacity. AI gives everyone coding capacity now. What you are buying is the person who gets the alert at 2am, knows which CVE actually matters for your stack, and has rolled enough production deploys to not break the platform on a Friday.
+
+That is what I do today. I operate three production platforms end to end. eventvaultlabs.com is a Web3-adjacent platform on PHP/MySQL with API integrations, I run the Linux box, I roll the deploys, I patch when a dependency CVE drops. bichodata.com.br is a production SaaS on Hetzner that I host, monitor, back up daily to offsite encrypted storage, and answer incidents on. beta.voyaju.com is a marketplace I deployed and maintain with live payment integrations. All three have been running under my hand for over a year. Uptime tracked, backups restore-tested monthly, no surprise outages.
+
+Crypto and fintech experience. Honest. Web3-adjacent (eventvaultlabs.com) and financial transaction systems (BichoData, voyaju Stripe Connect). I have not operated a custodial exchange with hot wallets. If your platform is non-custodial or routing-only the work matches. If it holds user funds in hot wallets, that is a risk and rate conversation I want before contract.
+
+Availability. Long-term, 30-40 hours/month inside the retainer. Higher hours during initial modifications.
+
+$2,500/month accepted. Initial mods at $50/hr or fixed per task.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Week 1:    Codebase audit + infrastructure handover + access to all systems
+Week 2:    Staging environment setup + backup verification + monitoring deployed
+Week 3:    First-pass security review (auth, SQL injection, XSS, secrets in code, file permissions)
+Week 4:    Initial modifications begin (paid separately, scoped per task)
+Ongoing:   $2,500/month retainer for hosting, security, maintenance, bug fixes, monitoring
+
+---
+
+[Initial Message]
+
+A maintenance retainer is not a coding contract. AI gives everyone coding capacity now. What you are actually paying for is the person who gets the alert at 2am, knows which CVE matters for your stack and which is noise, and has rolled enough production deploys to not break the platform on a Friday afternoon. That is the work the retainer covers. The relationship is hard to find and worth it when you find it.
+
+That work is what I do every week today.
+
+I operate three production platforms end to end right now. Not built and walked away from. Live, monitored, under my hand.
+
+eventvaultlabs.com is a Web3-adjacent platform on PHP/MySQL with API integrations. I own the Linux server. I roll the deploys. I patch when a dependency CVE drops. I am the one who responds when monitoring fires. Running smoothly under my management for over a year.
+
+bichodata.com.br is a production SaaS on Hetzner. Same model. I host it, run daily encrypted backups to offsite storage, restore-test those backups monthly so I know they actually work (most backup setups never get restore-tested and silently fail), renew SSL automatically, and respond to incidents when alerts fire. Over a year of clean uptime.
+
+beta.voyaju.com is a marketplace I deployed and maintain with live payment integrations. Same accountability.
+
+This is the work pattern, not a CV bullet list.
+
+Crypto and fintech experience. Honest here because it matters. I have worked on Web3-adjacent platforms (eventvaultlabs.com) and on financial transaction systems (BichoData payment flows, voyaju Stripe Connect escrow). I have not operated a fully custodial exchange holding user funds in hot wallets. For a non-custodial or routing-only platform the work matches my background directly. For a custodial exchange with hot wallets, that is a security boundary and rate conversation I want before contract, not after. Most candidates will overclaim this in their bids. I prefer you know the line up front because it protects both of us.
+
+Availability. Long-term partnership confirmed. 30-40 hours/month covered by the retainer. Higher hours during the first 2-3 months while initial modifications are implemented. No competing long-term retainers.
+
+Hosting and support setup. Hetzner with Cloudflare WAF in front, daily encrypted DB backups to Backblaze B2 with monthly restore tests, fail2ban, SSH key only with no root login, automatic security patches, staging environment mirrored from production for safe testing, UptimeRobot plus Healthchecks.io for endpoint monitoring, monthly health report delivered to you. I can migrate from your current host or keep it depending on what the audit shows.
+
+Maintenance and security cadence. CVE patches within 48 hours of disclosure. Monthly dependency audits. Annual pentest if budget allows. All changes go to staging first, production deploys only after your sign-off. Incident runbook documented and shared with your team. Quarterly architecture review.
+
+$2,500/month accepted as stated. Initial modifications at $50/hour or fixed price per spec, whichever you prefer.
+
+Available within 24 hours of contract.
+
+Aleksandr

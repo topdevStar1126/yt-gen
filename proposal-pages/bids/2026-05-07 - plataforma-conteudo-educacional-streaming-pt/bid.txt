@@ -1,0 +1,69 @@
+[Project Description]
+Original: Plataforma de conteúdo educacional com assinatura anual/bienal. Streaming-style UI, gerenciamento de usuários e perfis, módulo de assinatura com pagamentos, biblioteca de conteúdo, busca e filtragem. Adaptada para cursos avançados vendidos à parte no futuro. Backend, frontend, bancos de dados, integração de pagamentos.
+English: Educational streaming-style platform with annual/biennial subscription. Content library, search, future support for one-off premium courses.
+Client Name: Unknown (Brasil)
+Client Type: Empreendedor educacional ou marca de cursos lançando plataforma própria estilo Hotmart/Eduzz mas com identidade própria. Brief sólido, mencionam estilo streaming (sinal de que querem UX moderno).
+Project Type: Next.js + Postgres + Stripe + Mux + Sanity + Vercel. Stack moderno para streaming educacional.
+Complexity Tier: Medium-High. As partes técnicas são padrão. A diferença está em (1) infraestrutura de vídeo bem feita, (2) modelo de dados pensado pra suportar assinatura + cursos avulsos desde o início, (3) UX de descoberta estilo Netflix que prende o usuário.
+
+---
+
+[Expected Budget]
+Client Range: Não mencionado
+Requested: R$25-40k fixo em 7 semanas
+
+Milestones:
+- M1 (Semanas 1-2): modelo de dados completo (usuários, perfis, cursos, módulos, lições, progresso de visualização, assinaturas, compras avulsas para o modelo futuro), auth com perfis, Stripe configurado para assinatura anual + bienal + Customer Portal
+- M2 (Semanas 3-4): biblioteca de conteúdo com player Mux (streaming adaptativo, URLs assinadas, thumbnails auto-gerados), UX streaming (carrosséis Netflix-style, hero banner rotativo, "continue assistindo", "minha lista", progress bar por curso), busca em português via PostgreSQL FTS, filtros por categoria/nível/duração
+- M3 (Semanas 5-6): fluxo completo de assinatura (signup com plano, Customer Portal para gerenciar/cancelar/atualizar cartão), estrutura para cursos avulsos pronta no modelo de dados (não ativada na UI ainda, mas pronta para o lançamento futuro), webhooks Stripe com idempotência
+- M4 (Semana 7): admin de conteúdo via Sanity (equipe cadastra cursos/aulas/thumbnails sem código), capacitação da equipe, deploy em produção
+
+---
+
+[Proposal]
+
+Plataforma educacional estilo streaming é trabalho que conheço bem. A diferença entre "site com vídeos" e "plataforma que prende o usuário pagando por anos" está em três coisas: infraestrutura de vídeo, modelo de dados pensado pra escalar, e UX de descoberta de conteúdo.
+
+Para vídeo, recomendo Mux ou Cloudflare Stream. Streaming adaptativo (qualidade ajusta à conexão), thumbnails auto-gerados, URLs assinadas pra impedir hotlinking, opção de DRM se quiserem. Self-hosted MP4s não funciona em escala, vira reclamação no primeiro mês.
+
+Sobre o modelo de dados, é importante desenhar desde o início pra suportar tanto assinatura (acesso ao acervo) quanto cursos avulsos premium. Se ficar pra "depois", o retrabalho é grande. Modelo isso no M1.
+
+Sobre UX de streaming, é onde a maioria das plataformas educacionais peca. Carrossel Netflix-style com hero banner, "continue assistindo", "minha lista", progress bar por curso. Transforma "biblioteca de vídeos" em "experiência viciante".
+
+Stack: Next.js (App Router) + TypeScript + Postgres com Prisma + Stripe para assinaturas + Customer Portal + Mux para vídeo + Sanity para admin + Vercel.
+
+Milestones:
+
+- M1 (Semanas 1-2): modelo de dados, auth com perfis, Stripe configurado
+- M2 (Semanas 3-4): biblioteca com Mux, UX streaming, busca e filtros
+- M3 (Semanas 5-6): assinatura completa, estrutura para cursos avulsos pronta
+- M4 (Semana 7): admin via Sanity, capacitação, deploy
+
+Estimativa: 7 semanas, R$25-40k.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Semanas 1-2: M1 - Modelo de dados, auth, Stripe
+Semanas 3-4: M2 - Biblioteca Mux, UX streaming, busca
+Semanas 5-6: M3 - Assinatura + estrutura para cursos avulsos
+Semana 7:    M4 - Admin Sanity, capacitação, deploy
+
+---
+
+[Initial Message]
+
+Três pontos antes do M1.
+
+Primeiro, sobre vídeo. Mux ou Cloudflare Stream são o caminho certo. Streaming adaptativo, thumbnails auto-gerados, URLs assinadas para prevenir hotlinking, DRM opcional. O custo de Mux é cerca de R$0,40 por hora-vídeo armazenada e R$0,15 por mil minutos assistidos. Pra plataforma educacional com 100 horas de conteúdo e 1000 usuários ativos, fica em R$300-500/mês de infra de vídeo. Vale a pena por longe vs self-hosted que quebra em escala.
+
+Segundo, sobre o modelo de cursos avulsos no futuro. Vocês mencionaram que querem vender alguns cursos avançados à parte. Preciso saber: vai ser modelo de "compra avulsa do curso" (paga uma vez, acesso para sempre) ou "upgrade temporário" (X meses de acesso)? Cada um modelo diferente no banco. Eu construo o suporte no M1 mas precisa dessa definição.
+
+Terceiro, sobre admin de conteúdo. Vocês têm equipe interna que vai cadastrar cursos, ou planejam terceirizar essa parte? Define a interface admin. Pra equipe interna, Sanity Studio funciona muito bem (drag-drop de vídeos, edição visual). Pra terceirização, talvez compense fazer um admin mais blindado com permissões granulares.
+
+Stack: Next.js (App Router) + TypeScript + Postgres com Prisma + Stripe para assinaturas anuais/bienais com Customer Portal + Mux para vídeo + Sanity para admin + Vercel. 7 semanas, 4 milestones, R$25-40k.
+
+Aleksandr

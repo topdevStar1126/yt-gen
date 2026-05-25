@@ -1,0 +1,75 @@
+[Project Description]
+Original: Integrate Stripe and PayPal payment gateways into existing website. Secure and seamless payment options at checkout. Set up API connections, handle transaction processing, ensure smooth UX, conduct thorough testing for functionality and security. Describe experience with similar integrations + proficient platforms.
+English: Same.
+Client Name: Unknown
+Client Type: Site owner who needs payment integration. Stack not mentioned. Could be any platform.
+Project Type: Stripe + PayPal integration in existing site. Webhook handling, idempotency, test mode validation, production cutover.
+Complexity Tier: Low-Medium. The integration patterns are standard. Real complexity depends on stack and whether one-time or subscriptions.
+
+---
+
+[Expected Budget]
+Client Range: Not stated
+Requested: $400-1,200 fixed depending on stack + scope (one-time vs subscriptions)
+
+---
+
+[Proposal]
+
+Stripe + PayPal integration is well-defined work. The right path depends on three things:
+
+1. Your stack. WooCommerce/WordPress has plugins that get 90% there. Shopify is built-in for Stripe + has PayPal as native app. Custom PHP, Next.js, or any framework: direct API integration with hosted checkouts. The shape is completely different per stack, so I'd need to confirm before final scope.
+
+2. Hosted Checkout vs custom. Stripe Checkout (hosted) and PayPal Smart Buttons handle PCI compliance and edge cases for you. Stripe Elements gives full UX control but requires more careful implementation. I recommend hosted unless brand demands custom checkout.
+
+3. Webhook idempotency. The #1 thing that breaks payment integrations is processing the same webhook twice (double charge). I add idempotency keys + processed-event tracking from day one.
+
+How I approach this:
+
+- Hosted checkout for both unless specific UX reason
+- Webhook endpoints with idempotency, retry handling, signature verification (Stripe-Signature, PayPal cert verification)
+- Test mode end-to-end: success, declined card, network timeout, refund, dispute, partial refund
+- Production cutover with Sentry monitoring on webhook errors
+
+What I need from you: read access to the codebase, confirmation of stack, Stripe + PayPal account ownership (you create accounts, I connect them via API keys you provide).
+
+Experience: integrated Stripe Checkout + Subscriptions on multiple Next.js + Postgres SaaS projects, PayPal Smart Buttons + Subscriptions on e-commerce, webhook idempotency on Stripe Connect for marketplace flows.
+
+Pricing: $400-1,200 fixed depending on stack and whether subscriptions are needed alongside one-time payments.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Days 1-2: Stack confirmation, API account setup, basic flow scaffolding
+Days 3-5: Stripe + PayPal hosted checkout integration, webhook endpoints, idempotency
+Days 6-7: Test mode end-to-end, edge case handling, production cutover with monitoring
+
+---
+
+[Initial Message]
+
+Before I scope this properly, one question that defines everything: what stack is your website on? The integration is completely different per platform:
+
+- WordPress/WooCommerce: plugin-based, 90% out of the box, ~$400-600 to configure and verify
+- Shopify: Stripe is built-in, PayPal is a native app, mostly config
+- Custom PHP / Next.js / Node / Rails / Django: direct API integration, ~$600-1,200
+- Webflow / Squarespace / Wix: limited, may need a redirect to Stripe Checkout
+
+How I approach the integration regardless of stack:
+
+1. Hosted checkout for both Stripe (Stripe Checkout) and PayPal (Smart Buttons) unless your brand demands a custom checkout UX. Hosted handles PCI compliance, 3D Secure, fraud screening, and dozens of edge cases automatically.
+
+2. Webhook endpoints with idempotency. The #1 thing that breaks payment integrations is the same webhook firing twice (double charge). I add idempotency keys + a processed-events table + Stripe-Signature/PayPal cert verification from day one.
+
+3. Test mode end-to-end before production: success, declined card, network timeout, refund, dispute, partial refund. Stripe has test cards for each scenario, PayPal has sandbox. I run all paths.
+
+4. Production cutover with Sentry monitoring on webhook errors so any failure is caught instantly.
+
+Experience: Stripe Checkout + Subscriptions on multiple Next.js SaaS projects, PayPal Smart Buttons + Subscriptions, webhook idempotency on Stripe Connect for marketplace flows.
+
+Available immediately. Send me the stack and I'll confirm scope and price within hours.
+
+Aleksandr

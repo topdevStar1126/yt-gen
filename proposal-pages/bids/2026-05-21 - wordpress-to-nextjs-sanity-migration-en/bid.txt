@@ -1,0 +1,82 @@
+[Project Description]
+Original: Migrate WordPress marketing site to Next.js + TypeScript + Tailwind + shadcn/ui + Sanity CMS. 35 unique page templates. Database: Events, Blog posts, Jobs, Press releases, Whitepapers. EN/DE localization. Whitepaper gating, 3 Hubspot form integrations, cookie banner, sales viewer tracking, GTM + GA + Search Console, LinkedIn tracking. 1:1 design + content + SEO meta transfer. AI-assisted migration with high attention to detail.
+English: Same.
+Client Name: Unknown
+Client Type: Marketing-led B2B (35 templates + whitepapers + Hubspot + LinkedIn tracking signals mid-market B2B SaaS or enterprise services). Wants someone who uses AI well, not "explores AI." 1:1 transfer is the hard constraint.
+Project Type: Next.js + Sanity + scripted WP migration + i18n + Hubspot + tracking stack.
+Complexity Tier: Medium-High. 35 templates is real scope. Real time-sink is scripted content migration with images/redirects/meta-parity preservation, not the page builds.
+
+---
+
+[Expected Budget]
+Client Range: Not stated.
+Requested: €9,000-13,000 fixed across 5-6 milestones over 5-7 weeks. Hourly €50/hr if you prefer flexible scope.
+
+Milestones (mid-range €11,000):
+- M1 (Week 1): Sanity schema for all 5 content types (Events, Blog, Jobs, Press, Whitepapers) with EN/DE locale support via next-intl. Design tokens extracted from WP site. Component library scaffold in shadcn/ui.
+- M2 (Weeks 2-3): 35 page templates built in Next.js App Router. Pixel-parity with current WP site. SEO meta + structured data + canonical preserved per template.
+- M3 (Week 4): Scripted content migration from WordPress REST API to Sanity. Includes media library migration to Sanity assets (preserving alt text, dimensions), 301 redirect map from sitemap.xml, image lazy loading via next/image.
+- M4 (Week 5): Hubspot Forms API integration (3 forms), whitepaper gating (form submission → token → signed PDF download), cookie consent banner with GTM gated behind consent, GA4 + Search Console + LinkedIn pixel.
+- M5 (Week 5-6): SEO audit pass (Lighthouse 95+ mobile, structured data validator passes, all 301 redirects verified, meta tag parity verified per template), end-to-end QA EN + DE.
+- M6 (Week 6-7): Deploy to Vercel + Sanity Studio access for your team + hand-off docs + Loom training session.
+
+---
+
+[Proposal]
+
+Three observations on what makes a WP to Next.js migration ship 1:1.
+
+First, content migration must be scripted. 35 templates by hand is slow and adds typos. WP REST API dumps posts and pages as JSON. I write a Sanity import script mapping WP fields to your schema, transforming shortcodes to portable text, migrating media with alt + dimensions preserved. Re-runnable when content drifts mid-migration.
+
+Second, SEO continuity is the silent killer. Every old WP URL must 301 to the new equivalent or organic traffic drops 30-60% in 2 weeks. I generate the redirect map from your sitemap.xml, verify every URL resolves with 301, monitor Search Console after launch. Meta, canonical, og:image, JSON-LD preserved per template.
+
+Third, cookie consent must gate GTM. GDPR requires GA4 and LinkedIn pixel to fire only after consent. Pattern: Cookiebot or custom CMP signals consent via dataLayer, GTM tags fire conditionally. Get this wrong and you have a regulatory problem regardless of how the site looks.
+
+Stack: Next.js 15 + TS + Tailwind + shadcn/ui + Sanity + next-intl + Hubspot Forms + Vercel.
+
+AI workflow, honest. I use Claude Code daily. CLAUDE.md per repo, subagent runs for repeating template work (35 templates is exactly that), every diff reviewed before commit. "Quick AI migration" is real if the human knows the failure modes (hallucinated shortcodes, AI routes missing redirects, plausible-but-wrong meta). I do.
+
+€9-13k fixed, 5-7 weeks, 6 milestones.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Week 1:    M1 Sanity schema (5 content types) + i18n + design tokens + shadcn/ui scaffold
+Weeks 2-3: M2 35 page templates built with pixel-parity + meta + structured data
+Week 4:    M3 Scripted WP migration (content + media + 301 redirect map)
+Week 5:    M4 Hubspot forms + whitepaper gating + GDPR cookie + GTM/GA4/LinkedIn
+Weeks 5-6: M5 SEO audit (Lighthouse 95+, redirect verification, meta parity check)
+Weeks 6-7: M6 Deploy on Vercel + Sanity training + handover docs
+
+---
+
+[Initial Message]
+
+Three observations on what makes a WP-to-Next.js migration ship at 1:1 fidelity, beyond looking right in dev.
+
+First, content migration must be scripted, not manual. 35 templates by hand is slow and introduces typos. The right path: WordPress REST API (built into every WP install) dumps your posts and pages as JSON. I write a Sanity import script that maps WP fields field-by-field to your Sanity schema, transforms WP shortcodes into Sanity portable text blocks, migrates your media library to Sanity assets while preserving alt text, captions, and original dimensions. The script is reproducible, diff-able, and re-runnable if content changes during the migration window (which it always does). Manual migration of 35 templates is where this kind of project bleeds budget and introduces silent content drift.
+
+Second, SEO continuity is the silent killer of WP migrations. Every old WordPress URL must 301-redirect to the new equivalent or organic traffic drops 30-60% in the two weeks after launch and your team has to explain it to leadership. The pattern I use: parse the existing sitemap.xml, generate a redirect map (Next.js redirects in next.config.js or middleware redirects depending on volume), verify every URL resolves with a 301 to the correct new path, monitor Search Console for crawl errors in the week after launch. Meta titles, descriptions, canonical tags, og:image, and JSON-LD structured data are preserved per template not regenerated by an AI that hallucinates plausible titles.
+
+Third, cookie consent must gate GTM. EU GDPR requires GA4 and LinkedIn pixel to fire only after consent is given. The standard pattern: Cookiebot or a custom CMP signals consent state to GTM via dataLayer events, GTM tags fire conditionally on that signal. Get this wrong and you have a regulatory problem regardless of how good the site looks. I have shipped this pattern before. The cookie banner UX is also a conversion lever, so I default to the "accept all + clear reject option" pattern that EU regulators currently accept and that does not tank consent rates.
+
+Stack confirmed exactly as you proposed: Next.js 15 (App Router) + TypeScript strict + Tailwind + shadcn/ui + Sanity CMS + next-intl for EN/DE + Hubspot Forms API (v3) + Vercel deployment. shadcn/ui components composed with your design tokens (extracted from the current WP site so the result matches 1:1).
+
+AI workflow, honest, since you mentioned it as a criterion. I use Claude Code as my primary development tool every working day. CLAUDE.md authored per repo to constrain agent output. Subagent runs for repeating template work (35 templates is exactly the kind of work AI accelerates well when constrained properly). Every AI-generated diff reviewed by me before commit. "Quick migration via AI" is real if the human running it knows the failure modes: hallucinated WP shortcode mappings, AI-generated routes missing redirects, mocked content tests that pass against real WP data they would fail against, plausible-but-wrong meta tag values. I have shipped enough Claude Code work to know what to watch for.
+
+Operational reality I run today: I host and maintain Next.js + Sanity production sites under my hand for over a year, daily encrypted backups restore-tested monthly. Same operational discipline applied to your migration handover.
+
+Five clarifying questions before contract:
+
+1) Sitemap.xml of current WordPress site, can you share it now or after contract? Needed for the redirect map planning in M1.
+2) Hubspot forms: which 3 forms, what fields each, which Hubspot lists or workflows get triggered on submission?
+3) "Sales viewer" tracking tool, which vendor (Vector, Albacross, Leadfeeder, RB2B)? Affects script tag placement and consent integration.
+4) Multilingual: are EN and DE pages 1:1 mirrors, or are some pages locale-specific (e.g., German-only press releases)?
+5) Whitepaper gating: form-then-PDF on the same page, or form submission emails the PDF link? Different UX, different security implications.
+
+Pricing: €9,000-13,000 fixed across 6 milestones over 5-7 weeks, escrow-released per milestone. Hourly €50/hour if you prefer flexible scope. Available to start within 48 hours of contract.
+
+Aleksandr

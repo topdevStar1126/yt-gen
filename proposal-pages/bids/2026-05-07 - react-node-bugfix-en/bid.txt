@@ -1,0 +1,51 @@
+[Project Description]
+Original: Experienced full-stack developer to fix issues in React + Node application. Project exists. Tasks: React frontend bugs + UI issues, Node/Express backend errors, API integration + response handling, form submission + state management, database/API connection, performance + debugging, console errors + deployment. Small $30 task, more work for the right dev.
+English: Same.
+Client Name: Unknown
+Client Type: Founder/operator with a live React + Node app needing maintenance dev. Small test budget ($30) to filter for someone who actually delivers.
+Project Type: One-off bug fix as paid trial, ongoing if rhythm works.
+Complexity Tier: Variable per ticket. Real filter is speed + integrity, not scope.
+
+---
+
+[Expected Budget]
+Client Range: $30 fixed for first task
+Requested: $30 for the first task. Ongoing rate $35-45/hr depending on the type of fix.
+
+---
+
+[Proposal]
+
+Bug-fixing on existing codebases is normal week work for me. On beta.voyaju.com I shipped fixes in three areas that map closely to what you described:
+
+Calendar sync. iCal + Google Calendar integration had subtle bugs: timezone drift on recurring events, race conditions when availability updated faster than the sync job ran, deleted events not propagating to booking state. Read logs, reproduce locally, fix without breaking the happy path.
+
+Mobile responsive layer. Map-heavy marketplaces are tricky on mobile. Touch targets too small, swipe gestures fighting the map drag, layout breaking when the keyboard opens. Shipped responsive fixes (breakpoints, viewport meta, mobile component variants).
+
+Frontend state + API response handling. Most bugs look like this in practice: Server Action returns an unexpected error shape, React state goes stale because a query was not invalidated, a form silently swallows a Zod error. I catch those with Zod schemas + TanStack Query invalidation + console.error guards.
+
+For your $30 task: happy to take one bug as a paid trial. Send the repo or a description, I will give you a realistic time estimate and ship within 24 hours of starting. If the rhythm works, we keep going.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Available immediately. 24-hour turnaround on the first bug after I see the codebase.
+
+---
+
+[Initial Message]
+
+Bug fixing on existing codebases is most of my week. Let me describe specifically what I shipped on beta.voyaju.com so you see the kind of fixes I am good at, and the mapping to your task list.
+
+Calendar sync (iCal + Google Calendar integration). The integration had subtle issues that needed careful debugging: timezone drift on recurring events when users were in different regions, race conditions when a user updated availability faster than the sync job ran, and edge cases where deleted events were not propagating back to the booking state. Each one needed a different approach: read logs, reproduce locally, fix without breaking the happy path. The kind of work that maps directly to "Node/Express backend errors" and "API integration and response handling fixes" on your list.
+
+Mobile responsive layer. Map-heavy marketplaces are tricky on mobile. The fixes I shipped: touch targets sized properly (the 44x44 px guideline), swipe gestures that did not fight the map drag, layout that did not break when the keyboard opens over form fields, viewport meta tweaks. This is your "React frontend bugs and UI issues" category.
+
+Frontend state and API response handling. Most marketplace bugs end up here in practice. Server Action returns an error shape the client did not expect. React state goes stale because a TanStack Query was not invalidated after a mutation. A form silently swallows a Zod validation error. I have a discipline around this: every response goes through a Zod schema, every mutation invalidates the right query keys, every silent failure becomes a console.error.
+
+For your $30 trial task: yes, happy to take one bug. Send the repo (read access is enough to start) or a description of the issue, and I will give you a realistic time estimate and ship within 24 hours of starting. If the rhythm works, we keep going at $35-45/hr depending on type of fix.
+
+Aleksandr

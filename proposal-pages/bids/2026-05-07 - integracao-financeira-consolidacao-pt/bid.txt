@@ -1,0 +1,80 @@
+[Project Description]
+Original: Desenvolvedor/equipe com experiência em integrações financeiras, APIs e automação para criar solução centralizada. Integrar contas bancárias, Conta Azul, Hubla e TMB. Consolidação automática de informações financeiras. Objetivos: automatizar captura de dados, centralizar recebimentos/pagamentos/taxas/conciliações, reduzir trabalho manual, base de dados confiável para controladoria/fluxo de caixa/DRE, arquitetura escalável. Escopo: integrações via APIs + Open Finance, sincronização automática (real-time ou recorrente), conciliação financeira avançada, padronização de dados, banco eficiente + logs para rastreabilidade, dashboards futuros. Diferenciais: ERPs financeiros, gateways de pagamento, finanças empresariais, LGPD. Stack preferida: Node.js, Python, Laravel, APIs REST, Webhooks, PostgreSQL.
+English: Centralized financial integration platform. Bank accounts + Conta Azul + Hubla + TMB. Automated capture, reconciliation, DRE base, LGPD-compliant.
+Client Name: Unknown (Brasil)
+Client Type: Empresa de médio porte com complexidade financeira (Conta Azul como ERP + Hubla para infoprodutos sugere SaaS/infoprodutor estabelecido). Brief técnico-financeiro sofisticado, sabem o que querem.
+Project Type: Node.js + TypeScript + PostgreSQL + BullMQ + Pluggy/Belvo para Open Finance + Conta Azul/Hubla REST + webhooks.
+Complexity Tier: High. A integração técnica é manageable. A complexidade real está em (1) lógica de conciliação automática + fuzzy + override manual, (2) Open Finance via aggregator licenciado, (3) qualidade dos dados que alimenta a DRE.
+
+---
+
+[Expected Budget]
+Client Range: Não mencionado
+Requested: R$30-50k fixo em 7 semanas, R$3-5k/mês opcional pós go-live
+
+Milestones:
+- M1 (Semanas 1-2): arquitetura definida + ADR documentada, schema PostgreSQL com audit log para LGPD, integração inicial (Conta Azul via REST + 1 conta bancária via Pluggy/Belvo), conciliação automática básica por valor+data+referência, job queue BullMQ
+- M2 (Semanas 3-4): integração Hubla via API+webhooks, TMB (após confirmação do sistema), restantes contas bancárias via aggregator, conciliação fuzzy para divergências pequenas + workflow de override manual
+- M3 (Semanas 5-6): padronização de plano de contas (mapeamento das fontes para CoA único), base estruturada para DRE e fluxo de caixa, tratamento de dados, logs estruturados de todo acesso a dado financeiro
+- M4 (Semana 7): monitoramento (Sentry, alertas em falhas de sync), documentação técnica completa, hand-off para equipe interna
+
+---
+
+[Proposal]
+
+Integração financeira com Conta Azul, Hubla e Open Finance é trabalho conhecido. A peça que define a qualidade não é a captura, é a lógica de conciliação. Priorizo isso desde o M1.
+
+Arquitetura proposta:
+
+- Backend: Node.js (TypeScript) + Fastify
+- Banco: PostgreSQL com audit log para LGPD
+- Jobs: BullMQ + Redis para sync recorrente
+- Open Finance via Pluggy ou Belvo (evita registro no Bacen como instituição licenciada)
+- Conta Azul + Hubla: REST + webhooks
+- Conciliação: matching por valor+data+referência, fuzzy para divergências, override manual
+
+Pré-pergunta: o TMB é qual sistema? Não reconheço, vale alinhar antes do M1.
+
+Sobre Open Finance: empresas não-financeiras usam aggregators regulados (Pluggy/Belvo). Recomendo esse caminho.
+
+Experiência: Stripe + PayPal + bancos brasileiros integrados em SaaS, BullMQ para reconciliação, webhook idempotency, Postgres com auditoria LGPD.
+
+Stack: Node.js + TypeScript + Fastify + PostgreSQL + BullMQ + Redis + Pluggy/Belvo + Sentry.
+
+Milestones:
+
+- M1 (Semanas 1-2): arquitetura, schema com audit log, integração Conta Azul + 1 banco, conciliação básica
+- M2 (Semanas 3-4): Hubla + TMB + bancos restantes, conciliação fuzzy + override
+- M3 (Semanas 5-6): plano de contas padronizado, base para DRE, tratamento de dados
+- M4 (Semana 7): logs, monitoramento, documentação, hand-off
+
+R$30-50k em 7 semanas.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Semanas 1-2: M1 - Arquitetura, Conta Azul + banco, conciliação básica
+Semanas 3-4: M2 - Hubla + TMB + bancos, conciliação fuzzy + override manual
+Semanas 5-6: M3 - Plano de contas padronizado, base para DRE
+Semana 7:    M4 - Logs, monitoramento, documentação, hand-off
+
+---
+
+[Initial Message]
+
+Quatro pontos antes do M1.
+
+Primeiro, sobre o TMB. Confesso que não reconheço o nome de mercado (Conta Azul e Hubla são conhecidos, TMB não). Pode ser sistema interno de vocês ou plataforma específica do segmento? Saber antes ajusta a arquitetura porque integrações com sistemas internos são via DB direto, integrações com SaaS de mercado são via API documentada.
+
+Segundo, sobre Open Finance. Existem dois caminhos: (a) vocês se registram diretamente no Bacen como instituição autorizada (caro, longo, exige compliance robusto), (b) vocês usam aggregator licenciado tipo Pluggy ou Belvo, que já tem a relação com o Bacen e expõe APIs para terceiros. Para empresa não-financeira, o caminho (b) é a única opção realista. Vocês já têm conta em Pluggy/Belvo ou começamos isso do zero?
+
+Terceiro, sobre conciliação. Esta é a parte que separa "centralizador de dados" de "centralizador útil". Matching automático por (valor + data + referência) cobre 70-80% dos casos. Para os outros 20-30% (taxas, divergências de centavos, lançamentos em datas próximas), preciso de matching fuzzy + workflow de override manual com audit trail. Quero alinhar com vocês as regras de tolerância (% de diferença, dias de janela) na Semana 1.
+
+Quarto, sobre LGPD. Dado financeiro é categoria sensível. Encripto em repouso, audit log de todo acesso, RLS no Postgres com escopo por usuário/papel. Sem dados em logs aplicacionais. Sentry com scrubbing de PII.
+
+Stack: Node.js + TypeScript + Fastify + PostgreSQL + BullMQ + Redis + Pluggy ou Belvo + Sentry. 7 semanas, 4 milestones, R$30-50k. Disponível para começar esta semana.
+
+Aleksandr

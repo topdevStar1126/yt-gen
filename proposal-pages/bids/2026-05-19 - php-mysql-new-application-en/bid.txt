@@ -1,0 +1,63 @@
+[Project Description]
+Original: Vague brief. New application for an existing online site. PHP + MySQL. User-friendly interface. Seamless integration with existing services. No scope, no budget, no timeline.
+English: Same.
+Client Name: Unknown
+Client Type: Brief is generic and AI-templated. Could be small business owner who has not defined scope yet, or someone fishing for the lowest bid. The right move is not to quote against a vague brief, but to ask the questions that turn this into a real conversation. Filter: separates senior devs from junior fire-and-forget bidders.
+Project Type: PHP/MySQL custom app, undefined scope.
+Complexity Tier: Unknown until discovery. Could be 1-week add-on or 8-week build.
+
+---
+
+[Expected Budget]
+Client Range: Not stated.
+Requested: Discovery call first, no price quoted on this brief. Typical scope of this shape lands $1,500-8,000 fixed depending on what comes back. Hourly $40-50/hr also available.
+
+---
+
+[Proposal]
+
+Three discovery questions before quoting, because the right number depends entirely on what you mean by "new application."
+
+First, what does this application actually do for your users? One sentence is fine. "Lets customers schedule appointments." "Lets staff manage inventory." "Replaces the spreadsheet our team uses for X." Without this, any price I quote is a guess.
+
+Second, what existing services need to integrate? Payment gateway, email/SMS, CRM, ERP, third-party API. Each named integration adds real time.
+
+Third, who logs in and how. Public visitors only, registered customers, internal staff, all three with different views. Auth and role-based access change the work significantly.
+
+What I run in production today on this exact stack: bichodata.com.br is a PHP-based SaaS I built and maintain end to end on Hetzner. I own the Linux server, the MySQL/Postgres database, the deploy pipeline, daily encrypted backups (restore-tested monthly), monitoring, and incident response. Live for over a year under my hand. Same stack as you described, same production discipline.
+
+If you want a quick discovery call, I can scope properly in 20 minutes and come back with a fixed price and timeline. I do not quote against vague briefs because both sides end up disappointed.
+
+Available within 24 hours.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Discovery call (20 minutes) → fixed price + timeline within 24 hours of the call → start within 48 hours of contract.
+
+Typical projects of this shape: 1-2 weeks for an add-on module, 4-8 weeks for a full new feature area with integrations.
+
+---
+
+[Initial Message]
+
+Three discovery questions before I can give you a real number, because "new application" can mean anything from a 1-week add-on to an 8-week build.
+
+1) What does the application actually do for your users? One sentence is enough. Examples: "lets customers schedule appointments and pay deposits," "lets staff manage inventory across two warehouses," "replaces the spreadsheet our sales team uses for quotes." Without knowing the core action, any price I quote is a guess.
+
+2) Which existing services need to integrate? Payment gateway, email/SMS, accounting software, CRM, third-party API, the existing PHP codebase itself. Each named integration adds real time and changes the risk profile.
+
+3) Who logs in and how? Public visitors only, registered customers, internal staff, or all three with different permission levels? Authentication and role-based access change the scope significantly.
+
+What I run in production today on this exact stack: bichodata.com.br is a PHP-based SaaS that I built and maintain end to end on Hetzner. I own the Linux server, the database, the deploy pipeline, daily encrypted backups with monthly restore tests, monitoring, and incident response. Live for over a year, no surprise outages. Same stack you described, same production discipline you would want for your app.
+
+beta.voyaju.com is a marketplace I deployed and maintain with payment integrations. Tutrx LMS (on my profile) is a content platform I built end to end. All three are production work I own, not "I coded it once and walked away."
+
+If you want a 20-minute discovery call, I can scope your project properly and come back with a fixed price and realistic timeline within 24 hours of the call. I prefer not to quote against vague briefs because both sides end up disappointed: client thinks they are getting one thing, freelancer thinks they are building another, and the project drags.
+
+Hourly rate $40-50/hr if you prefer flexible scope, fixed price after the discovery call if you prefer certainty. Available to start within 24 hours of contract signature.
+
+Aleksandr

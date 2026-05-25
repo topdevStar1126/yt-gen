@@ -1,0 +1,95 @@
+[Project Description]
+Original: ScoreZella, live sports scores and alerts platform. African football (PSL, KPL) + global (EPL, Bundesliga, La Liga, Champions League). Functionally complete HTML prototype built with Claude Code, every screen and flow designed. Need React Native + Expo build, iOS 15+ and Android 8+. Integrations: Sportradar API (fixtures, scores, stats, lineups, standings), Betradar widgets (pitch widget, timeline, tracker), Sportmonks (already in prototype). FCM push for goal alerts. App Store + Play Store submission full-service. 60-day post-launch support, Sentry crash monitoring, Firebase Analytics. 8-12 weeks.
+English: Same.
+Client Name: ScoreZella
+Client Type: Founder with disciplined planning, prototype-first approach. Already has all credentials and prototype, wants execution. Filter: published apps on both stores + Sportradar/Betradar experience required.
+Project Type: React Native + Expo + Sportradar/Betradar/Sportmonks + FCM + dual-store submission.
+Complexity Tier: Medium-High. Real work: Betradar widget WebView bridge, real-time polling design, dual-store submission discipline.
+
+---
+
+[Expected Budget]
+Client Range: Open to discussion. Fixed-price preferred.
+Requested: $4,000 fixed, milestone-based across 8-12 weeks.
+
+Milestones ($4,000 split):
+- M1 (Week 1): RN + Expo scaffold, navigation, design tokens from prototype, dark theme system, Tabler icons wired - $400
+- M2 (Weeks 2-3): Live Scores + Fixtures + League Tables screens with Sportradar API integration and polling architecture - $800
+- M3 (Weeks 4-5): Match Detail with Betradar pitch widget (WebView bridge), event timeline, statistics, lineups, H2H, standings - $800
+- M4 (Weeks 6-7): News screen + WhatsApp Channels directory + Favourites onboarding (sport > league > team) + personalised dashboard - $700
+- M5 (Week 8): Push notifications (FCM), goal alerts for followed teams, Sentry crash monitoring, Firebase Analytics - $400
+- M6 (Weeks 9-10): App Store Connect setup + Play Console setup + certificates/keystore + listing assets + submission to both stores + review feedback handling - $500
+- M7 (Weeks 11-12): Production release, bug fixes, polish, 60-day post-launch support begins - $400
+
+---
+
+[Proposal]
+
+Direct answers to your six requirements.
+
+1) Published. bichodata on Google Play: https://play.google.com/store/apps/details?id=com.bichodata.app. Gap: not shipped to Apple yet. iOS code-signing done on internal builds, never full Apple review. Extra time in M6.
+
+2) Sportradar/Betradar. Gap, not integrated by name. Shape is standard (Sportradar REST + polling/WS, Betradar widgets), docs public. Built real-time polling and WebSocket pipelines in production. 2-3 days at M2 start for docs deep-dive.
+
+3) Betradar pitch widget. Iframe-rendered, lives inside react-native-webview. Load widget URL with match_id, postMessage bridge so events (goal, card, sub) propagate to the same Zustand store driving Match Detail. Pre-warm WebView on match-list entry so Match Detail has no cold load. Origin allow-list locked to Betradar.
+
+4) Timeline: 7 milestones, 8-12 weeks. See breakdown above.
+
+5) Fixed price: $4,000 across 7 milestones, escrow per milestone.
+
+6) Dual-store submission. Play Store full-service. Apple App Store: I can do the technical submission but my first full review is this app. M6 budgeted 2 weeks for feedback cycles.
+
+If "no iOS-shipped, no Sportradar by name" is a dealbreaker, respectfully not a fit. If your bar is senior RN + ops who ramps fast and budgets conservatively, I am the right shape.
+
+Stack: RN + Expo, TS, FCM, Sentry, Firebase Analytics, WebView bridges, REST + WebSocket, production-shipped.
+
+$4,000 fixed, 7 milestones, 8-12 weeks.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Week 1:    M1 RN + Expo scaffold + navigation + dark theme tokens + Tabler icons
+Weeks 2-3: M2 Live Scores + Fixtures + League Tables (Sportradar polling)
+Weeks 4-5: M3 Match Detail + Betradar pitch widget WebView bridge + stats + lineups + H2H
+Weeks 6-7: M4 News + WhatsApp Channels + Favourites onboarding
+Week 8:    M5 FCM push (goal alerts) + Sentry + Firebase Analytics
+Weeks 9-10: M6 App Store + Play Store submission + review handling
+Weeks 11-12: M7 Production release + bug fixes + 60-day support begins
+
+---
+
+[Initial Message]
+
+Direct answers to your six application requirements.
+
+1) Published apps on both stores. Honest:
+- bichodata on Google Play: https://play.google.com/store/apps/details?id=com.bichodata.app
+- I have not shipped an iOS app through Apple review. I have done the iOS code-signing chain (provisioning profiles, certificates, TestFlight upload via Transporter) on internal builds, but never run an app through the full Apple review process. I treat my first Apple review as a learn-on-the-job risk and budget extra time in M6 (App Store submission).
+
+If "no iOS App Store submission yet" is a dealbreaker per your filter ("published apps on both stores"), respectfully not a fit. If it is acceptable for me to do my first Apple review on your app with conservative time budgeting, I continue.
+
+2) Sportradar/Betradar integration evidence. Honest gap. I have not integrated Sportradar or Betradar by name. The integration shape is standard (Sportradar = REST + polling/WebSocket, Betradar = embeddable web widgets) and the docs are public. I have built real-time data polling architectures and WebSocket pipelines in production. I would budget the first 2-3 days of M2 as a Sportradar docs deep-dive.
+
+3) Approach to Betradar pitch widget implementation. Betradar widgets are iframe-rendered web components, so in React Native they live inside a WebView. My implementation pattern:
+- Load Betradar widget URL with the match_id parameter inside react-native-webview
+- Set up a postMessage bridge from widget JS to the RN host so events (kickoff, goal, card, substitution, possession changes) propagate into the same Redux or Zustand store that drives the rest of the Match Detail screen
+- Pre-warm the WebView when the user enters a match list, so opening Match Detail does not have a 1-2 second cold load
+- Fall back to a placeholder + retry path if the widget URL fails (offline-friendly, per your brief)
+- Lock down WebView origin allow-list to Betradar domains only (security)
+
+4) Timeline broken into milestones. 7 milestones across 8-12 weeks. See [Expected Budget] for the full breakdown by milestone with dollar values and week ranges.
+
+5) Fixed price. $4,000 across 7 milestones, escrow-released per milestone.
+
+6) Confirmation on full App Store and Play Store submission. Play Store: full-service, end to end (Play Console setup, keystore management, internal/closed/open track progression, listing assets, production release, ongoing updates). Apple App Store: I can do the technical submission (App Store Connect setup, certificates, provisioning, TestFlight, metadata, screenshots, listing) but my first end-to-end Apple review will be this app. I will budget M6 conservatively (2 weeks instead of 1) to absorb Apple review feedback cycles, which is realistic even for experienced submitters.
+
+Post-launch: Sentry crash monitoring + Firebase Analytics in M5. 60-day bug-fix support starts at M7 (production release).
+
+If the honest gaps (no Apple-shipped app yet, no Sportradar/Betradar by name) are dealbreakers, I respect that and will not waste your interview time. If your real bar is "senior React Native + ops engineer who ramps quickly on third-party APIs and handles dual-store submission with conservative time budgeting," I am the right shape.
+
+Available to start within 48 hours of contract. Ukraine (UTC+3), full EU and Africa working-day overlap.
+
+Aleksandr

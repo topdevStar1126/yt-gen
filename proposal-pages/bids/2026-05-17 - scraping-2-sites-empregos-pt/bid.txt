@@ -1,0 +1,58 @@
+[Project Description]
+Original: Web scraping de dois sites de vagas de emprego. Aplicar filtros conforme critérios predefinidos. Exportar em CSV/Excel/JSON. Sites e critérios revelados após início. Cliente pede experiência comprovada com anti-scraping e estruturas complexas.
+English: Scrape 2 job sites, filter by predefined criteria, export CSV/Excel/JSON. Sites and criteria revealed after start. Anti-scraping experience required.
+Client Name: Unknown (Brasil)
+Client Type: Cliente cauteloso, não revela sites antes de fechar. Pode ser RH, recrutador, ou agência de empregos buscando feed de vagas. Quer prova de capacidade técnica antes de detalhar.
+Project Type: Python + Playwright/BeautifulSoup + filtros + exportação.
+Complexity Tier: Low-Medium. Depende dos sites reais. Sites grandes brasileiros (Catho, Vagas.com, InfoJobs, LinkedIn) têm bot protection variada. Sem saber os sites, qualquer estimativa fixa é chute.
+
+---
+
+[Expected Budget]
+Client Range: Não mencionado
+Requested: R$800-2.500 fixo dependendo dos sites. Cotação final após teste técnico de viabilidade.
+
+Milestones:
+- M1: Teste de viabilidade gratuito. Envio amostra de dados extraídos dos 2 sites (10-20 vagas) em 24-48h. Confirma se scraping é possível e em qual complexidade.
+- M2 (após aprovação): Scraper completo com filtros aplicados, exportação em CSV/Excel/JSON conforme escolha, documentação simples para rodar.
+
+---
+
+[Proposal]
+
+Antes de fechar qualquer valor, preciso saber quais são os dois sites.
+
+Sites de vagas no Brasil variam muito em dificuldade. Catho e Vagas.com pedem login e têm proteção contra automação. InfoJobs é mais aberto. LinkedIn é praticamente impossível em escala sem corrida constante contra o anti-bot deles. Indeed e Glassdoor estão no meio. Sem saber quais são, qualquer estimativa fixa é chute.
+
+Proposta direta: você me passa o nome e link dos dois sites, e eu rodo um teste rápido de viabilidade gratuito antes de fechar valor. Em 24 a 48 horas eu te mando uma amostra de 10-20 vagas extraídas de cada site, em CSV ou JSON, pra você ver a qualidade dos dados e confirmar que o scraping funciona. A partir daí eu te passo o valor final fixo com base no que vi no teste.
+
+Por que faço assim: se um dos sites bloqueia em 5 minutos com Cloudflare avançado, isso muda completamente o orçamento (precisa proxy residencial, mais tempo de desenvolvimento). Melhor descobrir antes de fechar do que durante o projeto.
+
+Stack: Python com Playwright para sites com proteção, ou BeautifulSoup/requests para sites simples. Filtros aplicados via Python. Exportação em CSV, Excel (openpyxl) ou JSON. Documentação simples pra você rodar quando quiser ou agendamento via cron.
+
+Valor estimado depois do teste: R$800 a R$2.500 fixo dependendo da complexidade. Posso começar o teste de viabilidade hoje.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Dia 1-2: Teste de viabilidade gratuito. Envio amostra de dados dos 2 sites + cotação fixa final.
+Após aprovação:
+Dias 1-3: Scraper completo dos 2 sites com filtros aplicados.
+Dia 4:    Documentação + entrega final em formato escolhido (CSV/Excel/JSON).
+
+---
+
+[Initial Message]
+
+Antes de fechar valor, queria fazer um teste rápido. Se você me passa o nome e o link dos dois sites, eu rodo um scraper de teste gratuito e te mando uma amostra de 10-20 vagas extraídas de cada site, em CSV ou JSON, dentro de 24 a 48 horas. A partir disso eu te confirmo se o scraping é viável e te passo o valor final fixo.
+
+Por que faço esse teste antes: sites de vagas no Brasil variam muito em dificuldade. Catho, Vagas.com e LinkedIn têm proteção anti-bot forte (Cloudflare, fingerprinting, login obrigatório) e podem precisar de proxy residencial. InfoJobs, Indeed e sites menores são mais simples. Sem saber quais são os dois, qualquer estimativa fixa é chute. Prefiro testar antes do que prometer um preço e descobrir durante o projeto que precisa do dobro do tempo.
+
+Stack que uso: Python com Playwright para sites com proteção (modo stealth, rotação de user-agent, delays variados que parecem humanos), ou requests/BeautifulSoup para sites simples e rápidos. Filtros aplicados em Python conforme seus critérios. Exportação em CSV, Excel ou JSON, o formato que você preferir. Documentação simples pra você rodar manualmente ou via cron diário.
+
+Faixa de valor depois do teste: R$800 a R$2.500 fixo, dependendo da complexidade real dos sites. Posso começar o teste de viabilidade hoje, basta você me passar os dois links.
+
+Aleksandr

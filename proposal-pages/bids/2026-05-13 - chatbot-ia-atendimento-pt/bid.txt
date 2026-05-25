@@ -1,0 +1,88 @@
+[Project Description]
+Original: Chatbot com IA para automação de atendimento, qualificação de clientes e melhoria da comunicação. Resposta automática 24h, triagem inicial, captação de informações, integração WhatsApp e/ou Instagram, auxílio em agendamento e direcionamento. Diferenciais desejados: OpenAI/GPT, ManyChat/Botpress/Typebot/N8N/Make, automações para negócios locais, fluxos inteligentes. Cliente pede proposta com prazo, tecnologias, valor, experiências anteriores. Implementação completa inicialmente com possibilidade de continuidade.
+English: AI chatbot for customer service automation, lead qualification, WhatsApp + Instagram integration, scheduling. Local business focus.
+Client Name: Unknown (Brasil)
+Client Type: Non-Technical Owner / Local Business Owner. Cita ferramentas específicas (Typebot/N8N/Make/OpenAI) mas descreve em outcomes, não em arquitetura. Sinaliza continuidade ("Possibilidade de continuidade e novos projetos") - retainer plausível.
+Project Type: Typebot + N8N + OpenAI gpt-4o-mini + WhatsApp Business API (Z-API/Meta) + Instagram Graph API + Google Calendar/CRM.
+Complexity Tier: Medium. Stack é comoditizado. Risco real está em (1) alucinação do GPT em info comercial, (2) templates Meta para mensagens fora da janela 24h, (3) handoff humano sem fricção.
+Cultural Context: Brasil, tom direto-informal.
+
+---
+
+[Expected Budget]
+Client Range: Não declarado
+Requested: R$4.500-7.500 fixo em 5 semanas + R$600-1.200/mês opcional (retainer pós go-live)
+
+Itemizado (incluído na implementação):
+- Mapeamento dos 5-8 fluxos principais (incluido)
+- Configuração WhatsApp Business API + envio de templates Meta para aprovação (incluido)
+- Construção dos fluxos no Typebot com edição visual entregue ao cliente (incluido)
+- Integração OpenAI gpt-4o-mini com sistema de prompt + rate limit + caching (incluido)
+- Integração Instagram Direct via Graph API (incluido)
+- Handoff humano por tag + notificação (incluido)
+- Integração com Google Calendar OU Calendly para agendamento (incluido)
+- Integração com 1 CRM (HubSpot / Pipedrive / RD Station / planilha) (incluido)
+- Treinamento da equipe + documentação operacional (incluido)
+- 30 dias de ajuste fino pós go-live (incluido)
+
+Phase 2 / fora do escopo:
+- Voicebot (ligação telefônica)
+- Bot multi-idioma
+- Painel de analytics customizado (uso o nativo do Typebot + Meta)
+- Integrações além de 1 CRM e 1 agenda
+
+Milestones:
+- M1 (Semana 1): descoberta de fluxos com a equipe, mapeamento de FAQ, acesso a APIs (Meta Business, OpenAI, CRM), submissão de templates iniciais para aprovação da Meta
+- M2 (Semanas 2-3): construção dos fluxos WhatsApp no Typebot, integração OpenAI para perguntas abertas dentro de tópicos permitidos, lógica de qualificação de lead
+- M3 (Semana 4): Instagram Direct, handoff humano com tag e notificação, integração agenda + CRM
+- M4 (Semana 5): testes com a equipe, ajustes de prompts, documentação, hand-off
+
+Rationale: 5-7k é faixa correta para chatbot WhatsApp + Instagram + IA + 2 integrações em PME. Abaixo disso vira "ManyChat sem IA". Acima vira sistema customizado que esta empresa não precisa ainda.
+
+---
+
+[Proposal]
+
+Chatbot com IA tem dois modos que matam projeto. Modo GPT solto: alucina preço, promete agenda que não existe, inventa promoção. Modo fluxo engessado: cliente desiste no segundo botão e liga mesmo assim. O ponto que separa um bot que funciona de um que vira gambiarra é decidir onde o GPT pode falar livre e onde o fluxo controla. Defino isso no M1, antes de qualquer construção.
+
+Detalhe técnico que muita gente ignora: WhatsApp Business API oficial exige templates pré-aprovados pela Meta para qualquer mensagem fora da janela de 24h. Boas-vindas, lembrete de agendamento, follow-up de orçamento - tudo passa por aprovação que leva 24-72h. Se os templates não entram para fila na Semana 1, a entrega final atrasa. Instagram Direct via Graph API tem ressalva parecida. Por isso submeto na Semana 1, antes mesmo de começar a construção.
+
+Na prática, sua equipe para de responder 70-80% das mensagens repetitivas: horário, preço básico, "vocês atendem em X?", "quero agendar". Pessoa entra só quando o bot detecta intenção complexa ou o cliente pede explicitamente para falar com alguém. Em fluxos similares para negócios locais, vejo redução de 3-5 horas por dia da operação no primeiro mês. Posso entregar um MVP funcional só com WhatsApp + fluxos de qualificação + agendamento em 2-3 semanas. Instagram e integrações mais profundas vêm em seguida sem retrabalho. Portfolio relevante: asknebula.it (sistema de Q&A com GPT em produção) e automações similares para PMEs.
+
+Stack: Typebot para fluxos visuais (cliente edita depois sem mexer em código), N8N para integrações, OpenAI gpt-4o-mini para conversação (qualidade boa com custo baixo, rodando com rate limit e cache para evitar surpresa de conta), WhatsApp Business API via Z-API ou Meta direto, Instagram Graph API, Google Calendar ou Calendly para agenda. Trabalho com chatbots e automações há 7+ anos. Disponível para começar esta semana com check-ins semanais.
+
+Milestones e prazo:
+
+- M1 (Semana 1): mapeamento de fluxos com sua equipe, FAQ levantado, templates Meta submetidos para aprovação, acessos confirmados
+- M2 (Semanas 2-3): bot WhatsApp completo no Typebot, IA respondendo perguntas abertas dentro dos tópicos permitidos, lógica de qualificação de lead funcionando
+- M3 (Semana 4): Instagram Direct, handoff humano por tag, integração com agenda e CRM
+- M4 (Semana 5): testes com a equipe, ajustes de prompts, treinamento, documentação
+
+Duas perguntas antes de fechar arquitetura. Primeira (bloqueante): API oficial da Meta ou conexão não-oficial via QR code? A diferença é compliance, estabilidade e templates pré-aprovados. Recomendo a oficial via Z-API. Segunda: o agendamento vai cair em Google Calendar / Calendly ou em CRM próprio que você já usa?
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Semana 1:    M1 - Descoberta, FAQ, templates Meta submetidos, acessos
+Semanas 2-3: M2 - Bot WhatsApp no Typebot + OpenAI + qualificação
+Semana 4:    M3 - Instagram, handoff humano, agenda + CRM
+Semana 5:    M4 - Testes, ajustes, treinamento, documentação
+
+---
+
+[Initial Message]
+
+Três pontos antes de começar.
+
+Primeiro, sobre IA. A pergunta que define o projeto é onde o GPT pode falar e onde o fluxo controla. Para FAQ e perguntas abertas dentro de tópicos permitidos (horário, localização, serviços disponíveis), o gpt-4o-mini responde com tom natural e custa pouco. Para preço, disponibilidade, agendamento, promoção, qualificação de lead, o fluxo do Typebot controla, com dados vindos do seu sistema. Isso evita o cenário mais comum: bot prometendo coisa que o negócio não pode cumprir.
+
+Segundo, sobre WhatsApp. Existem dois caminhos. (a) API oficial da Meta via parceiro tipo Z-API ou 360dialog: estável, multi-dispositivo, suporta templates aprovados para enviar mensagens fora da janela de 24h. (b) Conexão não-oficial via QR code: barata, fácil de configurar, mas instável e contra termos da Meta. Para empresa séria, só faz sentido a opção (a). E os templates precisam ser submetidos na Semana 1 porque a Meta leva 24-72h para aprovar.
+
+Terceiro, sobre o handoff humano. Em todo bot que vi virar problema, o motivo foi esse: cliente quer falar com pessoa, bot trava num loop, cliente desiste. Defino regra clara: bot detecta intenção complexa ou frase do tipo "quero falar com atendente", marca a conversa com tag, notifica a equipe no canal que vocês usam (WhatsApp interno, Slack, e-mail), e para de responder até a equipe assumir. Sem fricção.
+
+Stack: Typebot + N8N + OpenAI gpt-4o-mini + WhatsApp Business API (Z-API ou Meta direto) + Instagram Graph API + Google Calendar ou Calendly. 5 semanas, 4 milestones, R$4.500-7.500. Portfolio relevante: asknebula.it (Q&A com GPT em produção) e automações para PMEs há 7+ anos. Posso preparar um protótipo funcional do fluxo de qualificação em 48h para você ver antes de fechar.
+
+Aleksandr

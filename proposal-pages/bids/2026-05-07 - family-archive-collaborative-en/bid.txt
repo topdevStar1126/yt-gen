@@ -1,0 +1,66 @@
+[Project Description]
+Original: Family Archive collaborative web app. Personal project. ~3,000-10,000 scanned photos + letters + documents. Phone-first contributors with swipe-style flow, admin approval queue, photo detail with contribution history, search by date/person/asset type, "Request a Copy" notification. Invite-only access. Security-focused. Self-service maintenance after handoff. Full IP transfer to client. 4 paid milestones (Discovery, Wireframes, Proof of Concept, Full Build). Client is not a developer, wants plain English, real conversation, someone who pushes back when an idea is bad.
+English: Same.
+Client Name: Unknown (personal project)
+Client Type: Non-technical owner of a genealogy archive with deep care for the material. Brief is exceptionally well-written, signals high taste and high standards. Filters hard against template proposals.
+Project Type: Custom web app, milestone-based with paid Discovery first.
+Complexity Tier: Medium. Technical scope is well-bounded. Real fit is communication style.
+
+---
+
+[Expected Budget]
+Client Range: Not stated
+Requested: Milestone-based. Discovery ~$400 fixed. Full project budget refined after Discovery, likely $4,000-6,000 total across the four milestones.
+
+---
+
+[Proposal]
+
+I read the spec twice. The line that stuck out is the one about telling you when something you are asking for is a bad idea. That dynamic is what matters here, more than the tech.
+
+In plain English, the approach: a small set of services made to be managed by people who are not developers.
+
+The main one is called Supabase. One website where you log in to manage three things at once: the list of family members who can use the app, the photo and document files, and the record of who said what about which photo. One login, one place to look.
+
+Hosting goes on Vercel. Free tier covers your size. Changes go live automatically, no buttons for you to push.
+
+What your family sees on their phones is a clean web page with one photo at a time and a couple of simple buttons. They never see the underlying tool (Next.js), they just see the album.
+
+Total monthly cost of running this at your size: between zero and $25.
+
+Similar project: Tutrx LMS (on my profile) is a learning platform I built end to end. Same shape as your archive: invite-only logins, admin uploads content and approves submissions, a clean phone-friendly side where the user just sees one thing at a time. Different content, identical pattern.
+
+Source code and accounts: from day one everything lives in your accounts. Your GitHub, your Supabase, your Vercel, your domain. I am added as a guest. At handoff I am removed from all four.
+
+Two questions for kickoff. How many family members in year one and what is their technical comfort range? Second, rough split between photos, letters, and documents?
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+M1 Discovery (~1 week, paid): kickoff call, proposed tech approach + hosting in plain English, security walkthrough, my questions for you. Exit: you approve the approach.
+M2 Wireframes (~1 week): screen mockups for all key views. Exit: layout approved.
+M3 Proof of Concept (~2 weeks): working prototype with sample assets, full annotation + approval cycle, admin upload, security validated.
+M4 Full Build (~3 weeks): complete application, source code in your repo, deployment, handoff docs.
+
+---
+
+[Initial Message]
+
+I read the spec carefully (twice), and the line that stuck out for me is the one about telling you when something you are asking for is a bad idea. That kind of working dynamic is what makes projects like this work, more than the specific tech.
+
+A similar project I have built: Tutrx LMS (on my profile) is a learning platform I shipped end to end. Invite-only login, content uploads, an admin approval queue, and a clean student-facing side. Same shape as your spec, different content. Built on the same approach I am proposing here (Next.js + Supabase + Vercel), and after handoff the client manages users and files entirely from the Supabase dashboard. The lesson I took from that project is exactly what shows up in your spec: choosing a stack where the post-handoff experience is one place to log in, not five.
+
+My proposed approach for your archive, in plain English: build the app on Next.js (the framework that powers what your family sees in their phone browser) and Supabase (the service that handles user accounts, file storage, and the database, all in one dashboard). Host on Vercel, which has a free tier that covers your scale comfortably. Originals stored in Supabase storage with signed URLs that expire, so files cannot be accessed by URL manipulation. Invite-only access via magic-link login, which means no passwords for elderly users to forget. Everything you need to manage after handoff lives in two dashboards (Supabase and Vercel), both of which are usable by non-developers. Total monthly cost at your size: between zero and $25.
+
+On timeline: M1 Discovery in one week, paid. M2 Wireframes in one week. M3 Proof of Concept in about two weeks. M4 Full Build in about three weeks. Total roughly seven weeks of calendar time. Final number after I see the asset count and contributor count.
+
+Source code and credentials: from day one the GitHub repo lives in your account (I am a collaborator), Supabase is your account, Vercel is your account, domain is your account. At handoff I am removed from all four. There is no copy of anything in any account I control. This is how I handle it on every project.
+
+Two questions I would ask in a kickoff call. First, how many family contributors do you anticipate inviting in year one, and what is the technical comfort range across them (you mentioned some are elderly)? That shapes the phone-first flow design. Second, what is the rough split between photos, letters, and other documents in the 3,000 to 10,000 assets? Each asset type wants a slightly different contribution flow, and knowing the proportions early stops over-engineering for a use case that is actually 5% of the archive.
+
+Available to begin Discovery within 24 hours of accept.
+
+Aleksandr

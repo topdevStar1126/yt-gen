@@ -1,0 +1,86 @@
+[Project Description]
+Original: Site institucional para empresa de adestramento de cães. Identidade visual completa (logo, paleta, fontes). Páginas: Home, Serviços, Quem Somos, botão WhatsApp. Preferência por WordPress (fácil gerenciamento). Design responsivo. Orientação na hospedagem e domínio. Exemplos de portfólio.
+English: Institutional website for dog training company. Visual identity ready. 3 pages + WhatsApp button. Prefer WordPress but open.
+Client Name: Unknown (Brasil)
+Client Type: Empreendedor de adestramento profissionalizando presença online. Brief estruturado, identidade visual já pronta. Não é o cliente técnico.
+Project Type: Next.js + Sanity (admin) + Vercel + Cloudflare. Pitching custom over WordPress with concrete reasons for this specific scope.
+Complexity Tier: Low. Site institucional de 3 páginas. Real value é entregar rápido com performance e admin fácil.
+
+---
+
+[Expected Budget]
+Client Range: Não mencionado
+Requested: R$3-5k fixo, 2-3 semanas
+
+Milestones:
+- M1 (Semana 1): design das 3 páginas em Figma seguindo a identidade visual existente, aprovação, configuração de Sanity Studio (CMS visual onde o cliente edita textos, imagens, serviços sem código)
+- M2 (Semana 2): desenvolvimento Next.js, integração com Sanity, botão WhatsApp com mensagem pré-carregada por contexto, responsive em mobile + desktop, SEO básico (meta tags, Open Graph, sitemap, structured data)
+- M3 (Semana 3): deploy no Vercel, configuração do domínio + DNS no Cloudflare (SSL automático), 30 min de capacitação no Sanity Studio para o cliente conseguir editar sozinho
+
+---
+
+[Proposal]
+
+Você pediu WordPress, dá pra fazer. Mas para site institucional de 3 páginas, recomendo stack custom (Next.js) por 5 razões práticas:
+
+1. Performance. Next.js carrega em ~500ms; WordPress em 2-4s. Cliente novo decide em 10 segundos.
+
+2. Zero manutenção de plugins. WordPress roda 10-15 plugins, cada update quebra algum. Custom = zero plugins.
+
+3. Segurança. WordPress é o CMS mais hackeado. Custom tem superfície mínima.
+
+4. Custo. Vercel cobre site institucional pequeno gratuitamente. WordPress precisa hospedagem (R$30-50/mês) + manutenção.
+
+5. Admin fácil. Entrego Sanity Studio onde você edita textos, imagens e serviços direto, sem código. Mais simples que WordPress.
+
+Stack: Next.js (App Router) + Sanity para admin + Vercel + Cloudflare + WhatsApp nativo.
+
+Exemplos: bichodata.com.br, beta.voyaju.com, prototype-production-f8dd.up.railway.app.
+
+Hospedagem e domínio: oriento na compra (Registro.br, ~R$40/ano), DNS no Cloudflare (gratuito + SSL), deploy no Vercel (gratuito).
+
+Prazo: 2-3 semanas, 3 milestones.
+
+- M1 (Semana 1): design Figma, Sanity Studio configurado
+- M2 (Semana 2): desenvolvimento Next.js, WhatsApp, responsive, SEO
+- M3 (Semana 3): deploy, domínio + DNS, capacitação no admin
+
+Valor: R$3-5k fixo.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Semana 1: M1 - Design Figma + Sanity Studio configurado
+Semana 2: M2 - Next.js + WhatsApp + responsive + SEO
+Semana 3: M3 - Deploy + domínio + capacitação
+
+---
+
+[Initial Message]
+
+Você pediu WordPress, dá pra fazer. Mas para site institucional de 3 páginas, recomendo stack custom (Next.js) com 5 razões práticas para o seu caso:
+
+1. Performance: Next.js carrega em 500ms, WordPress em 2-4s. Cliente novo decide em 10 segundos.
+2. Zero plugins. WordPress de 3 páginas roda 10-15 plugins, cada update quebra algum. Custom não tem essa fragilidade.
+3. Segurança: WordPress é o CMS mais hackeado. Custom tem superfície mínima.
+4. Custo: Vercel cobre seu site gratuitamente. WordPress precisa hospedagem (R$30-50/mês) + manutenção.
+5. Admin fácil: vou entregar Sanity Studio onde você edita textos, imagens e serviços visualmente. Sem código. Mais simples que WordPress.
+
+O ponto chave: você não perde nada com custom. Ganha velocidade, segurança e custo zero de manutenção. O painel admin que vou entregar é mais fácil de usar que WordPress, com preview ao vivo das mudanças antes de publicar.
+
+Stack: Next.js (App Router) + Sanity para admin + Vercel para hospedagem + Cloudflare para DNS + botão WhatsApp nativo com mensagem pré-carregada.
+
+Exemplos de sites em Next.js que entreguei:
+
+- bichodata.com.br - SaaS com Next.js + Postgres + Stripe
+- beta.voyaju.com - plataforma web em Next.js
+- prototype-production-f8dd.up.railway.app - dashboard SaaS
+
+Sobre hospedagem e domínio: oriento na compra do domínio (Registro.br ou Hostinger, ~R$40/ano), configuração DNS no Cloudflare (gratuito + SSL automático), deploy no Vercel (gratuito para tráfego baixo).
+
+Prazo: 2-3 semanas, R$3-5k fixo. Disponível para começar esta semana.
+
+Aleksandr

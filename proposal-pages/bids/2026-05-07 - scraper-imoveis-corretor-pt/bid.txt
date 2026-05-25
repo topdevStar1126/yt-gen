@@ -1,0 +1,70 @@
+[Project Description]
+Original: Robô de web scraping para corretor avulso. Captação de imóveis de Zap, Viva Real, Chaves na Mão, OLX, Imovelweb. Coleta de dados detalhados (bairro, rua, edifício, quartos, vagas, área, banheiros, valor, condomínio, andares, comodidades). Cruzamento com listings do Quinto Andar para encontrar imóveis ainda não captados. Demanda de corretor individual, não da plataforma Quinto Andar.
+English: Web scraping robot for solo Brazilian real estate agent. Scrape Zap, Viva Real, etc. Cross-match with Quinto Andar to find uncaptured properties.
+Client Name: Unknown (corretor avulso, Brasil)
+Client Type: Corretor de imóveis individual querendo identificar oportunidades antes da concorrência. Pequeno budget, solução simples mas funcional.
+Project Type: Python + Playwright + residential proxies + PostgreSQL + fuzzy matching + cron + report.
+Complexity Tier: Medium-High. As partes técnicas são padrão. A complexidade real está em (1) Cloudflare bot protection nos sites grandes, (2) matching fuzzy de endereços entre sites com formatos diferentes, (3) sustentabilidade quando os sites atualizam estruturas.
+
+---
+
+[Expected Budget]
+Client Range: Não mencionado
+Requested: R$5-8k fixo + custo operacional de proxies $50-150/mês
+
+Milestones:
+- M1 (Semana 1): scraper de 1 site (Zap como referência) funcional com Playwright + proxy residencial + normalização de dados (bairro, rua, edifício, quartos, vagas, área, banheiros, valores, condomínio, andares, comodidades), modelo de dados em PostgreSQL
+- M2 (Semanas 2-3): scrapers para os 4 sites restantes (Viva Real, Chaves na Mão, OLX, Imovelweb) + scraper para o Quinto Andar (necessário para o cruzamento), todos seguindo o mesmo padrão de normalização para que o matching depois funcione
+- M3 (Semana 4): fuzzy matching de imóveis entre sites (rapidfuzz com normalização de endereço + área + quartos como chave composta), relatório de imóveis encontrados fora do Quinto Andar (CSV + HTML simples para visualização), cron diário, deploy em VPS pequeno, documentação para você ajustar threshold de matching e adicionar sites futuramente
+
+---
+
+[Proposal]
+
+Scraping de imóveis no Brasil tem três obstáculos que definem se o projeto funciona ou vira frustração em 2-3 semanas.
+
+Primeiro, Cloudflare. Zap, Viva Real, Imovelweb rodam bot protection. Selenium puro não passa. Uso Playwright com modo stealth, rotação de user-agent e comportamento humano (mouse, scroll, delays variados).
+
+Segundo, proxies residenciais. Datacenter proxy não passa em sites grandes brasileiros. BrightData ou Smartproxy residencial, $50-150/mês.
+
+Terceiro, matching entre sites. O mesmo imóvel aparece em Zap, Viva Real, Quinto Andar com endereços escritos de forma diferente. Normalização de endereço + fuzzy matching (rapidfuzz) por endereço + área + quartos.
+
+Observação honesta: scraping desses sites viola os termos de serviço deles. O risco legal cai sobre quem usa os dados, não sobre quem desenvolve. Importante você saber antes de começar.
+
+Stack: Python + Playwright + proxies residenciais + PostgreSQL para histórico + rapidfuzz para matching + cron diário + relatório CSV/HTML.
+
+Milestones:
+
+- M1 (Semana 1): scraper de Zap funcional com proxies, normalização
+- M2 (Semanas 2-3): scrapers de Viva Real, Chaves na Mão, OLX, Imovelweb + Quinto Andar
+- M3 (Semana 4): fuzzy matching, relatório de imóveis não captados, cron + deploy
+
+Estimativa: R$5-8k fixo. Custo operacional contínuo (proxies): $50-150/mês.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Semana 1:    M1 - Scraper de Zap com proxies + normalização
+Semanas 2-3: M2 - Demais scrapers + scraper do Quinto Andar
+Semana 4:    M3 - Fuzzy matching + relatório + cron + deploy
+
+---
+
+[Initial Message]
+
+Três pontos antes de começar.
+
+Primeiro, sobre o realismo do scraping. Zap Imóveis, Viva Real, Imovelweb e Quinto Andar rodam Cloudflare bot protection. Selenium puro ou requests simples não passam. Uso Playwright com modo stealth, rotação de user-agent e comportamento que parece humano. Mesmo assim, é uma corrida contra os times de anti-fraude desses sites. Eles atualizam de tempos em tempos, e o scraper precisa de ajuste a cada 2-3 meses para continuar funcionando. Por isso o custo operacional contínuo (proxies + minha hora de manutenção) é parte da realidade, não opcional.
+
+Segundo, sobre proxies. Datacenter proxy não passa em sites grandes brasileiros. Recomendo BrightData ou Smartproxy residencial. Custo $50-150/mês dependendo do volume diário de imóveis. Você cria a conta em seu nome e me dá acesso para configurar.
+
+Terceiro, observação honesta importante: scraping desses sites viola os termos de serviço deles. O risco legal cai sobre quem usa os dados (você), não sobre quem desenvolve a ferramenta. Importante você saber antes de fechar. Continuo se você está consciente.
+
+Sobre o matching com Quinto Andar: o desafio é que o mesmo imóvel aparece em sites diferentes com endereços escritos de forma variada ("Rua das Flores 123 ap 45" vs "R. das Flores nº 123/45" vs "Rua das Flores, 123, apartamento 45"). Faço normalização de endereço + fuzzy matching por (endereço normalizado + área + número de quartos) como chave composta. Threshold ajustável para você calibrar entre "false positives" e "imóveis perdidos".
+
+Stack: Python + Playwright + proxies residenciais + PostgreSQL + rapidfuzz para matching + cron diário + relatório CSV/HTML. 4 semanas, 3 milestones, R$5-8k fixo + $50-150/mês de proxies.
+
+Aleksandr

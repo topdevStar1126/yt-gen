@@ -1,0 +1,72 @@
+[Project Description]
+Original: Complete MVP of local childcare marketplace app (Katy/Fulshear, TX). Neighborhood-based platform connecting families with babysitters. Map browse, profiles, reviews, communication, booking requests. Two onboarding flows (families + babysitters) already done. Need: review codebase, complete MVP efficiently. Avoid overengineering. React Native preferred, Stripe preferred. Features remaining may include: profiles, availability, map, messaging, booking flow, notifications, payments, admin, ratings. MVP, not enterprise.
+English: Same.
+Client Name: Unknown (Katy/Fulshear, TX)
+Client Type: Founder building a local childcare marketplace, technically-aware enough to know "avoid overengineering" and value long-term scalability. Wants senior fit, not cheapest.
+Project Type: Continue existing React Native app + complete MVP features + integrate with existing backend. Strong fit with beta.voyaju.com architecture (marketplace + map + booking + two-sided).
+Complexity Tier: Medium. The existing onboarding is done, the remaining MVP work is well-defined. Real value is finishing without overbuilding.
+
+---
+
+[Expected Budget]
+Client Range: Not stated, values quality over price
+Requested: $4-8k fixed for MVP completion depending on what's remaining, or $45/hr if hourly preferred
+
+---
+
+[Proposal]
+
+Marketplace + map + booking + two-sided onboarding is exactly the pattern I shipped on beta.voyaju.com. Map-based service discovery, separate provider/consumer onboarding, booking flow, messaging. Closest direct match to your brief.
+
+Relevant work:
+
+- beta.voyaju.com - production marketplace with map browse, two-sided onboarding, booking, messaging
+- bichodata.com.br - Next.js SaaS production
+- prototype-production-f8dd.up.railway.app - SaaS dashboard prototype
+
+Stack for finishing your MVP:
+
+- React Native (Expo) matching existing
+- Stripe Connect for two-sided payments (escrow + payout to sitter after booking completes, the trust mechanism on a childcare platform)
+- Mapbox or Google Places for map
+- Expo Notifications for push
+- Backend whatever was started
+
+Individual developer, not agency.
+
+How I review existing codebases: day 1 is read before write. Map the structure, conventions, what's working vs stubbed, write a short note with findings and next steps. Match existing patterns, no refactoring what works unless asked.
+
+Communication: async Slack/Loom daily updates, 30-min weekly call. Small batches, early visibility.
+
+Availability: immediately. Timeline: 4-6 weeks for MVP completion.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Week 1:    Codebase review + findings note + first ticket shipped (validate fit)
+Weeks 2-4: Map browse, profiles, availability, booking flow, messaging
+Week 5:    Stripe Connect for payments + admin + ratings
+Week 6:    QA, App Store + Play Store submission
+
+---
+
+[Initial Message]
+
+Direct answer to your asks.
+
+Examples of marketplace/booking apps: beta.voyaju.com is the strongest match. Production marketplace with map-based service discovery, separate provider/consumer onboarding flows, booking flow with availability, and messaging. Same architectural pattern as your childcare app. I can walk through it on a call. Other relevant work: bichodata.com.br (Next.js SaaS in production), prototype-production-f8dd.up.railway.app (SaaS prototype with auth, billing, dashboard).
+
+Preferred stack: React Native (Expo) for mobile + Stripe Connect for two-sided payments + Mapbox or Google Places for map + Expo Notifications for push + whatever backend was already started. For a childcare platform specifically, I would push hard on Stripe Connect (not just Stripe Checkout) because escrow + payout-on-completion is the trust mechanism. Family pays at booking, money sits, sitter gets paid after the booking completes. That single design choice elevates trust significantly on a two-sided platform.
+
+Individual developer, not agency. I do the work myself, ship under my own name.
+
+Availability: immediately. Realistic timeline: 4-6 weeks for MVP completion depending on what is actually done vs what is stubbed in the existing code.
+
+How I review existing codebases: Day 1 is read before write. I map the directory structure, conventions, what is working vs what is stubbed/broken, run all the flows locally as a real user, then write a short note for you with findings + proposed next steps. I match existing patterns and avoid refactoring what already works unless you specifically ask. Ship a small visible change in the first 48 hours so we both see the fit.
+
+Communication: async Slack/Loom daily updates, 30-min weekly call. Ship in small batches so you can redirect early.
+
+Aleksandr

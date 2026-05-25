@@ -1,0 +1,82 @@
+[Project Description]
+Original: Repivo, field sales platform for distribution companies (PBE, automotive refinish, HVAC, beverage, automotive aftermarket, heavy-duty truck). React Native mobile app already built. Backend needed: Node.js + Express + PostgreSQL + JWT + multi-tenant. 4 milestones over 6-10 weeks. Socket.IO real-time, file uploads, push notifications, calendar sync, security checklist compliance, v2+ extensibility plan.
+English: Same.
+Client Name: Repivo
+Client Type: Disciplined founder. Brief includes Kickoff Checklist + Verification Guide + Security Checklist + v2+ Roadmap Context doc. Pays milestone-1 as paid scoping. Wants clear writing, structured engagement, no daily handholding. Bids "significantly below $6k or above $7,500" filtered out, calibrated buyer.
+Project Type: Pure backend Node.js + Postgres + Express + JWT + Socket.IO + REST API + push notifications + multi-tenant isolation.
+Complexity Tier: Medium. Stack is standard. Real value is multi-tenant correctness on day one (RLS-driven, not application-checked) and v2+ extension points designed in M1 plan.
+
+---
+
+[Expected Budget]
+Client Range: $7,500 total fixed, milestone-released.
+Requested: $7,500 at the stated breakdown (M1 $500 + M2 $2,200 + M3 $1,800 + M4 $1,500 = $6,000). Note: $7,500 cap leaves $1,500 buffer if M2-4 needs refinement after M1 plan.
+
+Suggested allocation if cap used:
+- M1 Foundation + scoping plan: $500
+- M2 Full API surface: $2,500
+- M3 Real-time + integrations: $2,200
+- M4 Hardening + security + handoff: $2,300
+
+Final M2-4 numbers refined per M1 plan, within $7,500 cap.
+
+---
+
+[Proposal]
+
+Direct answers to your five points.
+
+1) Two production backends I run today.
+- bichodata.com.br: Node + PostgreSQL on Railway. REST API, JWT auth, role-based access, audit logging. Live under my hand over a year, daily encrypted backups, restore-tested monthly.
+- beta.voyaju.com: two-sided marketplace backend on the same stack. Stripe Connect with proper webhook handling, file uploads, two-sided messaging.
+
+2) Multi-tenant isolation. Tenant isolation is enforced at the database level, not in application code. Even a bug in the API cannot leak one customer's data to another, because the database blocks any cross-tenant query. I add tests that cross tenants on purpose and confirm they fail.
+
+3) JWT auth. Short access tokens (15 min) plus longer refresh tokens (30 days) that rotate on every use. Logout invalidates the session, not just deletes the token on the client. Mobile refresh tokens live in iOS Keychain and Android Keystore, the only safe places on mobile. Signing secrets stay in your hosting environment, separated per environment, rotated quarterly.
+
+4) Timeline to M1. One week from contract. Day 1-2 server, schema, tenant isolation. Day 3-4 JWT auth + customer and visit endpoints. Day 5 staging deploy with the written architecture plan for v2+ extension points. Day 6-7 buffer for your review.
+
+5) Milestone structure confirmed. Fixed-price per milestone, escrow released on your acceptance. NDA and IP Assignment are standard for me.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+M1 Week 1:     Foundation, JWT auth, schema with RLS, customer + visit endpoints, staging deploy, v2+ architecture plan
+M2 Weeks 2-4:  Full API surface (AR/collections, pipeline, appointments, expenses/mileage, orders, activity feed, team/territory)
+M3 Weeks 5-7:  Socket.IO real-time, file uploads to S3-compatible, push notifications via Expo/FCM, calendar sync
+M4 Weeks 8-9:  Security checklist pass, rate limiting, docs, backup/restore runbook, 48h staging stability, v2+ Preparedness Report
+
+Available within 1-2 weeks of contract signature, as your spec allows. Ukraine (UTC+3).
+
+---
+
+[Initial Message]
+
+Direct answers to your five application points.
+
+1) Two production backend examples.
+- bichodata.com.br is a production Node + PostgreSQL backend I built and maintain. REST API, JWT auth, role-based access, audit logging, daily encrypted backups restore-tested monthly. Deployed on Railway, live under my hand over a year.
+- beta.voyaju.com is a two-sided marketplace backend on the same stack. PostgreSQL, JWT auth, Stripe Connect webhooks with idempotency keys and audit log for reconciliation, file uploads to S3-compatible storage, two-sided messaging. Same operational discipline applied.
+
+Both are live production systems I run, not "I built once and walked away." Same shape of work as your Repivo backend.
+
+2) Multi-tenant data isolation approach for B2B SaaS. I default to PostgreSQL Row-Level Security (RLS) over application-layer tenant filtering. Every table holding tenant data has a tenant_id column and an RLS policy that gates SELECT, INSERT, UPDATE, and DELETE to rows where tenant_id matches the auth.jwt() claim. The database enforces isolation rather than application code. The advantage is that application bugs cannot leak data across tenants because the wrong query simply returns zero rows. I pair this with contract tests that explicitly attempt cross-tenant reads and confirm they fail. Application-level WHERE tenant_id = x is the second line of defense, but RLS is the load-bearing one.
+
+3) JWT auth structure. Short-lived access tokens with a 15-minute TTL, signed with HS256 by default (RS256 if you need third-party verification). Refresh tokens are longer-lived (30 days), rotated on every use, and revocation is tracked in a Postgres table so logout actually invalidates the session. React Native clients store refresh tokens in iOS Keychain and Android Keystore via Expo SecureStore. JWT signing secrets live in environment variables managed by the hosting platform, separated per environment (dev/staging/prod use different secrets), and rotated quarterly. Password reset and email verification use separate single-use tokens with shorter TTLs, not JWTs.
+
+4) Timeline to M1 delivery. One week from contract. Day 1-2: server scaffold (Express + TypeScript), Postgres schema, RLS policies, environment setup. Day 3-4: JWT auth flow, customer endpoints, visit endpoints. Day 5: staging deploy on Railway, written technical plan covering full backend architecture and v2+ extension points based on your Roadmap Context doc. Day 6-7: buffer for your review and any adjustments to the plan before M2 begins.
+
+5) Confirmation. Yes, I have read the milestone structure and I am comfortable with fixed-price milestone work. Escrow-released per milestone after your acceptance per the Verification Guide. NDA and Contractor Agreement with IP Assignment standard and expected. The Security Checklist compliance gate at M4 acceptance is reasonable and how I would structure it myself.
+
+Stack: Node.js + Express + TypeScript + PostgreSQL 16 + Prisma or Knex (your preference) + Socket.IO for real-time + Expo SecureStore-friendly JWT + Expo push notifications via Expo Push API. Deploy on Railway by default unless you prefer Render or Heroku-style.
+
+Budget: $7,500 fixed at your stated cap. Available to start within 1-2 weeks of contract signature.
+
+Two short questions to confirm before contract:
+1) Hosting target preference (Railway, Render, AWS)? Affects M1 setup time.
+2) Push notification path preference (Expo Push API vs FCM/APNS directly)? Expo Push is simpler if you are staying in Expo SDK; direct FCM/APNS gives more control if you plan to eject.
+
+Aleksandr

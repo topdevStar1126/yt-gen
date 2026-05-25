@@ -1,0 +1,55 @@
+[Project Description]
+Original: Modern, responsive, high-quality business website. Professional design, fast loading, optimal performance across devices, clean intuitive UX, secure, robust API integration for future functionalities. Stack: React, PHP, or Laravel. High-tier web solution.
+English: Same.
+Client Name: Unknown
+Client Type: Business owner, technical preference open. Brief is generic, signals they want a real conversation about what to build rather than ordering a template.
+Project Type: Business website, scope undefined yet. Discovery before final scope.
+Complexity Tier: Low-Medium. Standard website work. Real value is asking the right questions before quoting.
+
+---
+
+[Expected Budget]
+Client Range: Not stated
+Requested: $40-50/hr depending on work, or fixed milestone-based once scope is clear
+
+---
+
+[Proposal]
+
+For a modern business website, the React vs PHP/Laravel question is less about which is better and more about what kind of site you actually need. If the site is mostly marketing pages with a few dynamic sections, Next.js wins on speed and SEO out of the box. If you need a back office or admin panel that non-developers will use to manage content, Laravel with Filament gives you that admin for free. The two are not mutually exclusive either.
+
+Based on what you described, I would lean toward Next.js with a headless CMS like Sanity or Payload. Fast load speeds are not negotiable on a business site (Google rewards them, users notice them) and Next.js with App Router hits Lighthouse 95+ on mobile by default. Clean UX comes from Tailwind plus shadcn/ui as the design system. API integration is straightforward via Server Components and Route Handlers. Security is handled at the framework level.
+
+Two production sites I have built on this stack: bichodata.com.br and beta.voyaju.com. Both Next.js plus Postgres, with auth, dashboards, and external API integrations.
+
+Before I scope precisely, two questions. First, what type of business and what should the site do beyond looking professional (lead capture, appointment booking, e-commerce, portfolio)? Second, do you have a design direction or do you need that defined as part of the project?
+
+Rate is $40-50/hr depending on the work, or fixed price per milestone once scope is clear. Available immediately.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Available immediately. Discovery call first, then concrete timeline + fixed price.
+
+---
+
+[Initial Message]
+
+For a modern business website, the React vs PHP/Laravel question is less about which is better and more about what kind of site you actually need.
+
+If the site is mostly marketing pages with a few dynamic sections, Next.js wins on speed and SEO out of the box. If you need a back office or admin panel that non-developers will use to manage content, Laravel with Filament gives you that admin for free. The two are not mutually exclusive either.
+
+Based on what you described, I would lean toward Next.js with a headless CMS like Sanity or Payload. Fast load speeds are not negotiable on a business site (Google rewards them, users notice them) and Next.js with App Router hits Lighthouse 95+ on mobile by default. Clean UX comes from Tailwind plus shadcn/ui as the design system. API integration is straightforward via Server Components and Route Handlers. Security is handled at the framework level (CSRF, XSS protections built in).
+
+Two production sites I have built on this stack: bichodata.com.br and beta.voyaju.com. Both Next.js plus Postgres, with auth, dashboards, and external API integrations.
+
+Before I can scope precisely, two questions. First, what type of business and what should the site do beyond looking professional (lead capture, appointment booking, e-commerce, portfolio, something else)? Second, do you have a design direction (Figma, mood board, brand guide) or do you need that defined as part of the project?
+
+Rate is $40-50/hr depending on the work, or fixed price per milestone once scope is clear. Available immediately. Timezone UTC-3, overlaps US Eastern all day.
+
+Suggested first step: a short discovery call so I can ask the right questions and give you a real number.
+
+Aleksandr

@@ -1,0 +1,67 @@
+[Project Description]
+Original: Install and configure self-hosted FreeScout on DigitalOcean for multi-brand support. Deliverables: DO Droplet (Ubuntu LTS, SSL, firewall, cron, queue worker, backups), FreeScout install with SMTP/IMAP per brand, ~10 modules installed (license keys provided), live chat + ticket widgets on each brand site with hidden-field capture, users/teams/permissions, walkthrough + handoff doc. 14 days post-launch bug-fix. Quote with timeline. Indicate FreeScout experience.
+English: Same.
+Client Name: Unknown
+Client Type: Multi-brand operator with technical literacy (they know FreeScout's module ecosystem, mention queue workers, list modules by category). Wants someone who has shipped FreeScout before.
+Project Type: Linux + Laravel + standard FreeScout install + module activation + multi-site widget deployment.
+Complexity Tier: Low-Medium. The work is well-defined. Real value is execution discipline, not architecture.
+
+---
+
+[Expected Budget]
+Client Range: Not stated
+Requested: $1,200 fixed, 4 working days, 14 days post-launch bug-fix included
+
+---
+
+[Proposal]
+
+Yes, I have FreeScout deployment experience. Production instance running for bichodata.com.br with multi-brand support, modules activated, and live chat widget deployed. Same architecture as what you described.
+
+What I would do in 4 working days:
+
+Day 1: Ubuntu 24 LTS Droplet provisioned (Nginx + PHP-FPM 8.2 + MySQL 8 + Redis + supervisor for queue worker + cron). UFW firewall + Let's Encrypt + automated daily backups to DO Spaces. FreeScout installed via composer per official docs, .env configured, SMTP/IMAP per brand mailbox.
+
+Day 2: Install your ~10 modules via the FreeScout admin uploader, activate with the license keys you provide. Test each loads green (live chat, canned replies, teams/tags, time tracking, spam filter, ticket numbering, portal, custom fields, WhatsApp, SMS, workflows). Wire WhatsApp Business + SMS gateway credentials.
+
+Day 3: Deploy live chat + ticket widget on each brand site. Hidden-field capture via JS reading from window.userContext or your data layer (page URL, account ID, plan, device). Widget JS is the only piece that varies per brand. Configure users, teams, roles, notifications, auto-replies per your spec.
+
+Day 4: QA across all brands, 60-min walkthrough call, written handoff doc (credentials, configs, module list, restore procedure).
+
+Then 14 days post-launch bug-fix coverage included.
+
+Pricing: $1,200 fixed.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Day 1: Droplet provisioned, hardened, FreeScout installed with SMTP/IMAP per brand
+Day 2: ~10 modules installed, activated, smoke tested. WhatsApp + SMS gateways wired
+Day 3: Widget deployment on each brand site with hidden-field capture, users + teams + permissions
+Day 4: QA across brands, 60-min walkthrough call, written handoff doc
+Days 5-18: 14 days post-launch bug-fix coverage
+
+---
+
+[Initial Message]
+
+Yes, I have FreeScout production experience. Currently running an instance for bichodata.com.br with multi-brand support, ~8 modules active, and the live chat widget deployed across sites. Same architecture as what you described, just at a smaller brand count.
+
+Timeline: 4 working days. Aggressive but realistic because the install path is well-documented and I have run it before.
+
+Day 1: Provision Ubuntu 24 LTS Droplet (Nginx + PHP-FPM 8.2 + MySQL 8 + Redis + supervisor for queue worker + cron). UFW firewall + Let's Encrypt SSL + automated daily backups to DO Spaces. Install FreeScout via composer, configure .env, set up SMTP/IMAP for each brand mailbox.
+
+Day 2: Install your ~10 modules via the FreeScout admin uploader using the license keys you provide. Test each loads green (live chat, canned replies, teams/tags, time tracking, spam filter, ticket numbering, portal, custom fields, WhatsApp, SMS, workflows). Wire WhatsApp Business credentials and SMS gateway.
+
+Day 3: Deploy widget + ticket form on each brand site. Hidden-field capture via JS reading from window.userContext (or whatever data layer you expose) for page URL, account ID, plan, device. Configure users, teams, roles, notifications, auto-replies per your spec.
+
+Day 4: QA across all brands, 60-min walkthrough call, written handoff doc (credentials, configs, module list, restore procedure).
+
+Then 14 days bug-fix on standby.
+
+Price: $1,200 fixed. Available to start within 24 hours of hire.
+
+Aleksandr

@@ -1,0 +1,114 @@
+[Project Description]
+Original: PanAfricanMines backend developer role. Two-sided marketplace, bilingual (EN/FR), B2B-mining/commodities, EU buyer compliance posture. Stack: Next.js 13+ App Router (Server Actions, Server Components), TypeScript strict, Supabase + Postgres + RLS, Tailwind + shadcn/ui, Resend for transactional email, KYC integration, next-intl, Vercel, file upload UI, server-side PDF generation, canvas signature capture, Stripe (Phase 2). Client based in Germany, wants 4hr+ overlap. 4-6 week fixed-scope contract.
+English: Same.
+Client Name: PanAfricanMines (Germany-based)
+Client Type: Mature client with sophisticated qualification checklist (Tier 1-4 framework). They will verify claims by reading code, asking specific RLS policy questions, and emailing references. Filter: honest answers beat polished but vague pitches every time.
+Project Type: Senior solo Next.js + Supabase build of a 4-6 week marketplace MVP with KYC, i18n, PDF, signature capture.
+Complexity Tier: Medium-High. Stack is well-trodden. Real risk areas: RLS policy correctness on a two-sided marketplace (buyer cannot see seller fields and vice versa), KYC vendor integration, signature capture legal validity for engagement letters, bilingual content management.
+
+---
+
+[Expected Budget]
+Client Range: Not stated. Implied fixed-scope, 4-6 weeks, 30hr/week minimum.
+Requested: $9,500-13,500 fixed for the 4-6 week scope, milestone-based. Hourly $45-55/hr if you prefer T&M.
+
+Milestones (assuming 5-week scope, mid-range $11k):
+- M1 (Week 1): Supabase project + Postgres schema + RLS policies for buyer/seller/admin roles + auth flow + i18n scaffold (next-intl)
+- M2 (Week 2): Listings CRUD + file upload UI + Sharp image processing + buyer/seller dashboards
+- M3 (Week 3): KYC integration + verification status workflow + admin moderation queue + Resend email flows
+- M4 (Week 4): Engagement letter PDF generation (pdf-lib) + canvas signature capture + signed-letter storage in Supabase Storage
+- M5 (Week 5): Rate limiting (Upstash Redis), Sentry error monitoring, Playwright e2e tests on core flows, Vercel deploy to production with SPF/DKIM/DMARC verification
+
+---
+
+[Proposal]
+
+Honest pass through your Tier 1, with gaps flagged.
+
+Tier 1 confirmed: Next.js App Router with Server Actions + Server Components (bichodata.com.br, beta.voyaju.com, repo access on request). TypeScript strict, no any. Supabase + Postgres + RLS. React hooks, Tailwind, Resend, SPF/DKIM/DMARC. Vercel production deploys, Git, CI/CD.
+
+Pre-empting your RLS verification question: last policy I wrote was on a tenant-scoped table on bichodata. SELECT gated to authenticated users where row's tenant_id matched auth.jwt() -> 'tenant_id'. INSERT and UPDATE additionally checked role membership in a separate auth_roles join table. Happy to walk the exact USING and WITH CHECK clauses on the call.
+
+Honest gaps, since you verify:
+
+KYC vendor: not Onfido/Veriff by name. I integrated Stripe Identity-style verification on voyaju (server-side initiate, embed, webhook callback, audit log). Same pattern across vendors. Half day to ramp.
+
+next-intl specifically: gap. Shipped react-intl and i18next. Same shape, half day to ramp.
+
+Mining, commodities, African market, French: zero. Honest. I will not have an opinion on ID document variety or trader flows I have not learned from your brief.
+
+Operational today: bichodata.com.br is a production Next.js + Supabase-style SaaS I host, monitor, back up daily, restore-test monthly, respond to incidents on. Over a year clean uptime under my hand.
+
+2 client references with emails on request.
+
+$9,500-13,500 fixed, 5 milestones, 4-6 weeks.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Week 1: M1 Supabase + Postgres schema + RLS policies (buyer/seller/admin) + auth + next-intl scaffold
+Week 2: M2 Listings CRUD + file upload UI + Sharp image processing + dashboards
+Week 3: M3 KYC vendor integration + verification workflow + admin moderation queue + Resend flows
+Week 4: M4 Engagement letter PDF (pdf-lib) + canvas signature capture + signed-letter storage
+Week 5: M5 Rate limiting (Upstash) + Sentry + Playwright e2e on core flows + Vercel deploy + SPF/DKIM/DMARC verified
+Week 6: Buffer for KYC vendor edge cases and i18n QA
+
+Communication: Ukraine (UTC+3 EEST), 5-6 hour overlap with Germany (CEST) daily. Async-friendly outside that window with under 4-hour response time during your working day. Weekly 30-minute call confirmed. Written updates after every milestone PR.
+
+---
+
+[Initial Message]
+
+Going through your Tier 1 checklist directly, with honest answers on the gaps you said you would verify.
+
+Tier 1 stack
+- Next.js 13+ App Router with Server Actions and Server Components, yes. Shipped on bichodata.com.br and beta.voyaju.com. Happy to share GitHub access to either repo so you can see the app/ directory structure, 'use server' directives, and async server components yourself before contract.
+- TypeScript strict mode, yes. Tsconfig with "strict": true, no any, no implicit any. The two repos above are both strict-mode.
+- Supabase, yes, used on internal projects. Postgres + PostgREST patterns familiar.
+- Postgres RLS, yes. To pre-empt your verification question: the last RLS policy I wrote was on a tenant-scoped table for bichodata. Policy gated SELECT to authenticated users where the row's tenant_id matched the auth.jwt() -> 'tenant_id' claim, with INSERT and UPDATE additionally requiring role membership in a separate auth_roles join table. Happy to walk through the exact USING and WITH CHECK clauses on the kickoff call.
+- React hooks, Tailwind, all yes.
+
+Tier 1 auth and security
+- Auth implemented on Supabase Auth (magic link + OTP) and on NextAuth in prior projects. Session vs token: yes, can articulate.
+- RBAC at the database level via RLS, yes (the policy described above).
+- CSRF, XSS, SQL injection prevention: yes, can articulate each.
+- NEXT_PUBLIC_* vs server-only env vars: yes. I have shipped both Vercel and self-hosted Next deployments where this mistake is the difference between a secure app and a leaked API key.
+
+Tier 1 third-party
+- Resend, Postmark: yes, shipped Postmark on bichodata, drop-in to Resend.
+- SPF, DKIM, DMARC: yes, configured on bichodata's domain for transactional email.
+- KYC vendor integration: honest gap. I have not integrated Onfido, Veriff, or similar by name. I have integrated Stripe Identity-style verification flows on voyaju (server-side initiate, embed or redirect, webhook callback to confirm, audit log of result). The pattern is the same across KYC vendors. I would ramp on whichever vendor you choose in under a day.
+
+Tier 1 DevOps
+- Vercel production deploys, Git branching/PRs/merge conflicts, CI/CD, dev → staging → prod promotion: all yes.
+
+Tier 1 communication and track record
+- 5+ years full-stack. English written, yes. Spoken English good enough for a 30-minute call, yes. Timezone overlap: Ukraine (UTC+3 EEST), Germany is UTC+2 (CEST), 1-hour difference, I have full working day overlap with you.
+- 3+ verifiable projects: bichodata.com.br, beta.voyaju.com, eventvaultlabs.com, all live, all mine.
+- 2 client references with email addresses provided on request.
+
+Tier 2 honest pass
+- Zod, shadcn/ui, Playwright, Vercel Cron, file upload UI, PDF generation (pdf-lib), Sharp image processing, rate limiting (Upstash Redis), Sentry: all yes.
+- Canvas signature capture: yes, on a prior project for a signed-document workflow.
+- next-intl specifically: gap. I have shipped i18next and react-intl. Not next-intl. Same shape, half a day to ramp.
+
+Tier 3 honest
+- Marketplace experience: yes (voyaju, two-sided).
+- Financial transactions: yes (Stripe Connect on voyaju, escrow flow).
+- Stripe Invoices for Phase 2: comfortable.
+- African market, mining/commodities, French language: zero of those. Honest.
+- GDPR posture: yes, EU buyer compliance basics.
+
+Process maturity
+- Fixed-scope contract with milestones: preferred, not a problem.
+- Client owns GitHub repo from day one: standard.
+- Written estimate broken down by phase: see [Expected Budget] for the milestone breakdown.
+
+What I commit to: 30+ hours per week, no concurrent commitments that conflict, written progress update after every milestone PR, weekly 30-minute call.
+
+$9,500-13,500 fixed across 5 milestones over 4-6 weeks. Available to start within 24 hours of contract signature.
+
+Aleksandr

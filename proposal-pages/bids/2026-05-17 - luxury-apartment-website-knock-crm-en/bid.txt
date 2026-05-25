@@ -1,0 +1,68 @@
+[Project Description]
+Original: Premium luxury apartment building website. UX/UI design + full development. Brand identity already exists. Core pages: home, floor plan listing with filtering (size/layout/availability), individual floor plan detail pages, amenities, location with Google Maps + POIs, contact/lead capture. Integrations: Knock CRM for lead workflow, resident portal link, Instagram feed embed, contact forms. Responsive, SEO, performance, polished interactions. $4,500 total ($1,000 design + $3,500 dev).
+English: Same.
+Client Name: Unknown
+Client Type: Property owner or marketing director at a luxury multifamily building. Brand exists, they need site that feels as premium as the property. Budget is real but tight for "luxury" framing, suggests smaller building rather than national portfolio. Detail-orientation in the brief signals they will review pixel work carefully.
+Project Type: Next.js + headless CMS + Tailwind + Knock CRM + Google Maps + Instagram embed.
+Complexity Tier: Medium-Low. Scope is standard real estate marketing site. Difference is execution polish (typography, motion, image performance) and Knock CRM lead routing setup.
+
+---
+
+[Expected Budget]
+Client Range: $4,500 fixed ($1,000 design + $3,500 dev) stated.
+Requested: Accept $4,500 at the stated split. 5-6 weeks calendar time. Includes one revision round on Figma + one revision round on deployed site.
+
+Out of scope but available add-on: 3D virtual tour integration ($600), Spanish/multilingual ($800), advanced AB testing on lead-capture variants ($400).
+
+---
+
+[Proposal]
+
+Three observations on what makes a luxury real estate site feel premium in production, beyond the Figma layer.
+
+First, image performance is the whole game. Luxury sites lose visitors at the hero. Next.js Image with priority above-the-fold, AVIF + WebP from CDN, sized variants per device, lazy below the fold. Lighthouse 95+ mobile, not for Google rankings but because nothing kills "premium feel" faster than a hero loading in stages.
+
+Second, the floor plan filter UX is where most real estate sites get sloppy. Filters update the URL (shareable, bookmarkable), restore on back nav, never reflow the grid mid-scroll. shadcn/ui filters + URL state via nuqs.
+
+Third, Knock CRM only works in production if the form submits idempotently with a fallback log. Knock occasionally rate-limits or times out, especially at launch. I write to your DB first, then push to Knock with retry. If Knock is down, you still have the lead.
+
+Stack: Next.js 15 + TypeScript + Tailwind + shadcn/ui + Sanity CMS (your team edits floor plans, amenities, copy without dev), Google Maps JS API with custom POI markers, Instagram Basic Display API, Vercel deploy.
+
+Maps directly to what I run today: beta.voyaju.com is a real-estate-adjacent marketplace with map browsing, filtered listings, lead-flow integration, mobile-responsive. I built it and maintain it in production.
+
+$4,500 at your stated split, 5-6 weeks, one Figma revision + one live-site revision included.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Week 1:    Discovery + sitemap + content inventory + Figma wireframes (low-fi)
+Week 2:    Figma high-fidelity design for all key pages (home, floor plan listing, floor plan detail, amenities, location, contact). 1 revision round included.
+Week 3:    Frontend build (home, floor plan listing with filter + URL state, amenities, location with Google Maps + custom POIs)
+Week 4:    Floor plan detail pages with media gallery, Sanity CMS schema for content editing, Instagram feed embed
+Week 5:    Knock CRM integration with idempotent submission + fallback log, contact forms with validation, resident portal link, SEO metadata + sitemap + robots.txt
+Week 6:    Performance pass (Lighthouse 95+ mobile), 1 revision round on live site, deploy to production on Vercel, hand-off docs
+
+---
+
+[Initial Message]
+
+Three observations on what makes a luxury real estate site actually feel premium in production, beyond the Figma layer.
+
+First, image performance is the whole game. Luxury sites lose visitors at the hero. Next.js Image with priority on above-the-fold, AVIF and WebP variants served from CDN, sized variants per device, lazy loading below the fold. Target Lighthouse 95+ on mobile. The reason is not Google rankings, it is the fact that nothing kills "premium feel" faster than a hero that pops in stages while the user is staring at it.
+
+Second, the floor plan listing filter UX is where most real estate sites get sloppy. Filters need to update the URL (so a filtered view is shareable and bookmarkable), restore correctly on back navigation, and never reflow the grid layout when the user is mid-scroll. The right pattern is shadcn/ui filter primitives + URL state with nuqs (query string sync). Simple, fast, no animation glitches, deep-linkable from email campaigns.
+
+Third, Knock CRM integration only works reliably in production if your contact form is idempotent and you have a fallback log. Knock occasionally rate-limits or times out, especially during launch traffic spikes. I write the submission to your Postgres (or Vercel KV) first, then push to Knock with retry. If Knock is down, you still have the lead in your own database, not a lost prospect with nowhere to go. This is the kind of thing that only shows up the week you launch.
+
+Stack: Next.js 15 (App Router) + TypeScript + Tailwind + shadcn/ui + Sanity CMS for content (your team edits floor plan info, amenities copy, hero images without needing me), Google Maps JavaScript API with custom POI markers styled to your brand, Instagram Basic Display API for the feed, deployed on Vercel.
+
+Production work that maps directly: beta.voyaju.com is a real-estate-adjacent marketplace I built and maintain with map-based browsing, filtered listings, two-sided lead-flow integration, and mobile-responsive across all screens. Same problem shape as your floor plan listing + map browse + contact capture pattern.
+
+Honest gap to flag: I have not specifically done a luxury multifamily marketing site for a Class A building. My production work skews to functional platforms (SaaS, marketplaces, content portals) rather than luxury brand showcases. If your priority is heavy animation work and editorial-style art direction over functional polish, you may want a designer-first shop. If your priority is a fast, polished, conversion-focused site that your team can edit without calling a developer, I am the right fit.
+
+Budget: $4,500 at your stated split ($1,000 design + $3,500 dev). 5-6 weeks calendar time, one revision round on Figma, one on the deployed site. Available to start within 24 hours of contract signature.
+
+Aleksandr

@@ -1,0 +1,88 @@
+[Project Description]
+Original: Network of 6 commodity-focused information websites (uranium, lithium, copper, nickel, PGM, gold/silver). Next.js App Router stack. First task: 15-item homepage punch-list on uraniumtracker.com (8-15 hours). Future work: ongoing fixes across 6 sites + scraping (prices, news, financial data, insider transactions) + parent hub site aggregating live data. Long-term partner sought.
+English: Same.
+Client Name: Unknown (commodity network operator)
+Client Type: Sole operator running 6 sites, tight budget but real long-term pipeline. Honest, technical, no-fluff communicator. Filter is on real strengths over yes-to-everything. The 7 application questions are explicit verification gates.
+Project Type: Next.js fixes + ongoing scraping work + hub aggregation site.
+Complexity Tier: Low for the punch-list (visual fixes, conditional renders, data-source bindings). Medium-High for future scraping and hub site work.
+
+---
+
+[Expected Budget]
+Client Range: Tight, ongoing pipeline. Punch-list ~8-15 hours implied.
+Requested: $35/hr for the punch-list (10-12 hours estimated = $350-420). Long-term ongoing work at the same rate, or fixed-price per future task once scope is clear.
+
+---
+
+[Proposal]
+
+Honest answers to your seven questions.
+
+1) Next.js App Router. Yes, primary stack for over two years. Production today: bichodata.com.br and beta.voyaju.com. Comfortable reading existing code, finding the right component, shipping the fix without breaking the rest.
+
+2) SEO. Yes. Server-side rendering matters because Google indexes the HTML response from the server; client-rendered content is missed or indexed late on smaller domains. JSON-LD schema (Article, Product, Organization, BreadcrumbList) shipped in production. Search Console used regularly for sitemap submission, coverage debugging, Core Web Vitals.
+
+3) Web scraping is the strongest part of my portfolio for your future pipeline.
+
+bichodata.com.br is a Brazilian Federal Lottery statistics platform I built and run. It scrapes the official Loteria Federal draws on schedule, stores every result, and computes overdue statistics (which numbers, hundreds, and "bichos" of Jogo do Bicho have not been drawn for the longest). Same shape as your commodity hub: scheduled scrapers pull from external sources, normalize the data, store it in Postgres, render tables that update without users waiting. Also published as a mobile app.
+
+trendscout.co.uk is a TikTok Shop analytics platform I built. The pipeline scrapes TikTok Shop on a 6-hour sync cycle and aggregates videos, products, trending categories, and creator performance into searchable dashboards. Subscription-gated, multi-tenant. Closer in shape to the parent hub site you mentioned, with multiple data dimensions surfaced through ranked tables.
+
+Tools by case: Playwright for sources that load via JavaScript or have bot protection, with stealth plugin, user-agent rotation, and human-behavior delays. Cheerio for static HTML, much faster when JS rendering is not needed. Pagination via cursor loops or page-number iteration. Rate limiting via throttled queues. Residential proxies (BrightData, Smartproxy) for bot-protected sources.
+
+4) Hub site aggregating live data. Yes, both projects above have this exact shape. The pattern I would use for your commodity hub: scheduled scrapers write to Postgres, Next.js ISR reads from Postgres at revalidate, prices update every few minutes without hammering sources or your Vercel bill. Same architecture I run on bichodata and trendscout today.
+
+5) UX/UI. Yes. I spot broken layouts, weird spacing, low-contrast text, missing images, and mobile breakpoint failures. bichodata went through a UX pass where I tightened hero spacing, fixed WCAG AA contrast failures, rebuilt the table layout for mobile.
+
+6) Tools. VS Code with Cursor. Git/GitHub daily. Vercel for Next.js deploys, env vars, preview deployments per PR.
+
+7) Availability. Ukraine, UTC+3. 25-30 hours/week immediately. Lithia is on US Eastern Time, so we are 7 hours apart in summer. I shift my schedule into the evening on my side to give you a solid 4-5 hours of synchronous overlap with your morning (your 9 AM ET is my 4 PM, your 2 PM ET is my 9 PM). Outside that window I am async-friendly with under 2-hour response time during your working day.
+
+For the uranium punch-list: $35/hour, 10-12 hours estimated.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Uranium punch-list (8-15 hour scope): 2-3 working days from start. Screenshot per item, live URL verified by me in browser before reporting complete.
+
+Long-term: available 25-30 hours/week ongoing. Future scraping projects and the hub site quoted per task.
+
+---
+
+[Initial Message]
+
+Honest answers to your seven questions.
+
+1) Next.js App Router. Yes, my primary stack for over two years. Production projects I built and still run include bichodata.com.br (live SaaS) and beta.voyaju.com (marketplace). I am comfortable reading existing code, finding the right component, and shipping the fix without breaking the rest of the app. I have shipped 6+ Next.js projects, App Router on every recent one.
+
+2) SEO. Yes. Server-side rendering matters because Google indexes the HTML response that comes back from the server. Client-side-rendered content can be missed or indexed late, especially on smaller domains that Google crawls less aggressively. JSON-LD schema markup I have implemented in production (Article, Product, Organization, BreadcrumbList, FAQPage). Google Search Console I use regularly for sitemap submission, indexing coverage debugging, mobile usability errors, and Core Web Vitals review.
+
+3) Web scraping. Yes, this is where my portfolio is strongest for your future pipeline.
+
+bichodata.com.br is a Brazilian Federal Lottery statistics platform I built and run. It scrapes the official Loteria Federal draws on schedule, stores every result in Postgres, and computes overdue statistics. The site shows which dezenas (tens), centenas (hundreds), and "bichos" (animals from the Jogo do Bicho numbers game) have not appeared for the longest. Daily scheduled jobs run under Railway cron with retry logic, structured error logging, and dead-letter handling when the source changes its HTML and my parser breaks. The site also ships as a mobile app on Google Play.
+
+trendscout.co.uk is a TikTok Shop analytics platform I built. The scraping pipeline syncs every 6 hours and aggregates TikTok Shop data across Videos, Products, Trending categories, Categories, Creators, and Tracking watchlists. Subscription-gated, multi-tenant. This is exactly the shape of the parent hub site you described in question 4: parent platform aggregating multiple data dimensions from underlying sources into ranked tables.
+
+Tools by case:
+- Playwright when the source loads data via JavaScript or has bot protection. Stealth plugin, realistic user-agent rotation, mouse movement and scroll simulation, randomized delays.
+- Cheerio for fast HTML parsing when the source is static. 10-50x faster than Playwright when JS rendering is not needed.
+- Puppeteer for legacy projects only. Playwright is the better tool today.
+
+I handle pagination via cursor-based loops or page-number iteration depending on the site. Rate limiting is handled with a throttled queue (Bottleneck library or custom delay logic) so I never hammer a source. For bot-protected sites I use residential proxies (BrightData or Smartproxy) and human-behavior delays.
+
+4) Top-of-funnel hub site aggregating live data. Yes, both projects above have this shape. bichodata aggregates lottery draws from a single official source and computes derived statistics displayed in tables, cached at the edge with ISR so users get instant page loads. trendscout aggregates TikTok Shop data across multiple sub-domains (videos, products, creators) into a unified ranked-table view. The pattern I would use for your commodity hub: scheduled scrapers write to Postgres on cron, Next.js ISR pages read from Postgres at revalidate time, prices update every few minutes without hammering your sources or your Vercel bill.
+
+5) UX/UI. Yes, I can spot broken layouts, weird spacing, low-contrast text, missing or broken images, inconsistent typography, mobile breakpoint failures, and layout shifts. An example where I improved UX: bichodata.com.br went through a pass where I tightened hero spacing, fixed contrast failures (WCAG AA), rebuilt the table layout for mobile so it stops squashing on narrow screens.
+
+6) Tools. VS Code with Cursor for AI-assisted edits. Git/GitHub daily, branch + PR + review workflow. Vercel for Next.js deploys including environment variable management, preview deployments per PR, and edge function configuration.
+
+7) Availability and timezone. Ukraine, UTC+3. 25-30 hours per week available immediately. Lithia, Florida is on US Eastern Time, so we are 7 hours apart in summer (6 hours in winter). I shift my schedule into the evening on my side to give you a solid 4-5 hours of synchronous overlap with your morning. Your 9 AM ET is my 4 PM. Your 2 PM ET is my 9 PM. Outside that window I am async-friendly with under 2-hour response time during your working day. If you need earlier US Eastern hours regularly, I can shift further. Daily standup or async update over Slack/Loom either way.
+
+For the uranium homepage punch-list: $35/hour, 10-12 hours estimated for the 15 items. Screenshot per item as completed. I will not report done until I have opened the live URL in my browser and confirmed each fix visually. I expect you to verify the same way before paying.
+
+Available to start within 24 hours of contract. Long-term partnership is exactly what I prefer.
+
+Aleksandr

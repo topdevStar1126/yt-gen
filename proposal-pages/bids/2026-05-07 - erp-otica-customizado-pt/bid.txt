@@ -1,0 +1,67 @@
+[Project Description]
+Original: ERP customizado para óticas. Fluxo intuitivo otimizado para operações diárias da ótica. Emissão fácil de notas fiscais, orçamentos, ordens de serviço, relatórios gerenciais. Coleta e gestão de dados de clientes, histórico de compras, controle de estoque (lentes, armações, acessórios), gestão de processos de laboratório. Adicionais: gestão de vendas, agendamento de consultas, controle financeiro básico, integração com leitores de código de barras. Objetivo: aumentar eficiência, melhorar atendimento, dar insights estratégicos.
+English: Custom ERP for optical stores. Optical workflow (prescriptions, lab orders), inventory with variants (lenses + frames), NFe + NFS-e, appointments, barcode integration.
+Client Name: Unknown (Brasil)
+Client Type: Dono de ótica (ou pequena rede) que cansou de planilha + sistema genérico que não atende. Provavelmente já testou os SaaS do mercado (ÓticaSmart, Multivisão, etc.) e não se encaixaram, ou quer marca própria.
+Project Type: Laravel 11 + Filament 3 + Spatie + PostgreSQL + l10n-brazil + barcode HID.
+Complexity Tier: Medium-High. As partes técnicas são bem definidas, mas o domínio específico de ótica (receita médica, OS de lab, estoque com variantes complexas) é o que diferencia ERP genérico de ERP para ótica.
+
+---
+
+[Expected Budget]
+Client Range: Não mencionado
+Requested: Preço fixo, 5 semanas, R$18-30k
+
+Milestones:
+- M1 (Semana 1): modelo de dados específico para ótica (clientes com prescrição, ordens de serviço de laboratório com status tracking, estoque com variantes complexas de lentes e armações), localização fiscal brasileira (NFe + NFS-e via l10n-brazil), infraestrutura
+- M2 (Semanas 2-3): cadastros (clientes, fornecedores, produtos com variantes, laboratórios parceiros), vendas + orçamentos + emissão de ordens de serviço, integração com fluxo de laboratório (envio, lentes prontas, montadas, prontas para retirar), leitura de código de barras via leitor HID padrão (qualquer leitor USB serve)
+- M3 (Semana 4): emissão de NFe (produtos) + NFS-e (serviços) + venda híbrida com ambos no mesmo cupom, financeiro básico (contas a pagar/receber, fluxo de caixa), agendamento de consultas de exame
+- M4 (Semana 5): relatórios gerenciais (vendas por período/produto/vendedor, top frames, conversão de orçamento em venda, status do laboratório), treinamento por papel (vendedor, gerente, financeiro), go-live com suporte
+
+---
+
+[Proposal]
+
+ERP para ótica não é só "ERP genérico com tela de produto". O fluxo de uma ótica tem três peças específicas que ERPs comuns não tratam bem:
+
+1. Receita médica + ordem de serviço de laboratório. Cada venda de óculos tem prescrição (esfera, cilindro, eixo por olho, adição, DNP) e gera uma OS para o laboratório com prazo de entrega e status (enviada, lentes prontas, montadas, prontas para retirar). Sem isso bem modelado, a equipe perde tempo conferindo planilhas.
+
+2. Estoque com variantes complexas. Lentes têm centenas de variantes (material, marca, tratamento, tipo de visão). Armações têm marca/modelo/cor/tamanho. Modelo de dados padrão não atende. Modelo específico para ótica desde o M1.
+
+3. Fiscal: NFe (produtos: armações, acessórios) + NFS-e (serviços: exame de vista) + venda híbrida com ambos no mesmo cupom. Uso l10n-brazil + integração com webservice da prefeitura para NFS-e.
+
+Stack: Laravel 11 + Filament 3 (admin pronto, CRUD auto-gerado, ágil para fluxos de ótica) + Spatie packages + PostgreSQL + l10n-brazil + leitor de código de barras via input HID padrão.
+
+Milestones:
+
+- M1 (Semana 1): modelo de dados específico para ótica + localização fiscal
+- M2 (Semanas 2-3): cadastros, vendas, orçamentos, OS, integração com laboratório, código de barras
+- M3 (Semana 4): NFe + NFS-e, financeiro básico, agendamento de consultas
+- M4 (Semana 5): relatórios gerenciais, treinamento, go-live
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Semana 1:    M1 - Modelo de ótica + localização fiscal
+Semanas 2-3: M2 - Cadastros, vendas, OS de laboratório, código de barras
+Semana 4:    M3 - NFe + NFS-e, financeiro, agendamento
+Semana 5:    M4 - Relatórios, treinamento, go-live
+
+---
+
+[Initial Message]
+
+Três pontos antes do M1.
+
+Primeiro, sobre OS de laboratório. Vocês têm laboratório próprio (o serviço de corte e montagem é interno) ou trabalham com laboratórios parceiros (Essilor, Zeiss, terceirizados)? Muda a modelagem da OS. Laboratório interno: tracking só interno, status manual. Laboratório terceiro: integração via email/portal do parceiro + tracking do prazo prometido. Em qualquer caso, modelo a OS com status claros desde o M1.
+
+Segundo, sobre fiscal. Em qual cidade emitem NFS-e? Cada prefeitura tem seu webservice próprio. Cidades grandes (São Paulo, Rio, BH) têm integração madura na comunidade Laravel. Cidades menores às vezes precisam configuração manual. E qual o regime tributário (Simples Nacional, Lucro Presumido)? Define o módulo de impostos.
+
+Terceiro, sobre receita médica. Vocês recebem receitas em papel (foto que o vendedor digita), digital (PDF do oftalmologista), ou têm parceria com profissional na própria ótica? Define o fluxo de entrada da prescrição. Em qualquer caso, a tela de venda inclui o campo de receita estruturado (esfera, cilindro, eixo, adição, DNP) ligado direto à OS de laboratório.
+
+Stack: Laravel 11 + Filament 3 + Spatie + PostgreSQL + l10n-brazil para fiscal + leitor de código de barras via input HID padrão (qualquer leitor USB). 5 semanas, 4 milestones, R$18-30k dependendo de laboratório próprio vs terceiro e cidade da NFS-e.
+
+Aleksandr

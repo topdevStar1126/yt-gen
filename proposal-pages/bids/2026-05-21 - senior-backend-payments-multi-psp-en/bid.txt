@@ -1,0 +1,71 @@
+[Project Description]
+Original: Senior Backend Payments Engineer. Full-remote, full-time, ASAP. Multi-PSP orchestration, smart routing + cascading, recurring billing/rebill, retry+fallback, high-volume payment infrastructure. Node.js + AWS/Lambda/Serverless + microservices. Hard filter: no agencies, no generic fullstack, no Stripe-only-checkout candidates, no multi-PSP gap.
+English: Same.
+Client Name: Unknown
+Client Type: Fintech/payments company hiring senior payments specialist. Hard filter explicit in the brief: "PLEASE DO NOT APPLY if you have never worked on payment orchestration / PSP integrations / cascading / recurring billing / high-volume payment infra." Honest senior move is acknowledge fit honestly rather than burn their time with a generic bid.
+Project Type: Full-time payments specialist, not project freelance.
+Complexity Tier: High specialist role. Cascading/routing across multiple PSPs with rebill logic is its own discipline.
+
+---
+
+[Expected Budget]
+Client Range: Not stated. Likely $50-90/hr or $8-15k/month FT equivalent for the specialist tier they describe.
+Requested: Not bidding to fit-as-perfect. Filing an honest application that respects their stated filter.
+
+---
+
+[Proposal]
+
+Honest read on fit, since you asked candidates to self-filter.
+
+What I have built and operated. Stripe Connect escrow on beta.voyaju.com, full Stripe on bichodata.com.br with webhook signing, idempotency keys, subscription lifecycle, audit log for reconciliation. Both production, both under my hand for over a year. PayPal and PIX on smaller projects.
+
+What I have NOT built. Multi-PSP cascading/routing across providers. High-volume orchestration at scale. Fraud/risk scoring layers. Production rebill systems with provider failover.
+
+By your stated filter ("no Stripe-only-checkout," "no candidates without multi-PSP/routing") I am not a perfect fit. Submitting honestly rather than pretending, since your brief made clear wasted bids are a problem.
+
+If your bar bends to "senior Node.js + AWS with strong single-PSP production discipline who ramps on multi-PSP cascading within 2-3 weeks," I would have a call. The discipline that makes cascading work (idempotency, audit logs, retry+jitter, dead-letter, webhook signing, reconciliation tables) is what I already practice on the integrations I ship. The cascading patterns and rebill heuristics I would learn on the job.
+
+If your bar is firm at "already built and operated multi-PSP cascading at high volume," respectfully not a fit, will not waste your interview slot.
+
+Stack match: Node.js, AWS Lambda/serverless, microservices, REST + webhook patterns, all production-shipped.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Available immediately if there is mutual fit after honest disclosure. Ukraine (UTC+3), overlaps EU working day fully.
+
+---
+
+[Initial Message]
+
+Honest read on fit before I waste your time or mine.
+
+What I have actually built and operated in production:
+- Stripe Connect escrow on beta.voyaju.com (two-sided marketplace, vendor payouts, dispute handling).
+- Full Stripe integration on bichodata.com.br: webhook signature verification on every event, idempotency keys per handler to prevent double-processing, subscription lifecycle (creation, updates, cancellations, failed payment retries via Stripe's smart retries), full audit log of every webhook payload in Postgres for manual reconciliation when something diverges.
+- PayPal and PIX integration on smaller projects.
+- Production discipline: separate test and live key sets, secret rotation, dual-write during gateway migration, restore-tested daily backups of payment data.
+
+What I have NOT built. Being direct since you asked candidates to self-filter:
+- Multi-PSP cascading/routing across more than one provider. I have integrated providers separately, never cascaded one to another with retry-on-decline routing.
+- High-volume payment orchestration at scale (thousands of transactions/second, real-time routing decisions, A/B testing PSP performance).
+- Production rebill systems handling provider failover at scale.
+- Fraud and risk scoring layers (custom rules, ML signals, velocity checks).
+
+By your stated filter ("no candidates who only integrated basic Stripe checkout flows," "no candidates without multi-PSP/routing experience"), I am not a perfect fit. I am applying anyway with this caveat because:
+
+1. Your brief explicitly says wasted bids are a problem. The honest response to that is honest disclosure, not a polished pitch hiding gaps. Most candidates will overclaim multi-PSP experience and you will catch them on the technical interview. I would rather you know up front.
+
+2. The underlying discipline that makes multi-PSP cascading work (idempotency keys, webhook signing, retry-with-jitter, dead-letter handling, reconciliation tables, audit logs, separation of test/live keys) is what I already practice in production on the single-PSP integrations I have shipped. The specific cascading patterns and rebill heuristics I would ramp on, but the production hygiene around money is already there.
+
+3. Stack-wise I am a fit: Node.js, AWS Lambda/serverless, microservices, REST and webhook patterns, all production-shipped.
+
+Decision is yours. If your hiring bar bends to "senior Node.js + AWS with strong single-PSP discipline, ramps on multi-PSP cascading within 2-3 weeks," I would welcome a 30-minute call. If your bar is firm at "must have already built and operated multi-PSP cascading at high volume," respectfully not a fit and I would rather not waste your interview slot.
+
+Available immediately. Ukraine (UTC+3), full EU business day overlap.
+
+Aleksandr

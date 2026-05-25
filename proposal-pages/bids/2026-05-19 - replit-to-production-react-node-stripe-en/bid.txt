@@ -1,0 +1,74 @@
+[Project Description]
+Original: Existing React + Node.js/Express + PostgreSQL app on Replit. Migrate to production. Move cloud file storage. Stripe integration in scope. $1,500 fixed, expert tier, ongoing project.
+English: Same.
+Client Name: Unknown
+Client Type: Founder or small team who built MVP on Replit, ready to take it real. "Ongoing project" flag = retainer potential after migration. Screening filter: 2 specific technical questions on hosting recommendation and prior similar deployment.
+Project Type: Replit-to-prod migration. React frontend + Node/Express backend + PostgreSQL + Stripe + file storage.
+Complexity Tier: Medium-Low. Migration mechanics are standard. Real value is correct platform choice for their growth path + Stripe production hardening + no-data-loss file migration.
+
+---
+
+[Expected Budget]
+Client Range: $1,500 fixed.
+Requested: Accept $1,500 fixed for the migration. Post-migration ongoing retainer available at $1,500/month for 20-25 hours covering hosting management, deploys, monitoring, security patches.
+
+---
+
+[Proposal]
+
+Direct answers.
+
+1) Hosting. Railway, primary. Feels like Replit (git push to deploy, managed Postgres, env vars in UI), so the cognitive jump for your team is small. Predictable pricing, no surprise AWS bill. Pair with Cloudflare R2 for files (S3-compatible, zero egress, half the price of S3). Stack: Railway for app + Postgres, R2 for files, Stripe, Cloudflare WAF.
+
+Not Vercel. Their serverless Node runtime fights long-lived Express (cold starts, function timeouts). Railway runs your container as written.
+
+2) Similar shipped. bichodata.com.br is a Node + Postgres + payment-integration SaaS I deployed dev to prod and run today on Hetzner. Same shape: Stripe production hardening (webhook signing verification, idempotency keys on every handler so duplicates do not double-charge, separate test/live keys, audit log of every webhook in Postgres for reconciliation), files migrated from local disk to S3-compatible (dual-write 48h then cutover, old URLs 301-redirected, zero data loss), Cloudflare WAF in front, daily encrypted backups restore-tested monthly. Over a year clean uptime under my hand.
+
+Delivery: Railway-deployed app on your domain, Postgres migrated with row-count verification per table, files on R2 with old paths redirected, Stripe wired for production with signed webhooks + idempotent handlers + audit log, Cloudflare in front, monitoring on, README for your team.
+
+$1,500 fixed accepted. Ongoing retainer $1,500/month available after, if you want it.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Day 1-2: Audit current Replit setup, infra inventory (env vars, file paths, DB schema, Stripe config), set up Railway + R2 + Cloudflare on your accounts
+Day 3-4: Database migration to Railway Postgres with row-count verification, file storage migration to R2 with URL redirects from old paths
+Day 5-6: Stripe production hardening (live keys, webhook signing verification, idempotency on event handlers, audit log, separate test/live customers if needed)
+Day 7: DNS cutover, monitoring (Uptime + error logs), README handover, post-migration smoke tests
+
+Total: 5-7 working days end to end. Ongoing retainer available afterward.
+
+---
+
+[Initial Message]
+
+Direct answers to your two screening questions.
+
+1) Hosting platform recommendation. Railway, primary recommendation.
+
+The reason is migration cost. Railway feels like Replit to use (git push to deploy, managed Postgres, env vars in the UI, logs in the dashboard). Your team's cognitive jump is small. Pricing is predictable so you do not get a $400 AWS surprise after launch. It scales to where you actually need it before you would need anything fancier. For your file storage I pair Railway with Cloudflare R2: S3-compatible (your existing SDK works unchanged), zero egress fees, roughly half the price of S3. Stack ends up Railway for app + Postgres, R2 for files, Stripe for payments, Cloudflare WAF in front of everything.
+
+Alternative if you want the lowest possible hosting cost long-term: DigitalOcean Droplet with Docker Compose + DO Spaces for files. Cheaper at scale, but more ops work for your team long-term. For a one-person operation I default to Railway. For a team with DevOps capacity I default to DO.
+
+I do not recommend Vercel for this stack. Vercel's serverless Node runtime fights long-lived Express apps (cold starts, 10-second function timeout on hobby, no persistent connections). Railway just runs your container exactly as you wrote it, no rewrite of routes into serverless handlers.
+
+2) Similar deployment I have shipped. bichodata.com.br is a Node + Postgres + payment-integration SaaS that I deployed from development to production and that I still run today on Hetzner with Cloudflare in front. The migration work I did there maps directly to yours:
+
+- Stripe production hardening: I verify the webhook signature on every event (Stripe-Signature header against the endpoint secret), idempotency key on every payment intent + subscription event handler so duplicate webhooks do not double-charge or double-grant access, separate test and live key sets in env vars with clear naming, full audit log of every webhook payload in Postgres for reconciliation when something diverges.
+
+- File storage migration: I moved bichodata from local disk to S3-compatible cloud storage (Backblaze B2 in that case, R2 in your case) with zero data loss. The pattern is dual-write for 48 hours (writes go to both old and new), then cutover reads, verify, then disable the old. Old URLs get 301 redirected to the new storage path. No broken links.
+
+- DB migration with row-count verification: pg_dump from source, restore to target, scripted row-count comparison per table, application points to new connection string only after verification passes.
+
+The app has been running under my hand for over a year, no surprise outages, daily encrypted backups, monthly restore tests so I know the backups actually work.
+
+What I deliver on this job: Railway-deployed app reachable on your domain, Postgres migrated with verified row counts per table, file storage migrated to R2 with old paths redirected, Stripe wired for production (live keys, webhook signing verified, idempotency on every event handler, audit log), Cloudflare in front for WAF and DDoS, basic monitoring on (UptimeRobot + error logs), README for your team covering deploy command, rollback, env var inventory, Stripe webhook setup, and what to check when something looks off.
+
+$1,500 fixed accepted at your stated rate. 5-7 working days end to end. Available to start within 24 hours of contract.
+
+On the "ongoing project" flag: I am happy to continue as your maintenance partner after the migration. $1,500/month retainer for 20-25 hours covering hosting management, security patches, dependency updates, deploys, monitoring, incident response, monthly health report. Optional, only if you want it.
+
+Aleksandr

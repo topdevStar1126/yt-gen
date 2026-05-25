@@ -1,0 +1,82 @@
+[Project Description]
+Original: SaaS do zero (sem WordPress) para mercado esportivo corporativo (clubes, patrocinadores, federações, torneios). Portal de conteúdo restrito (vídeos/PDFs/artigos) + ferramenta interativa "Matriz dos 12 Ps". Onboarding com seleção de perfil que molda toda a experiência. Cada P renderizado dinamicamente por perfil, com texto fixo + 3 inputs (Cenário Atual, Problemas, Oportunidades), repeater de Ações Estratégicas sob Oportunidades, auto-save em background. Assinatura recorrente via Asaas/Iugu/Pagar.me. CMS admin completo. Stack sugerida: Next/Vue + Node(NestJS)/Laravel + Postgres/MySQL + Docker + AWS/DO. Entregáveis: Figma alta fidelidade mobile-first, código limpo, homologação de pagamento, deploy em produção.
+English: Custom sports B2B SaaS with subscription + interactive "12 Ps" planning matrix. Brazilian payment gateways (Asaas/Iugu/Pagar.me).
+Client Name: Unknown (Brasil)
+Client Type: Cliente sério, brief muito bem escrito, sabe exatamente o que quer (rejeita WordPress explicitamente, especifica gateways brasileiros, exige Figma de alta fidelidade). Filtra contra propostas genéricas. Pequeno time ou consultoria de marketing esportivo lançando produto.
+Project Type: Next.js + NestJS + PostgreSQL + Asaas + Docker + DO. SaaS B2B com lógica de domínio + paywall.
+Complexity Tier: Medium-High. A parte técnica é padrão. Diferencial está em: (1) auto-save sem perda em formulário dinâmico complexo, (2) renderização condicional por perfil sem virar pesadelo de manutenção, (3) homologação do gateway brasileiro com webhooks idempotentes para cobrança recorrente.
+
+---
+
+[Expected Budget]
+Client Range: Não mencionado
+Requested: R$28.000-38.000 fixo em 10-12 semanas. Manutenção DevOps mensal pós-launch: R$1.800/mês para 20-25h.
+
+Milestones:
+- M1 (Semanas 1-2): Discovery + Figma alta fidelidade mobile-first (Matriz 12 Ps + onboarding + portal de conteúdo + checkout). Aprovação antes de codar uma linha.
+- M2 (Semanas 3-4): Backend NestJS + Postgres + JWT auth + RBAC por perfil + CMS scaffolding via Filament-style admin.
+- M3 (Semanas 5-7): Frontend Next.js + onboarding com seleção de perfil + Matriz 12 Ps com renderização dinâmica + auto-save em background com debounce + Optimistic UI.
+- M4 (Semanas 8-9): Integração Asaas (cobrança recorrente mensal/anual), webhooks idempotentes para status de assinatura, paywall no portal restrito, homologação completa em ambiente de testes do Asaas.
+- M5 (Semanas 10-11): CMS completo (gestão de usuários, assinaturas, publicação de vídeos/PDFs/artigos), upload via S3-compatible, Docker Compose, deploy em DO ou AWS.
+- M6 (Semana 12): Buffer + handover + documentação técnica.
+
+---
+
+[Proposal]
+
+Três observações antes da estimativa.
+
+Primeiro, o auto-save da Matriz é o ponto que mais quebra. Salvar a cada keystroke mata o servidor. Só no blur perde dados quando o usuário fecha a aba. Padrão certo: debounce 800ms + flush no blur + flush no beforeunload + fila local em IndexedDB que retenta quando volta a conexão. Sem perda silenciosa.
+
+Segundo, renderização por perfil precisa ser dados, não código. Os 12 Ps viram schema JSON versionado no Postgres, frontend renderiza a partir dele. Adicionar um quinto perfil em 6 meses é migração de dados, não 4 semanas de refactor.
+
+Terceiro, cobrança recorrente brasileira é onde projetos atrasam. Asaas tem webhooks fora de ordem, retry D+3, downgrade automático. Todo webhook idempotente, evento em audit table, tela de reconciliação manual no admin. Sem isso, em 3 meses tem cliente pagando sem acesso e cliente com acesso sem pagar.
+
+Stack: Next.js 15 + TypeScript + NestJS + PostgreSQL 16 + Prisma + Asaas + Docker + DigitalOcean. Storage em DO Spaces (S3-compatible) com URLs assinadas.
+
+Operação real hoje: rodo bichodata.com.br (SaaS em produção), beta.voyaju.com (marketplace com assinatura), Tutrx LMS (portal restrito). Mesma forma do seu projeto, sob minha mão há mais de um ano. Backups diários restore-testados, deploys controlados, eu respondo quando algo cai.
+
+R$28-38k fixo em 10-12 semanas, manutenção R$1.800/mês.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Semanas 1-2:  M1 Discovery + Figma alta fidelidade mobile-first (todas as telas)
+Semanas 3-4:  M2 Backend NestJS + Postgres + Auth JWT + RBAC + CMS scaffold
+Semanas 5-7:  M3 Frontend Next.js + Onboarding + Matriz 12 Ps + Auto-save robusto
+Semanas 8-9:  M4 Asaas (cobrança recorrente) + Webhooks idempotentes + Paywall + Homologação
+Semanas 10-11: M5 CMS completo + Upload S3 + Docker + Deploy DO/AWS
+Semana 12:    M6 Buffer + Handover + Documentação
+
+Pós-launch: R$1.800/mês manutenção DevOps (hosting, segurança, backups com restore-test mensal, monitoramento, hotfixes).
+
+---
+
+[Initial Message]
+
+Três observações antes da estimativa, sobre o que sustenta uma plataforma dessas em produção (não só "buildar").
+
+Primeiro, o auto-save em background da Matriz dos 12 Ps é o ponto que mais quebra na prática em projetos parecidos. Salvar a cada keystroke gera mil requests por minuto e mata o servidor. Salvar só no blur perde dados quando o usuário fecha a aba ou perde conexão. O padrão certo é debounce de 800ms por campo + flush forçado no blur + flush no beforeunload + fila local em IndexedDB que retenta quando a conexão volta. Nada de perda silenciosa. Isso é o tipo de coisa que decide se a sua plataforma vira referência ou vira reclamação.
+
+Segundo, a renderização condicional por perfil (Clube, Patrocinador, Federação, Torneio) precisa ser dados, não código. A metodologia dos 12 Ps vai virar um schema JSON versionado no Postgres, e o frontend renderiza a partir dele. Texto fixo de cada P, campos por perfil, regras de repeater para Ações Estratégicas, tudo configurável no admin. Quando você quiser adicionar um quinto perfil daqui a 6 meses, é uma migração de dados, não 4 semanas de refactor. Eu já vi muito SaaS travar porque a "regra de negócio" foi codada em if/else em cada componente.
+
+Terceiro, cobrança recorrente brasileira é onde a maioria dos projetos atrasa. Asaas (e Iugu, Pagar.me também) tem webhooks que disparam fora de ordem, retry de cobrança em D+3 quando o cartão falha, downgrade automático de assinatura, eventos duplicados. Todo webhook é idempotente (chave única do Asaas no banco), todo evento é gravado em uma audit table, e o admin tem uma tela de reconciliação manual para quando algo diverge entre o status no Asaas e o status local. Sem isso, em 3 meses você tem clientes pagando sem acesso e clientes com acesso sem pagar.
+
+Stack confirmada (alinhada com sua sugestão):
+- Frontend: Next.js 15 (App Router) + TypeScript + Tailwind + shadcn/ui
+- Backend: NestJS + TypeScript + Prisma + PostgreSQL 16
+- Pagamento: Asaas (recomendo sobre Iugu/Pagar.me por documentação melhor e webhook reliability)
+- Storage: DigitalOcean Spaces (S3-compatible) com URLs assinadas para vídeos/PDFs restritos
+- Auth: JWT com refresh token rotation, RBAC por perfil
+- Infra: Docker Compose em DigitalOcean (mais barato e suficiente para esse perfil, sem perda de qualidade vs AWS) com Cloudflare WAF na frente, backups encriptados diários para Backblaze B2 com restore-test mensal
+
+O que opero em produção hoje (não "já construí e larguei"): bichodata.com.br é um SaaS em produção que eu hospedo no Hetzner, mantenho backups diários, atualizo dependências, respondo a incidentes. beta.voyaju.com é um marketplace com integração de pagamento que eu mantenho. Tutrx LMS é um portal restrito com gestão de conteúdo (admin aprova, usuário consome) que eu construí e mantenho. Mesma forma do seu projeto, mesma stack, sob minha mão há mais de um ano.
+
+Estimativa: R$28.000-38.000 fixo em 10-12 semanas, 6 milestones, com aprovação do Figma alta fidelidade antes de codar (M1). Manutenção DevOps mensal pós-launch: R$1.800/mês para 20-25 horas (hosting, segurança, backups restore-testados, monitoramento, hotfixes, deploys de melhoria).
+
+Disponível para começar em 24h após contrato.
+
+Aleksandr

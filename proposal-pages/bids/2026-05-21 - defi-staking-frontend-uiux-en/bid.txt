@@ -1,0 +1,82 @@
+[Project Description]
+Original: DeFi staking project in a larger blockchain ecosystem. React/Next.js + Tailwind + Node + Web3 integrations. Frontend + UI/UX work, polished staking dashboard, fresh ideas welcomed. Long-term collaboration possible. Open to less-credentialed devs with strong skills.
+English: Same.
+Client Name: Unknown
+Client Type: Founder building DeFi staking interface, values creativity and UX thinking over corporate resumes. Explicit warmth to less-corporate devs signals indie/community-friendly buyer.
+Project Type: Next.js + Web3 frontend + UI/UX for staking dashboard.
+Complexity Tier: Medium. Web3 integration shape is standard (wagmi + viem + RainbowKit for connect, contract reads for balances/APR, contract writes for stake/unstake/claim, optimistic UI with rollback on tx fail). Real value is UX polish + correct handling of tx states (pending, confirming, confirmed, failed) that DeFi frontends usually get wrong.
+
+---
+
+[Expected Budget]
+Client Range: Not stated.
+Requested: $45/hr hourly, or fixed-milestone after scope alignment. Typical staking dashboard polish ranges $3,500-7,000 fixed over 3-5 weeks depending on number of pools, NFT-staking variants, and chain coverage.
+
+---
+
+[Proposal]
+
+Short intro, then honest fit.
+
+Aleksandr, senior fullstack out of Ukraine (UTC+3). Day-to-day is Next.js + TS + Tailwind production work. Closest to yours: https://eventvaultlabs.com, Web3-adjacent platform I built and maintain.
+
+Honest on DeFi staking depth. eventvaultlabs is Web3-adjacent (wallet connect, contract reads, token-gated), not a pure staking dapp. Not shipped multi-pool APR, lock periods, NFT-staking, or governance. If "must have shipped 3 staking dashboards" is your filter, respectfully not a fit. Open to a strong Next.js + Web3 dev with integration patterns down + UX thinking? Right shape.
+
+Three things I would build right because they are where staking frontends fall apart:
+
+1. Tx state UX. Most dashboards show "transaction pending" and freeze. Right: optimistic balance updates, pending/confirming/confirmed/failed with confirmations, rollback on revert with the actual reason surfaced (not "Internal JSON-RPC error"), tx hash always copy-pasteable.
+
+2. RPC failure handling. Free Alchemy/Infura throttle. Right: fallback RPC chain with health checks, request batching, structured error UI when all RPCs fail.
+
+3. APR/APY transparency. Tooltip showing "12.5% APR compounded daily = 13.3% APY" so users trust the number. Most dashboards hide the assumption.
+
+Stack: Next.js 15 + TS + Tailwind + shadcn/ui + wagmi v2 + viem + RainbowKit, TanStack Query, Framer Motion.
+
+25-30 hrs/week, long-term preferred. $45/hr or fixed per milestone.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Discovery call (30 minutes) → engagement structure + first milestone scope within 24 hours.
+
+Available within 24 hours of contract. Ukraine UTC+3, overlaps EU and US East working hours.
+
+---
+
+[Initial Message]
+
+Short intro, then an honest read on fit.
+
+I am Aleksandr, senior fullstack working out of Ukraine (UTC+3). My day-to-day is shipping Next.js + TypeScript + Tailwind production work. The closest project to yours in my portfolio is eventvaultlabs.com (https://eventvaultlabs.com), a Web3-adjacent platform I built and maintain. Same stack you described, same modern UI/UX bar.
+
+Honest read on DeFi staking depth. eventvaultlabs is Web3-adjacent (wallet connect, contract reads, token-gated experiences) but it is not a pure DeFi staking dapp. I have not shipped a production staking dashboard with multi-pool APR, lock periods, NFT-staking variants, or governance integration specifically. If your filter is "must have shipped 3 staking dashboards," respectfully not a fit and I will not waste your interview slot. If you are open to a strong Next.js + Web3 developer who has the integration patterns down and brings UX thinking your space often lacks, I am the right shape.
+
+Three things I would build right, because they are where staking frontends usually fall apart:
+
+1) Transaction state UX. Most staking dashboards show "transaction pending" and freeze the UI. The right pattern: optimistic balance updates, clear pending → confirming → confirmed → failed states with block confirmations visible, rollback on revert with the actual revert reason surfaced (not "Internal JSON-RPC error"), copy-paste-able tx hash always visible so users can verify on explorer themselves. This is the difference between a dashboard users trust and one that feels broken.
+
+2) RPC failure handling. Free Alchemy/Infura tiers throttle under real traffic. The right pattern: fallback RPC chain with health checks, request batching where possible, structured error UI when all RPCs are down so the user knows the issue is upstream, not their wallet. Most dapps show a spinner that never resolves.
+
+3) APR/APY math correctness and transparency. Compounding period matters. Display formula transparently with a hover tooltip showing the conversion ("12.5% APR compounded daily = 13.3% APY"), so users trust the number you show. Most dashboards show one number, hide the assumption, and lose user trust the first time someone does the math themselves.
+
+Stack I would build on, matching what you described: Next.js 15 (App Router) + TypeScript strict + Tailwind + shadcn/ui for the design system, wagmi v2 + viem for contract interactions, RainbowKit (or Privy if you want embedded wallets / email-login bridge), TanStack Query for contract read caching and refetch on block, Framer Motion for the polish layer, Vercel deploy.
+
+Portfolio:
+- https://eventvaultlabs.com (Web3-adjacent platform, closest stack match)
+- https://bichodata.com.br (production Next.js SaaS)
+- https://beta.voyaju.com (Next.js marketplace with payment integration)
+
+All three are live, all three I built and maintain in production. I host them, run daily encrypted backups restore-tested monthly, respond to incidents when alerts fire. The operational discipline I bring is what I would bring to your staking dashboard too.
+
+Examples of previous work and concepts I have created I can walk through on a call. For DeFi-specific UX exploration I would treat the first 1-2 weeks as exploring your token mechanics, lock period rules, and reward distribution model so the UI reflects the actual contract behavior, not a generic staking pattern.
+
+Availability: 25-30 hours per week immediately, more if scope warrants. Long-term collaboration is exactly what I prefer over hopping on and off projects. The retainer-style relationship lets us iterate on the dashboard as you grow the ecosystem.
+
+Rate: $45/hour, or fixed-price per milestone after scope alignment on the first call. Typical staking dashboard polish + new pool builds in my experience range $3,500-7,000 fixed across 3-5 weeks.
+
+Available within 24 hours of contract signature.
+
+Aleksandr

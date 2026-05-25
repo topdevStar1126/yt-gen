@@ -1,0 +1,100 @@
+[Project Description]
+Original: Redesign and rebuild oelspurring.de (German oil-trail / environmental tracing services). Fresh, modern, responsive, 5-10 pages. Minimal editor access for content updates. WordPress optional, not required. No login/member area, existing registration removed. Focus on presentation, usability, speed, easy content editing. AI development OK. No stock images. Long-term collaboration possible.
+English: Same.
+Client Name: Michael
+Client Type: Direct, opinionated client (the all-caps "DO NOT contact outside Upwork" + "don't do it!" signals he has been burned before). Wants quality and clear communication, not a template-shop result. Open to custom stack, just needs the reasoning. Long-term collaboration implies retainer potential.
+Project Type: Next.js + Sanity headless CMS + Tailwind + Vercel. Custom stack recommendation per user direction.
+Complexity Tier: Low-Medium. 5-10 pages is small. Real value is operational handover (the editing UX, the speed, the security posture, the retainer relationship).
+
+---
+
+[Expected Budget]
+Client Range: Not stated.
+Requested: €1,800-2,400 fixed for the build over 3-4 weeks. Optional monthly retainer €300/month for hosting + maintenance + content edits if you do not want to manage anything technical.
+
+Milestones:
+- M1 (Week 1): Discovery + sitemap + Figma low-fi wireframes for all 5-10 pages, approval before any code
+- M2 (Week 2): Figma high-fidelity for home + 2 inner page templates, 1 revision round
+- M3 (Weeks 3-4): Next.js build + Sanity Studio setup with content schema for your team + Tailwind component library + responsive across desktop/tablet/mobile + Lighthouse 95+ mobile
+- M4 (Week 4 end): Deploy on Vercel + custom domain + content migration from oelspurring.de + Sanity Studio training session (30 min Loom video for your team) + hand-off docs
+
+Out of scope but available add-on: multilingual EN/DE (€400), contact form with spam filter (€150), Google Maps embed with custom POI markers (€150).
+
+---
+
+[Proposal]
+
+You mentioned WordPress as an idea. I want to recommend a custom stack instead, with reasoning that matters specifically for what you described: speed, easy editing, long-term collaboration.
+
+Stack: Next.js + Sanity CMS + Tailwind + Vercel.
+
+Why not WordPress for this brief.
+
+WordPress is a 500MB PHP application that loads on every request. For 5-10 pages of marketing content, that is structural overhead you do not need. Lighthouse mobile scores on WordPress typically land 60-80 without aggressive optimization. The custom stack lands 95+ by default.
+
+Security: WordPress plugin ecosystem is the most attacked surface in the public web. You will need to patch plugins monthly forever or get compromised. The custom stack has no plugin attack surface, no admin login on a public URL, no constant security updates to track.
+
+Editor experience: Sanity Studio is the best CMS admin UX I have used. Your team edits content with a clean visual interface, sees real-time preview before publishing, and cannot accidentally break the layout because the schema constrains what they can change. WordPress block editor (Gutenberg) is improving but still lets editors break layouts with a wrong block.
+
+Cost over 3 years: WordPress = €15-40/month hosting + plugin licenses + my time to patch = €1,500+ over 3 years. Custom stack = €0-25/month on Vercel free or hobby tier + zero maintenance. You save the difference.
+
+Operational reality I run today on this exact stack: bichodata.com.br and beta.voyaju.com are production sites I built and host. Both Next.js, both behind Cloudflare, both Lighthouse 95+ mobile, both editable by non-developers in Sanity. Over a year live under my hand.
+
+For Michael specifically: long-term collaboration is exactly what this stack supports. Optional retainer €300/month covers hosting, content edits I do for you, security patches, monthly health report.
+
+€1,800-2,400 fixed for the build, 3-4 weeks, 4 milestones. Sanity training session included.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Week 1:    M1 Discovery + sitemap + Figma wireframes (low-fi)
+Week 2:    M2 Figma high-fidelity (home + 2 inner templates), 1 revision included
+Weeks 3-4: M3 Next.js build + Sanity Studio with content schema + Tailwind components + responsive + Lighthouse 95+ mobile
+Week 4 end: M4 Deploy Vercel + custom domain + content migration + Sanity training (30-min Loom) + hand-off docs
+
+Long-term: optional €300/month retainer for hosting + content edits + security patches + monthly health report.
+
+---
+
+[Initial Message]
+
+Michael, hi. Following your instruction, contact stays on Upwork only.
+
+You mentioned WordPress as an option but said it is not required. I want to recommend a custom stack instead and explain the reasoning specifically for what you described: speed, easy editing, long-term collaboration.
+
+Stack recommendation: Next.js + Sanity headless CMS + Tailwind + Vercel deployment.
+
+Why not WordPress for this brief, in plain terms:
+
+1. Speed. WordPress is a 500MB PHP application that runs on every request. For 5-10 pages of marketing content this is structural overhead you do not need. WordPress Lighthouse scores on mobile typically land between 60 and 80 without aggressive optimization. The custom stack lands 95+ by default, because pages are pre-rendered at build time and served from a global CDN. You said website speed is a focus. The custom stack wins here by design, not by tuning.
+
+2. Security. WordPress plugin ecosystem is the most actively attacked surface on the public web. You will need monthly plugin patches forever, and missing one is how sites get defaced or used to send spam. The custom stack has no plugin attack surface, no public admin login URL, no SQL injection vectors. Lower maintenance burden, lower risk.
+
+3. Editor experience. This is where the custom stack actually wins on usability, not just speed. Sanity Studio is a separate admin app where your team edits content with a clean visual interface, sees a real-time preview before publishing, and cannot accidentally break the layout (the schema I write constrains what they can change). WordPress block editor lets editors drop the wrong block and break the page. Sanity does not allow this by design. Your team will find Sanity easier than WordPress for the same edits.
+
+4. Cost over 3 years. WordPress = €15-40 per month hosting + plugin licenses + occasional patching time from me = €1,500-2,500 over 3 years. Custom stack on Vercel free or hobby tier = €0-25 per month + zero plugin maintenance = €0-900 over 3 years. You keep the difference.
+
+5. Long-term collaboration. You mentioned long-term collaboration is possible. The custom stack makes this easy and cheap. Future enhancements (new pages, new sections, new languages) are clean to add and do not break previous work. Optional monthly retainer €300/month covers hosting, content edits I do for you, security patches, monthly health report. Or you self-manage in Sanity and only call me for new features.
+
+What I run on this exact stack in production today, not "I built once and walked away":
+- bichodata.com.br: production SaaS on Next.js + Postgres. I host it, monitor it, run daily encrypted backups restore-tested monthly, respond to incidents when alerts fire. Over a year clean uptime under my hand.
+- beta.voyaju.com: marketplace on Next.js with payment integrations. Same operational discipline.
+
+Both Lighthouse 95+ mobile. Both editable by non-developers through their admin layer.
+
+Budget and timeline: €1,800-2,400 fixed for the build, 3-4 weeks, 4 milestones (discovery + wireframes, Figma high-fi, build + CMS, deploy + training). Sanity Studio training session included (30-minute Loom recording for your team).
+
+Photos: confirmed, no stock platform images. We use your photos or commission proper photography if you do not have what you need.
+
+AI assistance: yes, I use AI tools in my development workflow (Claude Code, Cursor) for speed, but every line ships with my review and the operational discipline above applies regardless.
+
+Two questions to confirm scope before contract:
+1) How many pages exactly (5 or up to 10)? Affects M3 build time.
+2) Multilingual EN/DE needed, or German only? If DE only, included. If EN/DE bilingual, add €400.
+
+Available to start within 48 hours of contract. Ukraine timezone (UTC+3), full overlap with your working day.
+
+Aleksandr

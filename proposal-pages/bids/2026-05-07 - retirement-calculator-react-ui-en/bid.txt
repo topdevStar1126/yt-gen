@@ -1,0 +1,58 @@
+[Project Description]
+Original: React developer to implement UI screens for retirement calculator product. Core engine + logic already built. New functions documented with pseudocode + UI mapping spec. Screens: Partial Results (free), Premium Results (paid), Paywall ($9 unlock), Email/Magic Link login, Homepage design refresh, add Annual Spending input. Stack: React + Tailwind + TypeScript + Supabase magic link + Stripe. Bolt-generated React files provided in repo. Screening: location (Eastern Europe only), fixed price quote + timeline, React + TS examples.
+English: Same.
+Client Name: Unknown
+Client Type: Solo founder with very clear spec discipline (UI mapping documented, pseudocode provided, Stripe + Supabase flows diagrammed). Wants someone who follows spec without drift. Eastern Europe filter likely about timezone overlap with their workday + cost expectations.
+Project Type: Fixed-price React UI implementation, scope very tight.
+Complexity Tier: Medium-Low. The spec is excellent. Real value is precision execution, not creative scoping.
+
+---
+
+[Expected Budget]
+Client Range: Hourly, "expert tier, higher rates for experience"
+Requested: Fixed $2,500-3,500 for ~60-80 hours scope, or hourly $40-50/hr
+
+---
+
+[Proposal]
+
+Location: Ukraine, UTC+2. Matches your Eastern Europe filter.
+
+The scope you wrote is the cleanest I have read in months. Mapping documented, pseudocode provided, flow diagrams done, Bolt-generated React as a starting point. Zero ambiguity. The job is precision execution against the spec, not creative scoping. That is exactly the kind of work I prefer.
+
+Examples of React + TypeScript UI I have shipped: bichodata.com.br is a Next.js + TypeScript SaaS with auth, dashboards, REST API integrations. beta.voyaju.com is a Next.js marketplace with map browse, booking flow, mobile responsive layer. Both production, strict TypeScript, no any.
+
+Fixed-price quote and timeline: $2,500-3,500 over 3-4 weeks. The estimate comes from breaking your scope into work units. Five React screens (Partial, Premium, Paywall, Email Login, Home Page refresh), Annual Spending input wired to the calculator, Stripe one-time $9 payment, Supabase magic link with paid_users check, responsive polish. Roughly 60-80 hours. Final number lands in the range based on UI mapping granularity (which I see after award).
+
+How I work: I follow specs without drift. Bolt files are a starting point, I refine and productionise instead of rewriting. Ship in small visible batches, async Slack/Loom updates, so you can redirect early if anything is off.
+
+Available within 24 hours of hire.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Week 1: Home Page design refresh + Annual Spending input + Supabase magic link wiring
+Week 2: Partial Results + Paywall screens + Stripe one-time payment integration
+Week 3: Premium Results screen + Email Login screen + data mapping refinement
+Week 4: Light QA, responsive polish, deploy
+
+---
+
+[Initial Message]
+
+Direct answers to your three questions.
+
+1) Location: Ukraine, UTC+2. Matches your Eastern Europe filter.
+
+2) Fixed-price quote and timeline: $2,500-3,500 over 3-4 weeks. The estimate comes from breaking the scope into work units. Five React screens (Partial Results, Premium Results, Paywall, Email Login, Home Page refresh), Annual Spending input wired to the existing calculator engine, Stripe one-time $9 payment, Supabase magic link with paid_users table check, responsive polish across desktop + mobile. Roughly 60-80 hours of focused work. Final number lands within the range depending on UI mapping granularity, which I will see after award.
+
+3) React + TypeScript UI examples: bichodata.com.br is a Next.js + TypeScript SaaS in production. Auth, dashboards, REST API integrations, strict TypeScript with no any. beta.voyaju.com is a Next.js marketplace with map-based browse, booking flow, two-sided onboarding, fully responsive mobile layer. Both production code. Happy to walk through either on a call so you see the actual quality.
+
+On how I work: your spec is the cleanest I have read in months. Mapping documented, pseudocode provided, flow diagrams done. Zero ambiguity. The job is precision execution, not creative scoping. I follow specs without drift, treat the Bolt-generated React as a starting point I refine and productionise (not rewrite), ship in small visible batches with async Slack/Loom updates so you can redirect early if anything is off.
+
+Available within 24 hours of hire. If you want a quick call before deciding, happy to walk through bichodata or voyaju live.
+
+Aleksandr

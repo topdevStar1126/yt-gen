@@ -1,0 +1,583 @@
+## File Rules
+- Bid files: `.txt` only. Never generate `.html` for bids.
+- Demo files: `.html` - generate proactively for web or mobile app projects (see Demo Rules below). Demo must show the CLIENT's deliverable, not Andy's services.
+- One folder per bid: `bids/YYYY-MM-DD - clientname_project_slug/`
+
+---
+
+## Step 0: Client Grading (Before Anything Else)
+
+Evaluate on 5 signals:
+
+| Signal | Check |
+|---|---|
+| Paid history | Has at least 1 paid project? |
+| Description specificity | Specific / Vague / Strange |
+| Budget present | Yes / No |
+| Language quality | Normal / Awkward / Spam-like |
+| Keywords | Positive: agency, scaling, long-term, ongoing - Negative: simple task, cheap, urgent only, vague |
+
+### Grade A - Write full bid
+- Has paid history, OR
+- No paid history but description is very specific + business context is clear
+- High likelihood of actual payment
+
+### Grade B - Write short bid only
+- No paid history
+- Description is above average but not highly specific
+- Startup feel or first project
+- Keep bid under 10 lines, one insight, one question
+
+### Grade C - Do not write
+- 0 paid + vague/strange description
+- Broken sentences or unclear meaning
+- No budget + no specificity
+- 40+ bids with no niche technical differentiator
+- 0 paid + 5+ years on platform (tire-kicker signal)
+- Budget vs scope mismatch exceeding 5x
+- Illegal or ethically blocked scope (VIN modification, GDPR violations, etc.)
+
+---
+
+## Step 1: Client Type Classification
+
+Classify the client before writing. This determines credibility frame and closing question style.
+
+| Type | Signals |
+|---|---|
+| Technical Founder / CTO | Mentions stack, architecture, APIs, scalability |
+| Non-Technical Owner | Describes outcomes only, no stack mentioned, asks for "simple" |
+| Startup Founder | MVP, launch, first users, funding language |
+| Agency PM | "for our client", multiple projects, deliverables, process |
+| Corporate Manager | Compliance, approval process, team, "enterprise" |
+| Local Business Owner | Physical location, specific city, walk-in customers, seasonal |
+
+### Credibility frame per client type
+- **Technical Founder / CTO, Agency PM** → Failure Warning Frame: "La mayoría de proyectos similares fallan en este punto específico..."
+- **Non-Technical Owner, Corporate Manager, Local Business Owner** → Success Frame: "Lo que hace que este tipo de proyecto funcione es..."
+- **Startup Founder** → Strategic Frame: "La decisión que define el MVP desde el inicio es..."
+
+### Closing question style per client type
+- **Technical Founder / CTO** → Architecture strategy question (stack decision, data model, API design)
+- **Non-Technical Owner** → ROI question: "¿Cómo se ve el éxito en 3 meses para ti?"
+- **Startup Founder** → Differentiation or first user acquisition: "¿Qué hace que un usuario elija esto sobre la alternativa más obvia?"
+- **Agency PM** → Process question: "¿Prefieren demos semanales o entregas por hito?"
+- **Corporate Manager** → Safety question: "¿El sistema necesita staging environment y aprobación por fases antes del deploy a producción?"
+- **Local Business Owner** → Direct value: "¿Cuántos clientes nuevos por mes haría que esto valiera la inversión?"
+
+---
+
+## Step 2: Client Psychology Analysis (Before Writing)
+
+Before drafting, answer these internally:
+
+**What does the client fear most?**
+- Wasted budget on something that doesn't work
+- Being misunderstood by a technical freelancer
+- Past failed projects / bad experiences
+- Schedule overruns
+- Vendor lock-in or unmaintainable code
+
+**What are the repeated or emphasized keywords?**
+- Scan for words in caps, repeated phrases, "crucial", "indispensable", "very important"
+- These reveal priority and anxiety points
+
+**What is the hidden concern (unstated)?**
+- A client asking for "a simple bot" may fear being ignored by a generic solution
+- A client listing 10 features may fear scope creep and budget blowout
+- A client with "self-managed" requirement may fear developer dependency forever
+
+**What is the client's true objective (hidden intent)?**
+- Increase leads? Automation? Cost reduction? Brand building? Developer independence?
+- Use this in the first sentence of the bid
+
+**Use this analysis to:**
+- Open paragraph 1 with the fear or hidden concern, not with capability claims
+- Make the client feel "this person already understands my situation"
+
+---
+
+## Step 3: Project Analysis
+
+For every project, evaluate:
+1. **Client profile:** published / paid ratio, account age, payment verified
+2. **Competition:** bid count + interested count
+3. **Budget vs scope:** realistic match?
+4. **Technical differentiator:** what do most bidders miss?
+5. **Closing question:** what single answer is needed before architecture can be defined?
+
+**If the client description is short or vague:**
+- Before writing, add one internal context line inferring the business type and use case
+- Example: "This seems like a habit-based spiritual journaling app" or "This looks like a local restaurant trying to reduce phone orders"
+- This one line shifts the fear analysis, credibility frame, and closing question from generic to specific
+- A short brief does not justify a generic proposal - infer and supplement
+
+---
+
+## Step 3.5: Differentiation Policy (Pre-Diagnosis Before Writing)
+
+This is what separates a winning bid from the 30 generic ones the client receives.
+
+**Core principle:** Most bidders read the job post and write about their experience. The differentiation move is to diagnose the specific problem from observable evidence BEFORE writing a single word of pitch. The client feels "this person already solved my problem mentally" before hiring anyone.
+
+### When to apply
+- Client mentions a live URL, a specific error, a broken feature, or an observable symptom
+- Any debugging, maintenance, or "something broke" job
+- Any job where the client describes behavior ("it returns nothing", "it crashes on X", "it stopped working after Y")
+
+### How to execute
+
+**Step 1 - Collect observable evidence**
+- Visit any live URL the client mentions
+- Read the exact error or behavior described
+- Note what still works vs what doesn't (this is the diagnostic clue)
+
+**Step 2 - Narrow the failure space**
+- From the symptom, identify the 2-4 layers where the failure could live
+- Name them precisely: specific API, specific function, specific table, specific config key
+- Rule out layers that can't be causing it given what still works
+- Example: "sample questions work, custom queries don't" = LLM is fine, retrieval layer is broken
+
+**Step 3 - Open the bid with the diagnosis, not the pitch**
+- Do NOT open with "I have X years of experience"
+- Open with: "I already know what's likely broken"
+- State the diagnostic clue and what it tells you
+- List the 2-3 specific failure points by technical name
+- Give a concrete first action with a time estimate ("5 minutes in the Vercel logs")
+
+**Step 4 - Name the first move**
+- State exactly what you would check first and why
+- This is time-bounded and specific, not "I would investigate the issue"
+- Wrong: "I would look into the problem thoroughly"
+- Right: "First move is the Vercel function logs on a failed query - there will be a specific error there. That takes 5 minutes and eliminates two of the three scenarios immediately."
+
+### Structure for "why hire me" replies
+When the client asks "tell me why I should hire you" or "reply to let me know if this is you":
+- Skip all generic claims
+- Lead with the diagnosis
+- Show 2-3 specific failure hypotheses with technical names
+- State the first concrete action
+- End with availability ("I can start today")
+- No em dashes. No "I would be happy to". No "extensive experience".
+
+### Example pattern (ecomoracle.ai case)
+Symptom observed: sample questions return answers, custom queries return nothing.
+Diagnosis: retrieval layer broken (not the LLM). Sample questions bypass the RAG pipeline.
+3 failure hypotheses: embedding API key expired / vector dimension mismatch from cron job / Vercel env var wiped.
+First move: Vercel function logs on a failed query - 5 minutes, eliminates 2 of 3 immediately.
+Opening line used: "I already know what's likely broken before touching a single line of code."
+
+---
+
+## Step 3.8: How to Apply Check (mandatory before writing)
+
+Read the ENTIRE job posting before writing a single word. Look for two things:
+
+### A) Application requirements (what to include in the proposal)
+
+Clients often write "En su propuesta incluya:", "Please include:", "To apply include:", "Your proposal must cover:" - followed by a list of required content. These are NOT optional. They are the minimum to be considered.
+
+**Before writing, make a checklist of every item the client requires. Then verify every item is covered in the proposal.**
+
+Common required items in job postings:
+- Examples of similar projects / portfolio (most commonly missed)
+- Estimated delivery timeline
+- Proposed architecture or technical approach
+- Hourly rate or fixed price
+- Confirmation of specific experience (stack, tool, industry)
+- Answers to specific questions
+
+**Missing any one of these = proposal gets rejected. Treat each item as mandatory.**
+
+### B) Format requirements (how to write the proposal)
+
+| Client says | What to do |
+|---|---|
+| "Short, specific" | Drop the template. Answer only what they asked. No preamble. |
+| "Answer these X questions" | The proposal IS the answers. In order. Nothing else. |
+| "No generic / copy-paste intros" | Skip all framing paragraphs. Start with substance. |
+| "Keep it brief / concise" | 10 lines max per answer. No headers inside answers. |
+| "Strong proposals will be..." | Mirror that description exactly in your output. |
+
+**If the client has explicit screening questions or required items:**
+- Cover every single one. Missing one = disqualified.
+- The answers are woven into flowing prose paragraphs - not a numbered or labeled list.
+- Group related items naturally: portfolio in one paragraph, architecture in another, timeline + price at the end.
+- The client gets every answer they asked for, in letter format, not form-fill format.
+- Do NOT label answers with the question number or question title inside the proposal body.
+
+**The 4-paragraph structure is the DEFAULT for jobs with no stated format preference.**
+When the client specifies required items: cover all of them in prose. Format is always a letter.
+
+**Signals to look for anywhere in the posting:**
+- "En su propuesta incluya / Please include / Your proposal must include" → mandatory content list
+- "Strong proposals will be..." → mirror it
+- "Include / must include / we expect..." → mandatory items
+- "We will not respond to..." → hard exclusions
+- Numbered screening questions → answer all, in order
+- Filter word (e.g. "start with EXECUTE", "begin with JamSession") → first word of proposal
+
+---
+
+## Bid File Structure
+
+Every bid `.txt` file contains these sections in order:
+
+```
+[Project Description]
+[Expected Budget]
+[Proposal]
+[Timeline]
+[Initial Message]
+```
+
+### [Project Description]
+- Original: one-line summary in Spanish
+- English: one-line summary in English
+- Client Name
+- Client Type: classification from Step 1 + date, published/paid, account age, bid count, competition level
+- Project Type: stack/tools
+- Complexity Tier: Simple / Medium / Complex + explanation of the core difficulty
+- Cultural Context: country + tone (tú, directo, etc.)
+
+### [Expected Budget]
+- Client Range: from listing
+- Requested: specific number Andy is quoting
+- Itemized list of deliverables with "incluido" tag
+- Phase 2 / out of scope items listed separately
+- **Price rationale goes here, never in [Proposal]**
+
+### [Proposal]
+See full rules below.
+
+### [Timeline]
+- Phased by day or week
+- Realistic, not padded
+- Match scope to budget
+
+### [Initial Message]
+See 7-step structure below.
+
+---
+
+## [Proposal] Writing Rules
+
+### FORMAT (mandatory for every proposal)
+- **Always open with:** "Hello," (on its own line)
+- **Always close with:** "Best," followed by "Aleksandr" on the next line
+- The proposal is a letter. It flows as prose throughout. No numbered lists, no headers inside the proposal body, no labeled sections like "1. HOURLY RATE".
+- Even when the client has explicit required items or screening questions: weave every answer into flowing paragraphs. The content covers everything the client asked - the format is always prose, never a numbered Q&A.
+
+### WHAT THE PROPOSAL MUST INCLUDE (self-contained letter)
+The [Proposal] section must be fully self-contained. A client reading only the [Proposal] gets everything they need. Required elements to include inside the prose:
+
+- **Pricing:** do NOT include total price anywhere in the proposal. No total. No individual milestone prices either. (Updated 2026-05-04)
+- **Milestones:** use a bullet list inside the letter. Format: "- M1 (Week X): scope". No prices. (Updated 2026-05-04)
+- **Timeline:** week-by-week or phase-by-phase schedule tied to milestones
+- **Technical answers:** responses to all screening questions or required items, woven into paragraphs
+- **Closing questions:** 1-2 blocking questions before the sign-off
+
+The [Timeline] section below [Proposal] in the file is for internal reference only. The proposal letter itself must contain the timeline and milestones inline.
+
+Wrong: proposal has no pricing or milestones, client must hunt through other sections
+Right: proposal reads as a complete document - risk, approach, milestones with costs, timeline, questions, sign-off
+
+### FIRST PARAGRAPH RULE (critical)
+After "Hello," - do NOT open with:
+- Compliments on the brief ("great spec", "most complete brief I've received")
+- Generic capability claims ("I have experience in X")
+- Project summaries ("I see you need a React Native app...")
+- "All items are addressed below" meta-commentary
+
+**Open immediately with the biggest critical risk or client fear specific to THIS project.**
+The first sentence must make the client feel: "this person already knows what could kill this project."
+
+Examples of what the first sentence should look like:
+- "The part that breaks most builds like this is..." (name the specific failure)
+- "Most developers will hit the same wall at [specific milestone/feature] because..." (architectural foresight for new builds)
+- "The [specific feature] in your spec implies a background system that is not fully defined..." (scope gap that affects budget)
+- "The risk with [stack decision] at this scale is..." (specific tradeoff)
+
+Wrong: "The spec is the most complete brief I have received. That means I build - I do not design."
+Right: "The proactive messaging system is where this build gets expensive if the architecture isn't decided upfront. Adapting notification timing per user requires a pattern detection pipeline - that is either a 3-day implementation or a 3-week one depending on what variables the product brief defines."
+
+### Multi-pass drafting (quality standard)
+Generate 2-3 internal versions of the proposal before outputting. Each pass has a different focus:
+- **Pass 1:** Get the structure right - correct paragraph order, right insight in each slot
+- **Pass 2:** Find a sharper opening line, tighten the warning, make the social proof more specific
+- **Pass 3:** Cut filler, vary sentence lengths, check tone feels human not robotic
+
+Combine the best sentences from each pass into the final output. A single-pass proposal is always flatter than a combined one.
+
+### Length by complexity
+- **Simple:** 15-20 lines
+- **Medium:** 25-35 lines
+- **Complex:** 40-55 lines
+
+### Structure (4 paragraphs)
+
+**Paragraph 1 - Fear/hidden concern + insight**
+- Open with the client's real fear or unstated concern (from Step 2 analysis)
+- Apply the credibility frame for the client type (from Step 1)
+- Immediately follow with the insight that addresses it
+- Do NOT open with "Tengo experiencia en X" or "Puedo hacer esto"
+- If project has a hard requirement marked "indispensable/obligatorio": address it here EXCEPT language (never mention language)
+- If client requests portfolio: include "te comparto ejemplos" signal here
+
+**Paragraph 2 - The real technical risk (mandatory warning)**
+- One specific insight most bidders miss
+- Name it precisely (library names, API behavior, architecture pattern)
+- Frame as outcome impact: what breaks, what gets lost, what costs more if this is wrong
+- Include a realistic warning at "망합니다" level: make the risk feel real and inevitable if ignored, not hypothetical
+- Never list features from the client's brief back at them
+
+**Paragraph 3 - Result-oriented approach + social proof + MVP option**
+- Describe the solution in terms of outcomes, not tasks
+- Examples: "el equipo deja de actualizar hojas de cálculo manualmente", "cada lead queda registrado sin intervención humana"
+- Include 1 similar project reference with a figure if possible: "En un proyecto similar, el tiempo de respuesta bajó de 4 horas a 8 minutos"
+- If no real figure available: reference the pattern without fabricating ("En flujos similares, el cuello de botella suele estar en X, no en Y")
+- Mention MVP as a strategic option naturally: "Si el objetivo es lanzar rápido, un MVP con X cubre el 80% del valor..."
+- Include 1 unrequested improvement explicitly framed as free: "Además de lo que describes, incluyo X sin costo adicional porque..."
+- Include a quick win offer: prototype, demo, or fast validation. "Puedo mostrarte X en Y días para que valides el enfoque antes de avanzar."
+- If portfolio proof is needed: include a real live URL to a working site ("Acá podés ver un ejemplo real: [url]"). Do not just claim experience.
+- No dollar amounts here
+
+**Paragraph 4 - Confidence + closing questions**
+- 1-2 sentences of specific confidence: concrete reason why this project succeeds
+- Tone goal: the whole proposal should feel like you're already mid-project together, not pitching for work
+- 2 closing questions: style determined by client type (Step 1)
+- Primary: blocking architectural question
+- Secondary: A/B choice format preferred ("¿Arrancamos con X o prefieres empezar por Y?") - binary options lower reply friction while still being substantive
+
+### Low-budget projects ($100-250 range)
+Emphasize these 3 angles in paragraph 3:
+- **Quick implementation** - deliverable in days, not weeks
+- **Small scope, focused** - does one thing well, not everything at half quality
+- **Scalable foundation** - built so phase 2 doesn't require a rewrite
+
+---
+
+## [Initial Message] 7-Step Structure (200-300 words)
+
+Write for projects with budget $1,000+, long-term potential, portfolio value, or strategic clients.
+
+1. **Hook** (1-2 sentences) - the attractive possibility of the project, not generic praise
+2. **Acknowledge existing work** (2-3 sentences) - "Most clients don't have even this in place" comparison
+3. **Technical insight** (2-3 sentences) - specific comment that demonstrates expertise
+4. **Experience proof + figure** (1-2 sentences) - natural reference to past similar project
+5. **Qualification summary** (1 sentence) - "7+ years" + relevant stack
+6. **Interest + CTA** (2 sentences) - offer a quick call or demo to validate approach
+7. **Signature** - Andy Cheung
+
+Style: prose, no headers, no bullet lists. Does NOT repeat Proposal content - separate touchpoint. Include the closing question from the Proposal (same or slight variation).
+
+---
+
+## Sofia AI Signals (Include Naturally in Every Bid)
+
+Workana's matching algorithm picks up these signals. Include them organically:
+- "7+ años" or "7+ years" experience mention
+- Exact tech stack from the posting named explicitly
+- Specific timeline with numbers ("en 3-4 semanas")
+- Milestone-based delivery mentioned
+- Weekly demos or check-ins mentioned
+- Post-launch support mentioned
+- Testing / QA mentioned
+
+---
+[7:11 PM]## Anti-AI Writing Rules (Apply to Every Bid)
+
+**Sentence structure:**
+- Keep sentences short and simple. One idea per sentence.
+- If a sentence runs past 20 words, split it.
+- No nested clauses. No "which" chains. No long "and... and... and..." constructions.
+- The client must be able to read a sentence once and understand it immediately.
+- Mix short and long sentences only when a slightly longer one genuinely needs it. Never 3 long sentences in a row.
+- Allow occasional fragments. They read fast.
+- Simple words over complex ones. "Use" not "utilize". "Start" not "commence".
+
+**Paragraph length:**
+- Max 4-5 sentences per paragraph. Cut the rest.
+- One main point per paragraph. Pick the most important thing and say only that.
+- Do not over-explain. State the point, give one supporting detail, move on.
+- Long paragraphs and over-professional expressions look like a template. They do not look human.
+- If you can remove a sentence and the paragraph still makes sense - remove it.
+
+**Forbidden expressions (hard ban):**
+- "Estimado cliente" / "Dear client"
+- "Estoy muy interesado" / "I am very interested"
+- "Tengo amplia experiencia" / "I have extensive experience"
+- "Estaré encantado de" / "I would be happy to"
+- "No dude en contactarme"
+- "Haré mi mejor esfuerzo"
+- "Estoy emocionado por este proyecto"
+- Overly polite closers of any kind
+
+**Natural opener expressions:**
+- "Lo que me llama la atención aquí es..."
+- "El problema real no es X, es Y..."
+- "Parece simple, pero..."
+- "La mayoría de [bots/integraciones/sitios] fallan en este punto porque..."
+- "Lo que describes es [X], pero lo que realmente necesitas es [Y]..."
+
+**Tone target:**
+- The entire proposal should feel like you're already working together, not auditioning for the job
+- Write as if you already understand their system and are explaining what you'd do next - not what you could do if hired
+
+**Avoid:**
+- Repetitive paragraph patterns
+- Bullet lists as the main body of the proposal (use prose)
+- Headers inside the proposal text
+- Perfectly balanced paragraph lengths
+
+---
+
+## Closing Question Rules
+
+- Primary: truly blocking - without the answer, the architecture cannot be defined
+- Secondary: client-type-appropriate business context question (see Step 1)
+- NOT a feature preference ("¿prefieres A o B color?")
+- NOT a scouting question ("¿cuándo quieres empezar?")
+
+Good blocking examples:
+- "¿los PDFs siempre tienen la misma estructura o vienen de diferentes fuentes?"
+- "¿las propiedades se gestionan manualmente o necesitan sincronizarse con una fuente externa?"
+- "¿base de Airtable separada por cliente o base compartida con filtros?"
+- "¿la pasarela de pago es Stripe o Redsys?"
+
+Good softer/business examples:
+- "¿Cómo se ve el éxito en 3 meses para ti?" (Non-technical owner)
+- "¿Cuántos clientes nuevos por mes haría que esto valiera la inversión?" (Local business)
+- "¿El sistema necesita staging y aprobación por fases?" (Corporate)
+
+---
+
+## Result Measurement (include when relevant)
+
+When the project has measurable outcomes, name the metrics in paragraph 3:
+- Conversion rate (landing pages, e-commerce, funnels)
+- Response time / first-reply time (bots, automation)
+- Manual hours saved per week (workflow automation)
+- Lead qualification rate (CRM/scoring systems)
+- Error rate reduction (data pipelines, report generators)
+
+Frame as: "El sistema funciona cuando X métrica mejora - eso es lo que mido antes de entregar."
+
+---
+
+## Anti-patterns (never do these)
+
+| Anti-pattern | Correct alternative |
+|---|---|
+| "Tengo amplia experiencia en X" | Name the specific technical insight directly |
+| Listing client's features back at them | Name 1 core difficulty they haven't thought of |
+| Generic closer: "Estoy listo para empezar" | Blocking architectural question |
+| Price in [Proposal] | Price only in [Expected Budget] |
+| WordPress recommendation | "panel de administración" / "CMS" |
+| "¿Arrancamos?" / "¿Comenzamos?" | Never until client initiates |
+| Em dash — (NEVER use) | Rewrite the sentence instead. No replacement character. |
+| Mentioning language fluency | Skip entirely |
+| Corporate/formal tone | Direct, informal, lively |
+| Repeating client brief | One core technical difficulty only |
+| Same frame for every client | Apply credibility frame by client type |
+| One generic closing question | Primary blocking + secondary per client type |
+| Tasks-based solution description | Outcome-based: what changes for the client |
+| No social proof | 1 similar project reference with figure or outcome pattern |
+| Fabricated figures | Use real patterns: "en flujos similares..." if no real number |
+| Perfect parallel sentence structure | Mix lengths, allow natural variation |
+| Bullet list as proposal body | Prose with natural flow |
+| "Estoy emocionado por este proyecto" | Specific confidence based on concrete reasons |
+
+---
+
+## Special Cases
+
+### Portfolio required
+- Include in paragraph 1: "te comparto ejemplos de [X] que he entregado"
+- Include a real live URL to a working site when possible: "Acá podés ver un ejemplo real: [url]"
+- Never claim portfolio without a signal or URL - claims alone lose
+
+### Hard requirements ("indispensable/obligatorio")
+- Address in paragraph 1
+- Exception: language requirements → skip entirely
+
+### Grade B projects
+- Write a short bid: 1 insight paragraph + 1 closing question
+- No timeline, no budget breakdown
+- Goal: get a reply, not close the project immediately
+
+### Illegal/gray-area scope
+- Hard stop: VIN modification, mass email scraping in EU, fraud or identity modification
+- Explain clearly to user why it's a hard stop
+
+### Ongoing/retainer projects
+- Frame as initial setup + monthly retainer
+- Do not lock in maintenance price without knowing scope
+
+### Spain-specific projects
+- Payment gateway: Stripe vs Redsys (different architectures)
+- Use "tú" universally
+
+### Mexico-specific projects
+- SAT/CFDI context (Syntage, fiscal validation)
+- Mifiel for NOM-151 e-signatures (webhook callback failure on private n8n)
+- MercadoPago Marketplace API for escrow flows
+
+### LATAM marketplace projects
+- MercadoPago Marketplace API: escrow = retain funds, deduct commission, release on completion
+- Marketplace certification required for escrow
+- Flutter for iOS+Android from single codebase
+
+---
+
+## Budget Positioning
+
+| Client range | Quote |
+|---|---|
+| $100-250 | $180-220 |
+| $250-500 | $380-480 |
+| $500-1,000 | $850-950 |
+| $1,000-3,000 | $1,500-2,200 |
+| $3,000+ | Analyze scope, phase if needed |
+
+For large projects ($3k+): always propose Phase 1 MVP + Phase 2 scope.
+Never commit to a full feature set in one quote if scope is ambiguous.
+
+---
+
+## Demo HTML Rules
+
+**When to generate proactively:**
+- Web application projects (e-commerce, portals, dashboards, landing pages)
+- Mobile app projects (show as phone shell)
+- WhatsApp/chatbot projects (show realistic chat interface)
+- Any project where showing beats describing
+
+**When NOT to generate:**
+- Pure backend / API projects
+- Data pipelines with no UI
+- When client has not described any visual component
+
+**Quality standards — PREMIUM TIER (updated 2026-05-04):**
+- Demo = client's actual deliverable, not the pitch
+- Must be fully interactive (working buttons, navigation, animations)
+- Realistic UI (phone shell for mobile, browser chrome for web)
+- Data populates in real time as demo progresses
+- Language toggle if project is bilingual
+- Restart button always included
+- No icon image files - use CSS, Unicode, or SVG inline only
+- No AI/stock human model images
+
+**Visual polish (mandatory from 2026-05-04):**
+- Glassmorphism cards where appropriate: backdrop-filter blur, semi-transparent backgrounds with subtle borders
+- Gradient backgrounds: deep, rich, multi-stop (never flat black or flat white)
+- Micro-animations: hover scale, button press feedback, entrance fade-in on screen load
+- Smooth screen transitions: opacity + translateY, 300-400ms ease
+- Glow effects on key metrics and active states: box-shadow with color
+- Typography hierarchy: 3 distinct sizes minimum, weights 400/600/800/900
+- Spacing: generous padding, breathable layouts, nothing cramped
+- Color system: 1 accent color with opacity variants (0.08, 0.12, 0.2, 0.3 layers) for depth
+- Active states on all interactive elements (buttons, cards, nav items)
+- Loading/pulse animations on live data indicators
+- Subtle border gradients or glow on focus/active cards
+- Charts via Chart.js CDN when data visualization is relevant

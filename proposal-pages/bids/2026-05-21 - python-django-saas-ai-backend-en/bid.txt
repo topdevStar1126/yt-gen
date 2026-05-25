@@ -1,0 +1,80 @@
+[Project Description]
+Original: Python Backend Engineer for SaaS AI platform. Django + PostgreSQL. Scalable backend, AI model integration, performance. Cross-functional collaboration.
+English: Same.
+Client Name: Unknown
+Client Type: Vague brief, no budget, no scope, no screening questions. Likely a hiring template that will receive 200 applications. Two ways to win: (1) be the cheapest, (2) be the most credible. I take the second.
+Project Type: SaaS AI platform backend. Django + Postgres + LLM API.
+Complexity Tier: Unknown. Could be 4-week feature work or full-time hire.
+
+---
+
+[Expected Budget]
+Client Range: Not stated.
+Requested: Discovery questions first. Rate $40-55/hr depending on engagement model, fixed-price after scope clarification.
+
+---
+
+[Proposal]
+
+Honest read, then questions.
+
+Production today: bichodata.com.br is a SaaS I host on Hetzner. LLM API in the request path (Anthropic SDK with cache_control, retry on 429/529, idempotent background handlers). Postgres discipline: RLS, audit log tables, daily encrypted backups restore-tested monthly. Over a year under my hand.
+
+Honest gap. Django specifically. My primary backend is Node/TS (NestJS, Fastify) and Laravel. Python is in my toolbox (pipelines, scrapers, integration scripts) but I have not shipped Django + DRF as primary backend over multiple years. If "3+ years Django shipped" is your filter, respectfully not a fit. If "strong Python + senior backend discipline + 1-2 week Django ramp" is acceptable, I continue. The discipline that makes AI-SaaS backends survive (idempotency, audit logs, correlation IDs, restore-tested backups, monitoring before launch) is the same regardless of framework.
+
+Five questions before quoting:
+
+1) Engagement: fixed project, part-time, or full-time?
+2) AI depth: LLM API only, or custom model serving (vLLM, fine-tuned on GPU)?
+3) Scale today and 12 months out: QPS, DAU, DB size?
+4) Django locked in, or open to FastAPI for new services?
+5) Greenfield, or extending existing Django?
+
+Stack: Python 3.12, Django or FastAPI, PostgreSQL 16, Celery + Redis, Anthropic/OpenAI SDKs with caching + retry + structured-output validation, Sentry + structured logging.
+
+Rate $40-55/hr depending on model, fixed-price per milestone after scope.
+
+Best,
+Aleksandr
+
+---
+
+[Timeline]
+Discovery call (30 minutes) → engagement proposal + rate confirmation within 24 hours.
+
+Available within 48 hours of contract. Ukraine (UTC+3), overlaps EU + US East working hours.
+
+---
+
+[Initial Message]
+
+Honest read on fit before I waste your time or mine, then five questions.
+
+What I run in production today on a Python-adjacent stack:
+bichodata.com.br is a production SaaS I host and maintain on Hetzner. LLM API integration is in the request path (Anthropic SDK with cache_control on system prompts, retry-with-jitter on 429/529, structured output validation, idempotency on background job handlers). Postgres production discipline: RLS policies, append-only audit log tables, daily encrypted backups to offsite storage with monthly restore tests so I know they actually work. Over a year live under my hand, no surprise outages. Same operational shape your SaaS will need.
+
+Honest gap to flag, since vague briefs filter on first reply:
+
+Django specifically. My primary backend production stack is Node/TypeScript (NestJS, Fastify, Express) and Laravel. Python is in my regular toolbox for data pipelines, scrapers, scripts, and integration work, but I have not shipped a production Django + DRF + Postgres SaaS as the primary backend over multiple years. If your filter is "must have 3+ years of production Django shipped," respectfully not a fit and I will not waste your interview slot. If your filter is "strong Python fundamentals, senior backend architecture, ramps on Django in 1-2 weeks while contributing immediately to non-Django parts (LLM integration, Postgres, infra, ops)," I continue.
+
+Why I am applying anyway: the operational discipline that makes AI-SaaS backends survive (idempotency on every external API call, audit log on every state change that touches money or user data, structured logging with correlation IDs through async work, restore-tested backups, monitoring wired before launch not after) is the same regardless of whether the framework is Django or FastAPI or NestJS. The framework switch costs 1-2 weeks of ramp. The discipline takes years to develop. I would rather you know that trade-off up front.
+
+Five questions before I can quote a real number:
+
+1) Engagement model. Is this fixed-scope project work, part-time contract, full-time contract, or full-time employee? Defines my rate structure and availability commitment.
+
+2) AI integration depth. Are you calling LLM APIs (Anthropic, OpenAI, Bedrock) in the request path, or running custom model serving (HuggingFace, vLLM, fine-tuned models on GPU infrastructure)? These are different jobs with different skill sets. I am comfortable with the API-integration side. Custom-model serving is a different specialist track.
+
+3) Scale, today and in 12 months. Rough QPS, daily active users, database size. Drives architecture decisions (sync vs queue, single Postgres vs read replicas, in-process vs Celery worker, etc.).
+
+4) Django specifically required, or open to FastAPI for new services? Many modern AI-backend stacks default to FastAPI for the cleaner async story and better Pydantic integration with LLM-structured output. If Django is locked in, fine, I ramp. If you are open, FastAPI is often the better fit for new AI services.
+
+5) Where the codebase sits today. Greenfield SaaS being built from zero, or existing Django codebase that needs more engineering capacity? Different ramp curves and different first contributions.
+
+Stack I would bring (subject to your answers): Python 3.12, Django or FastAPI, PostgreSQL 16 with RLS where it makes sense, Celery + Redis for background jobs, Anthropic and OpenAI SDKs with caching/retry/structured-output validation, observability via Sentry + structured logging with correlation IDs, deploy on Hetzner or AWS depending on team preference.
+
+Rate: $40-55/hour depending on engagement model. Fixed-price per milestone available after scope clarification. Available within 48 hours of contract. Ukraine (UTC+3), overlaps EU and US East working hours.
+
+If the Django gap is a hard filter, I respect that. If not, happy to do a 30-minute call.
+
+Aleksandr
