@@ -1,0 +1,2734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>DogMate — Trusted dog care, near you.</title>
+<meta name="description" content="Vetted dog walkers, sitters, trainers and groomers. Book by the hour, the day, or recurring. 100% sitter background-checked. Insurance included." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #fcfaf4;
+    --bg-2: #f6f2e6;
+    --paper: #ffffff;
+    --soft: #f9f5e9;
+    --ink: #1a1d20;
+    --ink-2: #4a4f56;
+    --mute: #767c84;
+    --gray: #b8bcc2;
+    --line: #e8e4d8;
+    --line-soft: #f0ecdf;
+    --forest: #2d5a3e;
+    --forest-2: #3d7a52;
+    --forest-3: #4d9b6a;
+    --forest-soft: #d8e8de;
+    --forest-pale: #ecf3ee;
+    --sun: #f5b942;
+    --sun-2: #f9cb6c;
+    --sun-soft: #fde8be;
+    --coral: #ee6c4d;
+    --coral-soft: #fbd9ce;
+    --sky: #5e8bb8;
+    --available: #4eb86a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  button, input, textarea, select { font-family: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+  a { color: inherit; text-decoration: none; }
+  .tight { font-family: 'Inter Tight', 'Inter', sans-serif; letter-spacing: -0.025em; }
+
+  /* ============= NAV ============= */
+  .nav {
+    background: rgba(252,250,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 60;
+  }
+  .nav-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .brand-mark {
+    width: 38px; height: 38px;
+    background: var(--forest);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--sun);
+  }
+  .brand-mark svg { width: 22px; height: 22px; }
+  .brand-name {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.03em;
+  }
+  .brand-name span { color: var(--forest); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 12px;
+  }
+  .nav-link {
+    padding: 8px 14px;
+    color: var(--ink-2);
+    font-size: 14.5px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 100px;
+    transition: all 0.15s;
+  }
+  .nav-link:hover { background: var(--bg-2); color: var(--ink); }
+  .nav-link.active { color: var(--forest); font-weight: 600; }
+
+  .nav-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 100px;
+    transition: all 0.18s;
+    border: 1px solid transparent;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--forest);
+    color: var(--paper);
+  }
+  .btn-primary:hover { background: var(--forest-2); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(45,90,62,0.25); }
+  .btn-sun {
+    background: var(--sun);
+    color: var(--ink);
+  }
+  .btn-sun:hover { background: var(--sun-2); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .btn-ghost:hover { background: var(--paper); border-color: var(--ink-2); }
+  .btn-coral {
+    background: var(--coral);
+    color: var(--paper);
+  }
+  .btn-coral:hover { background: #d75e44; }
+  .btn-lg { padding: 14px 26px; font-size: 14.5px; }
+  .btn-sm { padding: 8px 14px; font-size: 13px; }
+
+  .nav-account-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px 5px 5px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .nav-account-pill:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); border-color: var(--ink-2); }
+  .nav-account-avatar {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--coral), #d75e44);
+    color: var(--paper);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  /* ============= LAYOUT ============= */
+  .page { display: none; }
+  .page.active { display: block; }
+  .container { max-width: 1320px; margin: 0 auto; padding: 0 28px; }
+
+  /* ============= HERO ============= */
+  .hero {
+    padding: 50px 0 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .hero-headline {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    margin: 0 0 18px;
+  }
+  .hero-headline .forest { color: var(--forest); }
+  .hero-headline .sun-highlight {
+    background: var(--sun);
+    padding: 0 12px;
+    display: inline-block;
+    transform: rotate(-1deg);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .hero-sub {
+    font-size: 17.5px;
+    color: var(--ink-2);
+    line-height: 1.55;
+    margin: 0 0 36px;
+    max-width: 520px;
+  }
+  .hero-trust-row {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    margin-top: 36px;
+  }
+  .htr-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+  .htr-icon {
+    width: 24px; height: 24px;
+    background: var(--forest-soft);
+    color: var(--forest);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+  }
+  .htr-icon svg { width: 13px; height: 13px; }
+
+  /* Search card */
+  .search-card {
+    background: var(--paper);
+    border-radius: 24px;
+    padding: 8px;
+    box-shadow: 0 6px 24px rgba(26,29,32,0.06), 0 1px 3px rgba(26,29,32,0.04);
+    border: 1px solid var(--line);
+    margin: 36px 0 20px;
+    max-width: 580px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 4px;
+    align-items: center;
+  }
+  .search-field {
+    padding: 14px 18px;
+    cursor: pointer;
+    border-radius: 18px;
+    transition: background 0.15s;
+  }
+  .search-field:hover { background: var(--bg-2); }
+  .sf-label {
+    font-size: 11px;
+    color: var(--mute);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .sf-value {
+    font-size: 14.5px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .sf-value.placeholder { color: var(--mute); font-weight: 500; }
+  .search-submit {
+    background: var(--forest);
+    color: var(--paper);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin: 0 4px;
+    transition: all 0.18s;
+  }
+  .search-submit:hover { background: var(--forest-2); transform: scale(1.04); }
+  .search-submit svg { width: 22px; height: 22px; }
+
+  .hero-popular {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .hero-popular-label {
+    font-size: 12.5px;
+    color: var(--mute);
+    font-weight: 500;
+  }
+  .hero-popular-chip {
+    padding: 5px 12px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .hero-popular-chip:hover { border-color: var(--forest); color: var(--forest); }
+
+  /* Hero visual */
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 1/1.05;
+    background: var(--forest-pale);
+    border-radius: 32px;
+    overflow: hidden;
+  }
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 70% 30%, var(--sun-soft) 0%, transparent 40%),
+      radial-gradient(circle at 30% 70%, var(--forest-soft) 0%, transparent 50%);
+  }
+  .hero-dog-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-card-fly {
+    position: absolute;
+    background: var(--paper);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.10);
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    border: 1px solid var(--line);
+    z-index: 2;
+  }
+  .hcf-1 {
+    top: 32px; left: 24px;
+    animation: bobUp 4s ease-in-out infinite;
+  }
+  .hcf-2 {
+    bottom: 50px; right: 24px;
+    animation: bobUp 4.5s ease-in-out infinite 1s;
+  }
+  .hcf-3 {
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(-3deg);
+    background: var(--sun);
+    color: var(--ink);
+    padding: 12px 18px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 14px;
+    font-family: 'Inter Tight', sans-serif;
+    box-shadow: 4px 4px 0 var(--ink);
+    z-index: 3;
+    animation: wobble 5s ease-in-out infinite 0.5s;
+  }
+  @keyframes bobUp {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes wobble {
+    0%, 100% { transform: translate(-50%, -50%) rotate(-3deg); }
+    50% { transform: translate(-50%, -50%) rotate(2deg); }
+  }
+  .hcf-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .hcf-info { font-size: 12.5px; }
+  .hcf-name { font-weight: 700; color: var(--ink); line-height: 1.1; }
+  .hcf-meta { color: var(--mute); font-size: 11.5px; }
+  .hcf-meta .rating { color: var(--ink); font-weight: 600; }
+  .hcf-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--forest);
+    font-weight: 600;
+    margin-top: 3px;
+  }
+  .hcf-status::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--available);
+    box-shadow: 0 0 6px var(--available);
+  }
+
+  /* ============= SECTIONS ============= */
+  .section { padding: 56px 0; }
+  .section-tight { padding: 36px 0; }
+  .sec-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    gap: 20px;
+  }
+  .sec-title {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--ink);
+    margin: 0;
+  }
+  .sec-title .forest { color: var(--forest); }
+  .sec-sub {
+    font-size: 14.5px;
+    color: var(--ink-2);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  .sec-link {
+    color: var(--forest);
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--forest);
+    padding-bottom: 2px;
+    cursor: pointer;
+  }
+  .sec-link:hover { color: var(--forest-2); }
+
+  /* ============= SERVICE CATEGORIES ============= */
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .service-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(26,29,32,0.08);
+    border-color: var(--forest);
+  }
+  .service-card-icon {
+    width: 56px; height: 56px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 18px;
+    font-size: 28px;
+  }
+  .service-card-icon.walk { background: var(--forest-soft); }
+  .service-card-icon.sit { background: var(--sun-soft); }
+  .service-card-icon.train { background: var(--coral-soft); }
+  .service-card-icon.groom { background: #d8e3f0; }
+  .service-card-name {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+    margin-bottom: 4px;
+  }
+  .service-card-desc {
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .service-card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--mute);
+  }
+  .service-card-meta strong { color: var(--ink); font-weight: 700; }
+  .service-card-arrow {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--bg-2);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    transition: all 0.2s;
+  }
+  .service-card:hover .service-card-arrow {
+    background: var(--forest);
+    color: var(--paper);
+    transform: translateX(3px);
+  }
+
+  /* ============= SITTER CARDS ============= */
+  .sitter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+  .sitter-card {
+    cursor: pointer;
+  }
+  .sitter-media {
+    aspect-ratio: 1;
+    border-radius: 20px;
+    background: var(--forest-pale);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .sitter-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.4s;
+  }
+  .sitter-card:hover .sitter-bg { transform: scale(1.05); }
+  .sb-1 { background: linear-gradient(135deg, #d8e8de 0%, #88b89c 100%); }
+  .sb-2 { background: linear-gradient(135deg, #fde8be 0%, #f5b942 100%); }
+  .sb-3 { background: linear-gradient(135deg, #fbd9ce 0%, #ee6c4d 100%); }
+  .sb-4 { background: linear-gradient(135deg, #d8e3f0 0%, #5e8bb8 100%); }
+  .sb-5 { background: linear-gradient(135deg, #ecf3ee 0%, #4d9b6a 100%); }
+  .sb-6 { background: linear-gradient(135deg, #f0ecdf 0%, #b8a878 100%); }
+  .sb-7 { background: linear-gradient(135deg, #e5d8e8 0%, #9b6ab8 100%); }
+  .sb-8 { background: linear-gradient(135deg, #d8e8e6 0%, #6abab0 100%); }
+  .sitter-dog-svg {
+    position: absolute;
+    bottom: -8%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 78%;
+    height: 78%;
+  }
+  .sitter-heart {
+    position: absolute;
+    top: 12px; right: 12px;
+    width: 36px; height: 36px;
+    background: var(--paper);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--mute);
+    z-index: 2;
+    transition: all 0.18s;
+  }
+  .sitter-heart:hover { transform: scale(1.08); }
+  .sitter-heart.liked { color: var(--coral); }
+  .sitter-heart svg { width: 16px; height: 16px; }
+  .sitter-verified {
+    position: absolute;
+    top: 12px; left: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--paper);
+    padding: 4px 10px 4px 6px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--forest);
+    z-index: 2;
+  }
+  .sitter-verified svg { width: 13px; height: 13px; color: var(--forest); }
+
+  .sitter-tag {
+    position: absolute;
+    bottom: 12px; left: 12px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 5px 10px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    z-index: 2;
+  }
+  .sitter-tag.sun { background: var(--sun); color: var(--ink); }
+  .sitter-tag.coral { background: var(--coral); color: var(--paper); }
+
+  .sitter-info { padding: 0 4px; }
+  .sitter-row1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .sitter-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .sitter-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .sitter-rating svg { width: 13px; height: 13px; color: var(--ink); }
+  .sitter-rating .reviews { color: var(--mute); font-weight: 500; }
+  .sitter-meta {
+    font-size: 13.5px;
+    color: var(--mute);
+    margin-bottom: 4px;
+  }
+  .sitter-price {
+    font-size: 14.5px;
+    color: var(--ink);
+    margin-top: 2px;
+  }
+  .sitter-price strong {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  .sitter-availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--forest);
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  .sitter-availability::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--available);
+  }
+  .sitter-availability.soon { color: var(--coral); }
+  .sitter-availability.soon::before { background: var(--coral); }
+
+  /* ============= HOW IT WORKS ============= */
+  .how-it-works {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 32px;
+    padding: 56px 48px;
+    position: relative;
+    overflow: hidden;
+    margin: 28px 0;
+  }
+  .how-it-works::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: var(--forest);
+    opacity: 0.4;
+  }
+  .how-it-works::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -40px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: var(--sun);
+    opacity: 0.15;
+  }
+  .how-head {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 40px;
+  }
+  .how-eyebrow {
+    font-size: 13px;
+    color: var(--sun);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .how-title {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    margin: 0;
+    max-width: 600px;
+  }
+  .how-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    position: relative;
+    z-index: 1;
+  }
+  .how-step { }
+  .how-step-num {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 84px;
+    font-weight: 800;
+    color: var(--sun);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    margin-bottom: 16px;
+    opacity: 0.85;
+  }
+  .how-step-title {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--paper);
+    margin-bottom: 10px;
+    letter-spacing: -0.015em;
+  }
+  .how-step-desc {
+    font-size: 14.5px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* ============= TRUST SECTION ============= */
+  .trust-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .trust-checks {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .trust-check {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 14px;
+    padding: 16px 20px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    align-items: flex-start;
+    transition: all 0.2s;
+  }
+  .trust-check:hover { border-color: var(--forest); transform: translateX(2px); }
+  .tc-icon {
+    width: 36px; height: 36px;
+    background: var(--forest-soft);
+    color: var(--forest);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .tc-icon svg { width: 18px; height: 18px; }
+  .tc-text strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 14.5px;
+    margin-bottom: 2px;
+  }
+  .tc-text span {
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+
+  .trust-stamp {
+    aspect-ratio: 1;
+    background:
+      radial-gradient(circle at 30% 30%, var(--sun-soft) 0%, transparent 60%),
+      var(--forest-pale);
+    border-radius: 32px;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+  .trust-stamp-inner {
+    text-align: center;
+    padding: 32px;
+    position: relative;
+    z-index: 1;
+  }
+  .ts-circle {
+    width: 140px; height: 140px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    background: var(--paper);
+  }
+  .ts-circle::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+  }
+  .ts-circle svg { width: 60px; height: 60px; color: var(--forest); position: relative; z-index: 1; }
+  .ts-title {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .ts-sub {
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+  .ts-corner-paw {
+    position: absolute;
+    bottom: 24px; right: 24px;
+    width: 36px; height: 36px;
+    color: var(--forest);
+    opacity: 0.4;
+  }
+
+  /* ============= REVIEWS ROW ============= */
+  .reviews-row {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 36px;
+    align-items: flex-start;
+  }
+  .reviews-summary {
+    background: var(--sun-soft);
+    border-radius: 24px;
+    padding: 32px;
+    text-align: center;
+  }
+  .rs-score {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 72px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .rs-stars {
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    margin: 12px 0 8px;
+    color: var(--ink);
+  }
+  .rs-stars svg { width: 18px; height: 18px; }
+  .rs-count { font-size: 13px; color: var(--ink-2); font-weight: 500; }
+  .rs-cta {
+    margin-top: 20px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .reviews-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .review {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px;
+  }
+  .review-stars { display: flex; gap: 2px; margin-bottom: 12px; color: var(--ink); }
+  .review-stars svg { width: 13px; height: 13px; }
+  .review-title { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .review-body { font-size: 13.5px; color: var(--ink-2); line-height: 1.55; margin-bottom: 16px; }
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .review-avatar {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--coral), var(--sun));
+    color: var(--paper);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 11px;
+  }
+  .review-author-info { flex: 1; }
+  .ra-name { font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+  .ra-meta { font-size: 11.5px; color: var(--mute); }
+
+  /* ============= BECOME A SITTER ============= */
+  .become {
+    background: var(--forest);
+    border-radius: 32px;
+    padding: 56px 48px;
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .become::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -50px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: var(--sun);
+    opacity: 0.12;
+  }
+  .become-text { position: relative; z-index: 1; }
+  .become-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(245,185,66,0.15);
+    color: var(--sun-2);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+  .become-title {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin: 0 0 16px;
+  }
+  .become-title .sun { color: var(--sun); }
+  .become-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.78);
+    margin: 0 0 28px;
+    max-width: 480px;
+    line-height: 1.55;
+  }
+  .become-cta-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .become-cta-row .btn-sun { background: var(--sun); }
+  .become-meta {
+    margin-top: 28px;
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .bm-stat {
+    border-left: 1.5px solid rgba(255,255,255,0.2);
+    padding-left: 16px;
+  }
+  .bm-stat-num {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--sun);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .bm-stat-lbl {
+    font-size: 12px;
+    color: rgba(255,255,255,0.65);
+    margin-top: 4px;
+  }
+  .become-visual {
+    position: relative;
+    z-index: 1;
+    aspect-ratio: 1;
+    border-radius: 24px;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(245,185,66,0.25) 0%, transparent 50%),
+      rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(20px);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .bv-row1 { display: flex; align-items: center; gap: 12px; }
+  .bv-avatar {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sun), var(--coral));
+  }
+  .bv-name { font-family: 'Inter Tight', sans-serif; font-size: 18px; font-weight: 700; }
+  .bv-role { font-size: 13px; color: rgba(255,255,255,0.6); }
+  .bv-earnings {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px dashed rgba(255,255,255,0.18);
+  }
+  .bv-earnings-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.65);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .bv-earnings-amount {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--sun);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .bv-earnings-sub { font-size: 12.5px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+  /* ============= FOOTER ============= */
+  .footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.65);
+    padding: 60px 0 32px;
+    margin-top: 60px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(4, 1fr);
+    gap: 40px;
+    margin-bottom: 36px;
+  }
+  .footer-brand .brand-name { color: var(--paper); }
+  .footer-brand .brand-name span { color: var(--sun); }
+  .footer-brand .brand-mark { background: var(--sun); color: var(--ink); }
+  .footer-tagline {
+    margin: 18px 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.6);
+    max-width: 280px;
+  }
+  .footer-app-row { display: flex; gap: 9px; margin-top: 14px; }
+  .app-badge {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 9px 14px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .app-badge svg { width: 18px; height: 18px; }
+  .app-badge-small { font-size: 9px; color: var(--mute); display: block; letter-spacing: 0.05em; }
+  .app-badge-big { font-size: 13px; font-weight: 700; line-height: 1; }
+
+  .footer-col-title {
+    font-size: 11.5px;
+    color: var(--paper);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .footer-link {
+    display: block;
+    color: rgba(255,255,255,0.55);
+    font-size: 13.5px;
+    padding: 4px 0;
+    cursor: pointer;
+  }
+  .footer-link:hover { color: var(--sun); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .footer-social { display: flex; gap: 12px; }
+  .footer-social a {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.7);
+    display: grid;
+    place-items: center;
+    transition: all 0.18s;
+  }
+  .footer-social a:hover { background: var(--sun); color: var(--ink); }
+  .footer-social svg { width: 15px; height: 15px; }
+
+  /* ============================================================ */
+  /* =================== SITTER DETAIL PAGE =================== */
+  /* ============================================================ */
+  .sd-hero {
+    padding: 28px 0 36px;
+  }
+  .sd-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    color: var(--mute);
+    margin-bottom: 24px;
+  }
+  .sd-breadcrumb a { color: var(--mute); cursor: pointer; }
+  .sd-breadcrumb a:hover { color: var(--forest); }
+  .sd-breadcrumb .sep { color: var(--gray); }
+
+  .sd-gallery {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 8px;
+    aspect-ratio: 16/9;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 36px;
+  }
+  .sd-gallery-img {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .sd-gallery-img:hover { opacity: 0.92; }
+  .sd-gallery-img:nth-child(1) {
+    grid-row: 1 / 3;
+    background: linear-gradient(135deg, #d8e8de 0%, #88b89c 100%);
+  }
+  .sd-gallery-img:nth-child(2) { background: linear-gradient(135deg, #fde8be 0%, #f5b942 100%); }
+  .sd-gallery-img:nth-child(3) { background: linear-gradient(135deg, #fbd9ce 0%, #ee6c4d 100%); }
+  .sd-gallery-img:nth-child(4) { background: linear-gradient(135deg, #d8e3f0 0%, #5e8bb8 100%); }
+  .sd-gallery-img:nth-child(5) { background: linear-gradient(135deg, #ecf3ee 0%, #4d9b6a 100%); }
+  .sd-gallery-tag {
+    position: absolute;
+    bottom: 12px; right: 12px;
+    background: rgba(255,255,255,0.95);
+    color: var(--ink);
+    padding: 5px 12px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sd-gallery-tag svg { width: 13px; height: 13px; }
+
+  .sd-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 56px;
+    align-items: flex-start;
+  }
+  .sd-info { }
+  .sd-name-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 14px;
+  }
+  .sd-name {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 44px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin: 0 0 6px;
+  }
+  .sd-loc-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14.5px;
+    color: var(--ink-2);
+  }
+  .sd-loc-row .sep { color: var(--gray); }
+  .sd-rating-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--forest-soft);
+    color: var(--forest);
+    padding: 6px 12px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .sd-rating-pill svg { width: 14px; height: 14px; }
+
+  .sd-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .sd-icon-btn {
+    width: 42px; height: 42px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    transition: all 0.15s;
+    background: var(--paper);
+  }
+  .sd-icon-btn:hover { border-color: var(--ink); }
+  .sd-icon-btn svg { width: 18px; height: 18px; }
+  .sd-icon-btn.liked { background: var(--coral); color: var(--paper); border-color: var(--coral); }
+
+  .sd-badges {
+    display: flex;
+    gap: 8px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+  }
+  .sd-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    background: var(--bg-2);
+    border-radius: 100px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .sd-badge svg { width: 13px; height: 13px; color: var(--forest); }
+  .sd-badge.sun { background: var(--sun-soft); color: var(--ink); }
+  .sd-badge.sun svg { color: var(--ink); }
+
+  .sd-section {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .sd-section h3 {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 0 0 14px;
+  }
+  .sd-section p {
+    font-size: 15px;
+    color: var(--ink-2);
+    line-height: 1.65;
+    margin: 0 0 12px;
+  }
+  .sd-section.no-border { border-bottom: none; }
+
+  /* Services pricing */
+  .sd-services-list {
+    display: grid;
+    gap: 10px;
+  }
+  .sd-service-row {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    align-items: center;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .sd-service-row:hover { border-color: var(--forest); }
+  .sd-service-row.active {
+    border-color: var(--forest);
+    background: var(--forest-pale);
+  }
+  .sdsr-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    background: var(--bg-2);
+  }
+  .sdsr-info strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .sdsr-info span {
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .sdsr-price {
+    text-align: right;
+  }
+  .sdsr-price strong {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    display: block;
+  }
+  .sdsr-price span {
+    font-size: 12px;
+    color: var(--mute);
+    margin-top: 3px;
+    display: block;
+  }
+
+  /* Calendar */
+  .sd-calendar {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 14px;
+  }
+  .sd-cal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .sd-cal-title { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .sd-cal-nav { display: flex; gap: 6px; }
+  .sd-cal-nav button {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--bg-2);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    transition: background 0.15s;
+  }
+  .sd-cal-nav button:hover { background: var(--forest); color: var(--paper); }
+  .sd-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 14px;
+  }
+  .sd-cal-day-name {
+    font-size: 11px;
+    color: var(--mute);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    text-align: center;
+    padding: 8px 0;
+  }
+  .sd-cal-day {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-weight: 500;
+    position: relative;
+  }
+  .sd-cal-day:hover {
+    background: var(--forest-soft);
+  }
+  .sd-cal-day.unavail {
+    color: var(--gray);
+    cursor: not-allowed;
+    text-decoration: line-through;
+  }
+  .sd-cal-day.unavail:hover { background: transparent; }
+  .sd-cal-day.in-range {
+    background: var(--forest-soft);
+    border-radius: 0;
+  }
+  .sd-cal-day.start, .sd-cal-day.end {
+    background: var(--forest);
+    color: var(--paper);
+    border-radius: 50%;
+    font-weight: 700;
+  }
+  .sd-cal-key {
+    display: flex;
+    gap: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--mute);
+  }
+  .sd-cal-key-item { display: inline-flex; align-items: center; gap: 6px; }
+  .sd-cal-key-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  /* Booking card */
+  .sd-book {
+    position: sticky;
+    top: 90px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 12px 32px rgba(26,29,32,0.06);
+  }
+  .sd-book-price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .sd-book-price {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .sd-book-price-unit {
+    font-size: 14.5px;
+    color: var(--ink-2);
+    font-weight: 500;
+    margin-left: 4px;
+  }
+  .sd-book-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .sd-book-rating svg { width: 13px; height: 13px; color: var(--ink); }
+  .sd-book-fields {
+    background: var(--bg);
+    border-radius: 14px;
+    padding: 4px;
+    margin-bottom: 14px;
+  }
+  .sd-book-field {
+    padding: 12px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .sd-book-field:hover { background: var(--paper); }
+  .sd-book-field + .sd-book-field { border-top: 1px solid var(--line); }
+  .sd-book-field-label {
+    font-size: 10.5px;
+    color: var(--mute);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .sd-book-field-value {
+    font-size: 14px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .sd-book-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .sd-book-row .sd-book-field + .sd-book-field { border-top: none; border-left: 1px solid var(--line); }
+  .sd-book-cta { width: 100%; justify-content: center; padding: 16px 20px; font-size: 15px; }
+  .sd-book-disclaimer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--mute);
+    margin-top: 10px;
+  }
+  .sd-book-breakdown {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .sd-book-row-total {
+    display: flex;
+    justify-content: space-between;
+    color: var(--ink-2);
+  }
+  .sd-book-row-total.total {
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 16px;
+    margin-top: 4px;
+  }
+  .sd-book-row-total .v { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* ============= TOAST ============= */
+  .toast-host {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .toast {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 20px;
+    border-radius: 100px;
+    font-size: 13.5px;
+    font-weight: 500;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: toastIn 0.3s ease;
+    pointer-events: auto;
+  }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .toast-check {
+    width: 18px; height: 18px;
+    background: var(--forest);
+    border-radius: 50%;
+    color: var(--paper);
+    display: grid;
+    place-items: center;
+  }
+  .toast-check svg { width: 11px; height: 11px; }
+
+  /* ============================================================ */
+  /* =================== RESPONSIVE =================== */
+  /* ============================================================ */
+  @media (max-width: 1100px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-headline { font-size: 48px; }
+    .service-grid { grid-template-columns: repeat(2, 1fr); }
+    .sitter-grid { grid-template-columns: repeat(3, 1fr); }
+    .how-it-works { padding: 40px 28px; border-radius: 24px; }
+    .how-title { font-size: 32px; }
+    .trust-grid { grid-template-columns: 1fr; gap: 32px; }
+    .reviews-row { grid-template-columns: 1fr; gap: 24px; }
+    .reviews-cards { grid-template-columns: 1fr 1fr; }
+    .become { grid-template-columns: 1fr; gap: 32px; padding: 40px 28px; border-radius: 24px; }
+    .become-title { font-size: 32px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .sd-grid { grid-template-columns: 1fr; gap: 32px; }
+    .sd-book { position: static; }
+    .sd-gallery { aspect-ratio: 16/10; }
+  }
+  @media (max-width: 660px) {
+    .container { padding: 0 18px; }
+    .nav-inner { padding: 12px 18px; gap: 12px; }
+    .nav-links { display: none; }
+    .nav-right .btn:not(.btn-primary) { display: none; }
+    .hero-headline { font-size: 36px; }
+    .hero-sub { font-size: 15.5px; }
+    .search-card { grid-template-columns: 1fr; padding: 4px; }
+    .search-field + .search-field { border-top: 1px solid var(--line); }
+    .search-submit { width: 100%; height: 52px; border-radius: 14px; margin: 4px 0; }
+    .service-grid { grid-template-columns: 1fr; }
+    .sitter-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .sec-title { font-size: 26px; }
+    .how-it-works { padding: 32px 22px; }
+    .how-title { font-size: 26px; }
+    .how-steps { grid-template-columns: 1fr; gap: 22px; }
+    .reviews-cards { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    .become-title { font-size: 26px; }
+    .sd-gallery { grid-template-columns: 1fr 1fr; aspect-ratio: 1; gap: 6px; }
+    .sd-gallery-img:nth-child(1) { grid-row: auto; }
+    .sd-gallery-img:nth-child(5) { display: none; }
+    .sd-name { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============= NAV ============= -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand" data-nav="home">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <ellipse cx="6" cy="9" rx="2" ry="3"/>
+          <ellipse cx="18" cy="9" rx="2" ry="3"/>
+          <ellipse cx="3" cy="14" rx="1.5" ry="2.4"/>
+          <ellipse cx="21" cy="14" rx="1.5" ry="2.4"/>
+          <ellipse cx="12" cy="18" rx="5" ry="4.5"/>
+        </svg>
+      </div>
+      <div class="brand-name">Dog<span>Mate</span></div>
+    </div>
+    <div class="nav-links">
+      <span class="nav-link active" data-nav="home">Find sitters</span>
+      <span class="nav-link">Walking</span>
+      <span class="nav-link">Sitting</span>
+      <span class="nav-link">Training</span>
+      <span class="nav-link">Help</span>
+    </div>
+    <div class="nav-right">
+      <button class="btn btn-ghost btn-sm">Become a sitter</button>
+      <button class="btn btn-primary btn-sm">Sign in</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================== -->
+<!-- =================== HOME =================== -->
+<!-- ============================================================== -->
+<main class="page active" data-page="home">
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div>
+          <h1 class="hero-headline">
+            Trusted dog care,<br><span class="sun-highlight">near you.</span>
+          </h1>
+          <p class="hero-sub">Vetted walkers, sitters, and trainers in your neighborhood. Every sitter is background-checked, insured, and reviewed by real owners.</p>
+
+          <div class="search-card">
+            <div class="search-field">
+              <div class="sf-label">Where</div>
+              <div class="sf-value">Brooklyn, NY</div>
+            </div>
+            <div class="search-field">
+              <div class="sf-label">Service</div>
+              <div class="sf-value">Dog walking</div>
+            </div>
+            <div class="search-field">
+              <div class="sf-label">When</div>
+              <div class="sf-value placeholder">Any day</div>
+            </div>
+            <button class="search-submit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+          </div>
+
+          <div class="hero-popular">
+            <span class="hero-popular-label">Popular:</span>
+            <span class="hero-popular-chip">Overnight sitting</span>
+            <span class="hero-popular-chip">Recurring walks</span>
+            <span class="hero-popular-chip">Puppy training</span>
+            <span class="hero-popular-chip">Mobile grooming</span>
+          </div>
+
+          <div class="hero-trust-row">
+            <div class="htr-item">
+              <span class="htr-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              100% sitter background-checked
+            </div>
+            <div class="htr-item">
+              <span class="htr-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              Insurance included
+            </div>
+            <div class="htr-item">
+              <span class="htr-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              24/7 support
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <svg class="hero-dog-svg" viewBox="0 0 400 420" preserveAspectRatio="xMidYMax meet">
+            <defs>
+              <linearGradient id="dogBody" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#d4a878" stop-opacity="1"/>
+                <stop offset="100%" stop-color="#8a6a48" stop-opacity="1"/>
+              </linearGradient>
+              <linearGradient id="dogBelly" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#f5e5c5" stop-opacity="1"/>
+                <stop offset="100%" stop-color="#d4c098" stop-opacity="1"/>
+              </linearGradient>
+            </defs>
+            <!-- Body -->
+            <ellipse cx="200" cy="320" rx="120" ry="80" fill="url(#dogBody)"/>
+            <!-- Belly -->
+            <ellipse cx="200" cy="340" rx="80" ry="50" fill="url(#dogBelly)"/>
+            <!-- Head -->
+            <ellipse cx="200" cy="200" rx="95" ry="85" fill="url(#dogBody)"/>
+            <!-- Ears -->
+            <ellipse cx="120" cy="160" rx="32" ry="60" fill="#6a4a28" transform="rotate(-20 120 160)"/>
+            <ellipse cx="280" cy="160" rx="32" ry="60" fill="#6a4a28" transform="rotate(20 280 160)"/>
+            <!-- Snout -->
+            <ellipse cx="200" cy="240" rx="40" ry="35" fill="url(#dogBelly)"/>
+            <!-- Nose -->
+            <ellipse cx="200" cy="220" rx="12" ry="9" fill="#1a1a14"/>
+            <!-- Mouth -->
+            <path d="M 200 230 Q 200 250 180 252 M 200 230 Q 200 250 220 252" stroke="#1a1a14" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- Eyes -->
+            <ellipse cx="170" cy="190" rx="10" ry="12" fill="#1a1a14"/>
+            <ellipse cx="230" cy="190" rx="10" ry="12" fill="#1a1a14"/>
+            <ellipse cx="173" cy="186" rx="3" ry="4" fill="#fff"/>
+            <ellipse cx="233" cy="186" rx="3" ry="4" fill="#fff"/>
+            <!-- Tongue -->
+            <ellipse cx="200" cy="253" rx="6" ry="8" fill="#e67582"/>
+            <!-- Paws -->
+            <ellipse cx="130" cy="395" rx="22" ry="14" fill="#6a4a28"/>
+            <ellipse cx="270" cy="395" rx="22" ry="14" fill="#6a4a28"/>
+            <!-- Heart sparkle (collar) -->
+            <circle cx="200" cy="278" r="14" fill="#ee6c4d"/>
+            <path d="M 196 274 a 3.5 3.5 0 1 1 0 5 a 3.5 3.5 0 1 1 0 -5 z M 204 274 a 3.5 3.5 0 1 1 0 5" fill="#fff"/>
+          </svg>
+
+          <div class="hero-card-fly hcf-1">
+            <div class="hcf-avatar" style="background:linear-gradient(135deg,#5e8bb8,#3a6088)"></div>
+            <div class="hcf-info">
+              <div class="hcf-name">Sarah K.</div>
+              <div class="hcf-meta"><span class="rating">★ 4.9</span> · Brooklyn</div>
+              <div class="hcf-status">Available now</div>
+            </div>
+          </div>
+
+          <div class="hero-card-fly hcf-3">
+            +482 sitters near you
+          </div>
+
+          <div class="hero-card-fly hcf-2">
+            <div class="hcf-avatar" style="background:linear-gradient(135deg,#ee6c4d,#d75e44)"></div>
+            <div class="hcf-info">
+              <div class="hcf-name">Marcus J.</div>
+              <div class="hcf-meta"><span class="rating">★ 5.0</span> · 8 reviews</div>
+              <div class="hcf-status">Available now</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= SERVICE CATEGORIES ============= -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-row">
+        <div>
+          <h2 class="sec-title">What does <span class="forest">Buddy</span> need today?</h2>
+          <div class="sec-sub">From a 30-minute walk to a week of overnight sitting — book what you need, when you need it.</div>
+        </div>
+      </div>
+
+      <div class="service-grid">
+        <div class="service-card" data-service="walk">
+          <div class="service-card-icon walk">🦮</div>
+          <div class="service-card-name">Dog walking</div>
+          <div class="service-card-desc">30 or 60-minute walks. Daily, weekly, or one-off. GPS-tracked.</div>
+          <div class="service-card-meta">
+            <span>From <strong>$22</strong>/walk</span>
+            <span class="service-card-arrow">→</span>
+          </div>
+        </div>
+        <div class="service-card" data-service="sit">
+          <div class="service-card-icon sit">🏠</div>
+          <div class="service-card-name">Sitting & boarding</div>
+          <div class="service-card-desc">Overnight care at your home or theirs. Includes feeding, walks, and updates.</div>
+          <div class="service-card-meta">
+            <span>From <strong>$48</strong>/night</span>
+            <span class="service-card-arrow">→</span>
+          </div>
+        </div>
+        <div class="service-card" data-service="train">
+          <div class="service-card-icon train">🎓</div>
+          <div class="service-card-name">Training</div>
+          <div class="service-card-desc">Certified trainers for puppy basics, leash work, and behavior issues.</div>
+          <div class="service-card-meta">
+            <span>From <strong>$65</strong>/session</span>
+            <span class="service-card-arrow">→</span>
+          </div>
+        </div>
+        <div class="service-card" data-service="groom">
+          <div class="service-card-icon groom">✂️</div>
+          <div class="service-card-name">Grooming</div>
+          <div class="service-card-desc">Mobile groomers come to you. Bath, cut, nails, and ears.</div>
+          <div class="service-card-meta">
+            <span>From <strong>$58</strong>/visit</span>
+            <span class="service-card-arrow">→</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= FEATURED SITTERS ============= -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-row">
+        <div>
+          <h2 class="sec-title">Top sitters near <span class="forest">Brooklyn.</span></h2>
+          <div class="sec-sub">Hand-picked, vetted, and reviewed. Most respond within 30 minutes.</div>
+        </div>
+        <span class="sec-link">See all 482 sitters →</span>
+      </div>
+
+      <div class="sitter-grid" id="sitterGrid">
+        <div class="sitter-card" data-nav="sitter">
+          <div class="sitter-media">
+            <div class="sitter-bg sb-1"></div>
+            <span class="sitter-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              Verified
+            </span>
+            <button class="sitter-heart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <span class="sitter-tag sun">★ Top sitter</span>
+          </div>
+          <div class="sitter-info">
+            <div class="sitter-row1">
+              <div class="sitter-name">Sarah K.</div>
+              <div class="sitter-rating">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+                4.97 <span class="reviews">(284)</span>
+              </div>
+            </div>
+            <div class="sitter-meta">Park Slope · 0.8mi away</div>
+            <div class="sitter-price"><strong>$28</strong>/walk · $52/night</div>
+            <div class="sitter-availability">Available now</div>
+          </div>
+        </div>
+
+        <div class="sitter-card" data-nav="sitter">
+          <div class="sitter-media">
+            <div class="sitter-bg sb-2"></div>
+            <span class="sitter-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              Verified
+            </span>
+            <button class="sitter-heart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <span class="sitter-tag">Certified trainer</span>
+          </div>
+          <div class="sitter-info">
+            <div class="sitter-row1">
+              <div class="sitter-name">Marcus J.</div>
+              <div class="sitter-rating">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+                5.00 <span class="reviews">(142)</span>
+              </div>
+            </div>
+            <div class="sitter-meta">Williamsburg · 1.2mi away</div>
+            <div class="sitter-price"><strong>$32</strong>/walk · $68/session</div>
+            <div class="sitter-availability">Available now</div>
+          </div>
+        </div>
+
+        <div class="sitter-card" data-nav="sitter">
+          <div class="sitter-media">
+            <div class="sitter-bg sb-3"></div>
+            <span class="sitter-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              Verified
+            </span>
+            <button class="sitter-heart liked">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <span class="sitter-tag coral">Quick response</span>
+          </div>
+          <div class="sitter-info">
+            <div class="sitter-row1">
+              <div class="sitter-name">Priya N.</div>
+              <div class="sitter-rating">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+                4.92 <span class="reviews">(218)</span>
+              </div>
+            </div>
+            <div class="sitter-meta">Cobble Hill · 1.4mi away</div>
+            <div class="sitter-price"><strong>$26</strong>/walk · $48/night</div>
+            <div class="sitter-availability soon">Booked until Thu</div>
+          </div>
+        </div>
+
+        <div class="sitter-card" data-nav="sitter">
+          <div class="sitter-media">
+            <div class="sitter-bg sb-4"></div>
+            <span class="sitter-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              Verified
+            </span>
+            <button class="sitter-heart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <span class="sitter-tag">New ★ ★ ★ ★ ★</span>
+          </div>
+          <div class="sitter-info">
+            <div class="sitter-row1">
+              <div class="sitter-name">Daniel R.</div>
+              <div class="sitter-rating">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+                4.86 <span class="reviews">(14)</span>
+              </div>
+            </div>
+            <div class="sitter-meta">DUMBO · 1.8mi away</div>
+            <div class="sitter-price"><strong>$24</strong>/walk · $42/night</div>
+            <div class="sitter-availability">Available now</div>
+          </div>
+        </div>
+
+        <div class="sitter-card" data-nav="sitter">
+          <div class="sitter-media">
+            <div class="sitter-bg sb-5"></div>
+            <span class="sitter-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              Verified
+            </span>
+            <button class="sitter-heart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+          <div class="sitter-info">
+            <div class="sitter-row1">
+              <div class="sitter-name">Elena F.</div>
+              <div class="sitter-rating">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+                4.94 <span class="reviews">(312)</span>
+              </div>
+            </div>
+            <div class="sitter-meta">Prospect Heights · 0.6mi</div>
+            <div class="sitter-price"><strong>$28</strong>/walk · $55/night</div>
+            <div class="sitter-availability">Available now</div>
+          </div>
+        </div>
+
+        <div class="sitter-card" data-nav="sitter">
+          <div class="sitter-media">
+            <div class="sitter-bg sb-6"></div>
+            <span class="sitter-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              Verified
+            </span>
+            <button class="sitter-heart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <span class="sitter-tag sun">★ Top sitter</span>
+          </div>
+          <div class="sitter-info">
+            <div class="sitter-row1">
+              <div class="sitter-name">Brian H.</div>
+              <div class="sitter-rating">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+                4.98 <span class="reviews">(412)</span>
+              </div>
+            </div>
+            <div class="sitter-meta">Carroll Gardens · 1.1mi</div>
+            <div class="sitter-price"><strong>$30</strong>/walk · $62/night</div>
+            <div class="sitter-availability">Available now</div>
+          </div>
+        </div>
+
+        <div class="sitter-card" data-nav="sitter">
+          <div class="sitter-media">
+            <div class="sitter-bg sb-7"></div>
+            <span class="sitter-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              Verified
+            </span>
+            <button class="sitter-heart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <span class="sitter-tag">Mobile groomer</span>
+          </div>
+          <div class="sitter-info">
+            <div class="sitter-row1">
+              <div class="sitter-name">Maya O.</div>
+              <div class="sitter-rating">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+                4.91 <span class="reviews">(186)</span>
+              </div>
+            </div>
+            <div class="sitter-meta">Bushwick · 2.4mi away</div>
+            <div class="sitter-price"><strong>$58</strong>/visit</div>
+            <div class="sitter-availability">Available now</div>
+          </div>
+        </div>
+
+        <div class="sitter-card" data-nav="sitter">
+          <div class="sitter-media">
+            <div class="sitter-bg sb-8"></div>
+            <span class="sitter-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              Verified
+            </span>
+            <button class="sitter-heart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+          <div class="sitter-info">
+            <div class="sitter-row1">
+              <div class="sitter-name">James T.</div>
+              <div class="sitter-rating">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+                4.88 <span class="reviews">(94)</span>
+              </div>
+            </div>
+            <div class="sitter-meta">Greenpoint · 1.6mi away</div>
+            <div class="sitter-price"><strong>$25</strong>/walk · $48/night</div>
+            <div class="sitter-availability">Available now</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= HOW IT WORKS ============= -->
+  <section class="section">
+    <div class="container">
+      <div class="how-it-works">
+        <div class="how-head">
+          <div class="how-eyebrow">How DogMate works</div>
+          <h2 class="how-title">From search to walk — in under ten minutes.</h2>
+        </div>
+        <div class="how-steps">
+          <div class="how-step">
+            <div class="how-step-num">01</div>
+            <div class="how-step-title">Search</div>
+            <div class="how-step-desc">Tell us where you are, what you need, and when. We show you vetted sitters who match — sorted by distance, rating, and price.</div>
+          </div>
+          <div class="how-step">
+            <div class="how-step-num">02</div>
+            <div class="how-step-title">Meet</div>
+            <div class="how-step-desc">Free 15-minute meet-and-greet, in-person or video. You decide if it's the right fit before you book a thing.</div>
+          </div>
+          <div class="how-step">
+            <div class="how-step-num">03</div>
+            <div class="how-step-title">Book</div>
+            <div class="how-step-desc">Book one-off or recurring. Payment is held in escrow until the walk or visit is complete. Cancel free up to 12 hours before.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= TRUST ============= -->
+  <section class="section">
+    <div class="container">
+      <div class="trust-grid">
+        <div>
+          <h2 class="sec-title">Built around <span class="forest">trust.</span></h2>
+          <p class="sec-sub" style="font-size:16px;max-width:520px;margin-top:12px">Every sitter clears a background check before they list. We carry insurance on every booking. And if something goes wrong, a real person picks up the phone — day or night.</p>
+          <div class="trust-checks">
+            <div class="trust-check">
+              <div class="tc-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10" stroke-width="2.5"/></svg>
+              </div>
+              <div class="tc-text">
+                <strong>Background-checked sitters</strong>
+                <span>Every applicant clears identity verification + criminal history check before they appear in search.</span>
+              </div>
+            </div>
+            <div class="trust-check">
+              <div class="tc-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </div>
+              <div class="tc-text">
+                <strong>$25,000 vet emergency coverage</strong>
+                <span>Every booking includes emergency veterinary coverage. Average claim approved in 4 hours.</span>
+              </div>
+            </div>
+            <div class="trust-check">
+              <div class="tc-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="tc-text">
+                <strong>24/7 support that actually answers</strong>
+                <span>A real person on the phone within 4 minutes — including weekends, holidays, and 3am.</span>
+              </div>
+            </div>
+            <div class="trust-check">
+              <div class="tc-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="tc-text">
+                <strong>Cashless and protected</strong>
+                <span>Payment held in escrow until the service completes. Cancel free up to 12 hours before.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-stamp">
+          <div class="trust-stamp-inner">
+            <div class="ts-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <polyline points="9 12 11 14 15 10" stroke-width="2.5"/>
+              </svg>
+            </div>
+            <div class="ts-title">DogMate Promise</div>
+            <div class="ts-sub">Vetted. Insured. Backed by real humans.</div>
+          </div>
+          <svg class="ts-corner-paw" viewBox="0 0 24 24" fill="currentColor">
+            <ellipse cx="6" cy="9" rx="2" ry="3"/>
+            <ellipse cx="18" cy="9" rx="2" ry="3"/>
+            <ellipse cx="3" cy="14" rx="1.5" ry="2.4"/>
+            <ellipse cx="21" cy="14" rx="1.5" ry="2.4"/>
+            <ellipse cx="12" cy="18" rx="5" ry="4.5"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= REVIEWS ============= -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-row">
+        <div>
+          <h2 class="sec-title">Loved by owners and tails.</h2>
+        </div>
+      </div>
+
+      <div class="reviews-row">
+        <div class="reviews-summary">
+          <div class="rs-score">4.91</div>
+          <div class="rs-stars">
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+          </div>
+          <div class="rs-count">From <strong style="color:var(--ink)">14,284 reviews</strong></div>
+          <button class="btn btn-primary rs-cta">Read all reviews</button>
+        </div>
+        <div class="reviews-cards">
+          <div class="review">
+            <div class="review-stars">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+            </div>
+            <div class="review-title">Sarah is family now.</div>
+            <div class="review-body">Toby has separation anxiety and Sarah handled it like a pro from day one. The check-in photos every walk are the best part of my workday.</div>
+            <div class="review-author">
+              <div class="review-avatar">LR</div>
+              <div class="review-author-info">
+                <div class="ra-name">Lauren R.</div>
+                <div class="ra-meta">Park Slope · Toby, Goldendoodle</div>
+              </div>
+            </div>
+          </div>
+          <div class="review">
+            <div class="review-stars">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+            </div>
+            <div class="review-title">Beats every other app I've tried.</div>
+            <div class="review-body">Used Rover for years. The vetting on DogMate is just different — every sitter has actually been background-checked, not just self-reported.</div>
+            <div class="review-author">
+              <div class="review-avatar">MK</div>
+              <div class="review-author-info">
+                <div class="ra-name">Marcus K.</div>
+                <div class="ra-meta">DUMBO · Wallace, Border Collie</div>
+              </div>
+            </div>
+          </div>
+          <div class="review">
+            <div class="review-stars">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+            </div>
+            <div class="review-title">Saved my Christmas trip.</div>
+            <div class="review-body">Last-minute boarding for 8 days. Booked Tuesday, met the sitter Wednesday, dropped off Thursday morning. Got photo updates every single day. Came home to a happy dog.</div>
+            <div class="review-author">
+              <div class="review-avatar">JT</div>
+              <div class="review-author-info">
+                <div class="ra-name">Jenna T.</div>
+                <div class="ra-meta">Cobble Hill · Bea, French Bulldog</div>
+              </div>
+            </div>
+          </div>
+          <div class="review">
+            <div class="review-stars">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+            </div>
+            <div class="review-title">Marcus fixed our leash reactivity.</div>
+            <div class="review-body">Three training sessions. We're already night and day on the leash. Wish we'd booked sooner — paid for itself in saved frustration.</div>
+            <div class="review-author">
+              <div class="review-avatar">DA</div>
+              <div class="review-author-info">
+                <div class="ra-name">Daniel A.</div>
+                <div class="ra-meta">Williamsburg · Apollo, Lab Mix</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= BECOME A SITTER ============= -->
+  <section class="section">
+    <div class="container">
+      <div class="become">
+        <div class="become-text">
+          <div class="become-eyebrow">Earn doing what you love</div>
+          <h2 class="become-title">Become a <span class="sun">DogMate</span> sitter.</h2>
+          <p class="become-sub">Set your own hours. Pick your own clients. Keep 85% of every booking. Top sitters in NYC earn $2,400+/month.</p>
+          <div class="become-cta-row">
+            <button class="btn btn-sun btn-lg">Apply to become a sitter →</button>
+            <button class="btn" style="background:transparent;color:var(--paper);border:1px solid rgba(255,255,255,0.3);padding:14px 22px">Learn more</button>
+          </div>
+          <div class="become-meta">
+            <div class="bm-stat">
+              <div class="bm-stat-num">$2.4K</div>
+              <div class="bm-stat-lbl">Avg top earnings/month</div>
+            </div>
+            <div class="bm-stat">
+              <div class="bm-stat-num">85%</div>
+              <div class="bm-stat-lbl">You keep on every booking</div>
+            </div>
+            <div class="bm-stat">
+              <div class="bm-stat-num">48hr</div>
+              <div class="bm-stat-lbl">From apply to first booking</div>
+            </div>
+          </div>
+        </div>
+        <div class="become-visual">
+          <div class="bv-row1">
+            <div class="bv-avatar"></div>
+            <div>
+              <div class="bv-name">Maya O.</div>
+              <div class="bv-role">Top sitter · Bushwick · Joined Jan 2026</div>
+            </div>
+          </div>
+          <div class="bv-earnings">
+            <div class="bv-earnings-label">Earnings this month</div>
+            <div class="bv-earnings-amount">$2,847</div>
+            <div class="bv-earnings-sub">42 bookings · 18 repeat clients</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================================================== -->
+<!-- =================== SITTER DETAIL PAGE =================== -->
+<!-- ============================================================== -->
+<main class="page" data-page="sitter">
+  <section class="sd-hero">
+    <div class="container">
+      <div class="sd-breadcrumb">
+        <a data-nav="home">DogMate</a>
+        <span class="sep">›</span>
+        <a data-nav="home">Brooklyn</a>
+        <span class="sep">›</span>
+        <a data-nav="home">Dog walkers</a>
+        <span class="sep">›</span>
+        <span style="color:var(--ink);font-weight:600">Sarah K.</span>
+      </div>
+
+      <div class="sd-gallery">
+        <div class="sd-gallery-img">
+          <span class="sd-gallery-tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            5 photos
+          </span>
+        </div>
+        <div class="sd-gallery-img"></div>
+        <div class="sd-gallery-img"></div>
+        <div class="sd-gallery-img"></div>
+        <div class="sd-gallery-img"></div>
+      </div>
+
+      <div class="sd-grid">
+        <div class="sd-info">
+          <div class="sd-name-row">
+            <div>
+              <h1 class="sd-name">Sarah K.</h1>
+              <div class="sd-loc-row">
+                <span class="sd-rating-pill">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+                  4.97 · 284 reviews
+                </span>
+                <span class="sep">·</span>
+                <span>📍 Park Slope, Brooklyn</span>
+                <span class="sep">·</span>
+                <span>0.8mi from you</span>
+              </div>
+            </div>
+            <div class="sd-actions">
+              <button class="sd-icon-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              </button>
+              <button class="sd-icon-btn liked" id="sdHeartBtn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="sd-badges">
+            <span class="sd-badge sun">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+              Top sitter
+            </span>
+            <span class="sd-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              Background-checked
+            </span>
+            <span class="sd-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              Insured
+            </span>
+            <span class="sd-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              Pet first aid certified
+            </span>
+            <span class="sd-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14" stroke-width="2"/></svg>
+              Responds in 12 min
+            </span>
+          </div>
+
+          <div class="sd-section">
+            <h3>About Sarah</h3>
+            <p>Hi, I'm Sarah. I've been walking and sitting dogs in Brooklyn for six years, and full-time on DogMate for the last two. I've had three dogs of my own — currently sharing my apartment with Murphy, a 9-year-old border terrier who loves to greet visiting boarders at the door.</p>
+            <p>I send photo and video updates after every walk and visit. If your dog has medication, special diet, or anxiety, just let me know up front. I've handled it all and won't be thrown by tricky requirements.</p>
+          </div>
+
+          <div class="sd-section">
+            <h3>Services & pricing</h3>
+            <div class="sd-services-list">
+              <div class="sd-service-row active">
+                <div class="sdsr-icon">🦮</div>
+                <div class="sdsr-info">
+                  <strong>30-minute walk</strong>
+                  <span>Solo walk · GPS-tracked · Photo update</span>
+                </div>
+                <div class="sdsr-price">
+                  <strong>$28</strong>
+                  <span>per walk</span>
+                </div>
+              </div>
+              <div class="sd-service-row">
+                <div class="sdsr-icon">🦮</div>
+                <div class="sdsr-info">
+                  <strong>60-minute walk</strong>
+                  <span>Solo walk · GPS-tracked · Photo update</span>
+                </div>
+                <div class="sdsr-price">
+                  <strong>$42</strong>
+                  <span>per walk</span>
+                </div>
+              </div>
+              <div class="sd-service-row">
+                <div class="sdsr-icon">🏠</div>
+                <div class="sdsr-info">
+                  <strong>Overnight sitting at my home</strong>
+                  <span>Includes 2 walks, feeding, photos morning & night</span>
+                </div>
+                <div class="sdsr-price">
+                  <strong>$52</strong>
+                  <span>per night</span>
+                </div>
+              </div>
+              <div class="sd-service-row">
+                <div class="sdsr-icon">🏠</div>
+                <div class="sdsr-info">
+                  <strong>Drop-in visit (30 min)</strong>
+                  <span>Quick check-in, feeding, short walk</span>
+                </div>
+                <div class="sdsr-price">
+                  <strong>$22</strong>
+                  <span>per visit</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sd-section no-border">
+            <h3>Availability</h3>
+            <p style="margin-bottom:14px">Sarah usually responds within 12 minutes. Currently accepting new clients.</p>
+            <div class="sd-calendar">
+              <div class="sd-cal-head">
+                <div class="sd-cal-title">May 2026</div>
+                <div class="sd-cal-nav">
+                  <button>‹</button>
+                  <button>›</button>
+                </div>
+              </div>
+              <div class="sd-cal-grid" id="sdCalGrid">
+                <div class="sd-cal-day-name">S</div>
+                <div class="sd-cal-day-name">M</div>
+                <div class="sd-cal-day-name">T</div>
+                <div class="sd-cal-day-name">W</div>
+                <div class="sd-cal-day-name">T</div>
+                <div class="sd-cal-day-name">F</div>
+                <div class="sd-cal-day-name">S</div>
+                <div class="sd-cal-day unavail">26</div>
+                <div class="sd-cal-day unavail">27</div>
+                <div class="sd-cal-day unavail">28</div>
+                <div class="sd-cal-day unavail">29</div>
+                <div class="sd-cal-day unavail">30</div>
+                <div class="sd-cal-day unavail">1</div>
+                <div class="sd-cal-day">2</div>
+                <div class="sd-cal-day">3</div>
+                <div class="sd-cal-day">4</div>
+                <div class="sd-cal-day">5</div>
+                <div class="sd-cal-day unavail">6</div>
+                <div class="sd-cal-day">7</div>
+                <div class="sd-cal-day">8</div>
+                <div class="sd-cal-day">9</div>
+                <div class="sd-cal-day">10</div>
+                <div class="sd-cal-day">11</div>
+                <div class="sd-cal-day">12</div>
+                <div class="sd-cal-day">13</div>
+                <div class="sd-cal-day">14</div>
+                <div class="sd-cal-day start">15</div>
+                <div class="sd-cal-day in-range">16</div>
+                <div class="sd-cal-day end">17</div>
+                <div class="sd-cal-day">18</div>
+                <div class="sd-cal-day">19</div>
+                <div class="sd-cal-day">20</div>
+                <div class="sd-cal-day">21</div>
+                <div class="sd-cal-day unavail">22</div>
+                <div class="sd-cal-day unavail">23</div>
+                <div class="sd-cal-day">24</div>
+                <div class="sd-cal-day">25</div>
+                <div class="sd-cal-day">26</div>
+                <div class="sd-cal-day">27</div>
+                <div class="sd-cal-day">28</div>
+                <div class="sd-cal-day">29</div>
+                <div class="sd-cal-day">30</div>
+                <div class="sd-cal-day">31</div>
+              </div>
+              <div class="sd-cal-key">
+                <span class="sd-cal-key-item">
+                  <span class="sd-cal-key-dot" style="background:var(--forest)"></span>
+                  Selected
+                </span>
+                <span class="sd-cal-key-item">
+                  <span class="sd-cal-key-dot" style="background:var(--bg-2);border:1px solid var(--line)"></span>
+                  Available
+                </span>
+                <span class="sd-cal-key-item">
+                  <span class="sd-cal-key-dot" style="background:var(--gray)"></span>
+                  Unavailable
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="sd-book">
+          <div class="sd-book-price-row">
+            <div>
+              <span class="sd-book-price">$28</span><span class="sd-book-price-unit">/walk</span>
+            </div>
+            <div class="sd-book-rating">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+              4.97 · 284
+            </div>
+          </div>
+
+          <div class="sd-book-fields">
+            <div class="sd-book-field">
+              <div class="sd-book-field-label">Service</div>
+              <div class="sd-book-field-value">30-minute walk</div>
+            </div>
+            <div class="sd-book-row">
+              <div class="sd-book-field">
+                <div class="sd-book-field-label">Start</div>
+                <div class="sd-book-field-value">May 15, 2026</div>
+              </div>
+              <div class="sd-book-field">
+                <div class="sd-book-field-label">End</div>
+                <div class="sd-book-field-value">May 17, 2026</div>
+              </div>
+            </div>
+            <div class="sd-book-field">
+              <div class="sd-book-field-label">Your dog</div>
+              <div class="sd-book-field-value">Toby · Goldendoodle, 4yr</div>
+            </div>
+            <div class="sd-book-field">
+              <div class="sd-book-field-label">Visits per day</div>
+              <div class="sd-book-field-value">2 walks/day</div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary sd-book-cta" id="sdBookBtn">Request booking</button>
+          <div class="sd-book-disclaimer">You won't be charged yet — Sarah confirms first.</div>
+
+          <div class="sd-book-breakdown">
+            <div class="sd-book-row-total">
+              <span>$28 × 6 walks (3 days)</span>
+              <span class="v">$168.00</span>
+            </div>
+            <div class="sd-book-row-total">
+              <span>DogMate service fee</span>
+              <span class="v">$15.00</span>
+            </div>
+            <div class="sd-book-row-total">
+              <span>Insurance (included)</span>
+              <span class="v" style="color:var(--forest)">Free</span>
+            </div>
+            <div class="sd-book-row-total total">
+              <span>Total</span>
+              <span class="v">$183.00</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============= FOOTER ============= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <div class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <ellipse cx="6" cy="9" rx="2" ry="3"/>
+              <ellipse cx="18" cy="9" rx="2" ry="3"/>
+              <ellipse cx="3" cy="14" rx="1.5" ry="2.4"/>
+              <ellipse cx="21" cy="14" rx="1.5" ry="2.4"/>
+              <ellipse cx="12" cy="18" rx="5" ry="4.5"/>
+            </svg>
+          </div>
+          <div class="brand-name">Dog<span>Mate</span></div>
+        </div>
+        <div class="footer-tagline">Trusted dog care, near you. Vetted sitters, insured every booking, real humans on the phone.</div>
+        <div class="footer-app-row">
+          <div class="app-badge">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            <div><span class="app-badge-small">Download on</span><span class="app-badge-big">App Store</span></div>
+          </div>
+          <div class="app-badge">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5V3.5c0-.6.2-1.1.6-1.5L13.4 12l-9.8 9.9c-.4-.4-.6-.9-.6-1.4M14.3 12.9l2.4 2.4-12.7 7.4c-.2-.1-.4-.3-.5-.5l10.8-9.3M14.3 11.1L3.5 1.8c.1-.2.3-.4.5-.5L16.7 8.7l-2.4 2.4M21 13.4c.6-.4 1-1 1-1.4 0-.5-.4-1.1-1-1.4L17.4 8.6 15 12l2.4 3.4z"/></svg>
+            <div><span class="app-badge-small">Get it on</span><span class="app-badge-big">Google Play</span></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <span class="footer-link">Dog walking</span>
+        <span class="footer-link">Sitting & boarding</span>
+        <span class="footer-link">Training</span>
+        <span class="footer-link">Grooming</span>
+        <span class="footer-link">Drop-in visits</span>
+      </div>
+      <div>
+        <div class="footer-col-title">DogMate</div>
+        <span class="footer-link">About</span>
+        <span class="footer-link">How it works</span>
+        <span class="footer-link">Trust & safety</span>
+        <span class="footer-link">Insurance</span>
+        <span class="footer-link">Press</span>
+      </div>
+      <div>
+        <div class="footer-col-title">Sitters</div>
+        <span class="footer-link">Become a sitter</span>
+        <span class="footer-link">Sitter resources</span>
+        <span class="footer-link">Sitter community</span>
+        <span class="footer-link">Sitter app</span>
+      </div>
+      <div>
+        <div class="footer-col-title">Help</div>
+        <span class="footer-link">Contact support</span>
+        <span class="footer-link">Help center</span>
+        <span class="footer-link">Cancellation</span>
+        <span class="footer-link">Refund policy</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DogMate, Inc. · Brooklyn, NY</span>
+      <div class="footer-social">
+        <a><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 6c-.7.3-1.5.6-2.4.7.9-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1-.7-.8-1.8-1.3-3-1.3-2.3 0-4.1 1.9-4.1 4.2 0 .3 0 .6.1.9C8.3 9 5.1 7.4 3 4.8c-.4.6-.6 1.3-.6 2.1 0 1.5.7 2.7 1.8 3.5-.7 0-1.3-.2-1.9-.5 0 2 1.4 3.7 3.3 4.1-.4.1-.7.2-1.1.2-.3 0-.5 0-.8-.1.5 1.7 2 2.9 3.9 2.9-1.4 1.1-3.2 1.7-5.1 1.7H2c1.8 1.2 4 1.9 6.3 1.9 7.5 0 11.6-6.2 11.6-11.6V8c.8-.6 1.5-1.3 2.1-2z"/></svg></a>
+        <a><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58 0 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07-3.2 0-3.58 0-4.85-.07-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s0-3.58.07-4.85c.15-3.23 1.66-4.77 4.92-4.92C8.42 2.17 8.8 2.16 12 2.16zm0-2.16C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.69 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84c-3.4 0-6.16 2.76-6.16 6.16S8.6 18.16 12 18.16s6.16-2.76 6.16-6.16S15.4 5.84 12 5.84zm0 10.16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm6.41-11.85c-.8 0-1.44.65-1.44 1.44s.65 1.44 1.44 1.44 1.44-.64 1.44-1.44-.65-1.44-1.44-1.44z"/></svg></a>
+        <a><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 3H4.4C3.6 3 3 3.6 3 4.4v15.2c0 .7.6 1.4 1.4 1.4h15.2c.8 0 1.4-.6 1.4-1.4V4.4c0-.8-.6-1.4-1.4-1.4zM8.3 18.3H5.6V9.7h2.7v8.6zM6.9 8.5c-.9 0-1.6-.7-1.6-1.6 0-.9.7-1.6 1.6-1.6.9 0 1.6.7 1.6 1.6 0 .9-.7 1.6-1.6 1.6zm11.5 9.8h-2.7v-4.2c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.3h-2.7V9.7h2.5v1.2h.1c.4-.7 1.3-1.4 2.6-1.4 2.7 0 3.2 1.8 3.2 4.1v4.7z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toastHost"></div>
+
+<script>
+const $ = (q, c = document) => c.querySelector(q);
+const $$ = (q, c = document) => Array.from(c.querySelectorAll(q));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function toast(msg) {
+  const host = $('#toastHost');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `<span class="toast-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>${msg}`;
+  host.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity 0.3s'; }, 2400);
+  setTimeout(() => t.remove(), 2800);
+}
+
+/* ============= NAV ============= */
+function navigate(target) {
+  $$('.page').forEach(p => p.classList.remove('active'));
+  document.querySelector(`.page[data-page="${target}"]`).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+$$('[data-nav]').forEach(el => el.addEventListener('click', e => {
+  e.preventDefault();
+  navigate(el.dataset.nav);
+}));
+
+/* ============= HEART / WISHLIST ============= */
+$$('.sitter-heart').forEach(h => h.addEventListener('click', e => {
+  e.stopPropagation();
+  h.classList.toggle('liked');
+  const svg = h.querySelector('svg');
+  if (h.classList.contains('liked')) {
+    svg.setAttribute('fill', 'currentColor');
+    svg.removeAttribute('stroke');
+    toast('Saved to your favorites');
+  } else {
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    toast('Removed from favorites');
+  }
+}));
+
+$('#sdHeartBtn')?.addEventListener('click', () => {
+  $('#sdHeartBtn').classList.toggle('liked');
+  toast($('#sdHeartBtn').classList.contains('liked') ? 'Saved Sarah K.' : 'Removed from favorites');
+});
+
+/* ============= SERVICE CARD CLICK ============= */
+$$('.service-card').forEach(c => {
+  c.addEventListener('click', () => {
+    const name = c.querySelector('.service-card-name').textContent;
+    toast(`Browsing ${name.toLowerCase()} in Brooklyn`);
+  });
+});
+
+/* ============= SERVICE PRICING ROW SELECTION ============= */
+$$('.sd-service-row').forEach(r => {
+  r.addEventListener('click', () => {
+    $$('.sd-service-row').forEach(x => x.classList.remove('active'));
+    r.classList.add('active');
+    const name = r.querySelector('.sdsr-info strong').textContent;
+    const price = r.querySelector('.sdsr-price strong').textContent;
+    $('.sd-book-price').textContent = price;
+    $('.sd-book-field .sd-book-field-value').textContent = name;
+    toast(`Selected: ${name}`);
+  });
+});
+
+/* ============= CALENDAR DATE SELECTION ============= */
+$$('.sd-cal-day:not(.unavail):not(.day-name)').forEach(d => {
+  d.addEventListener('click', () => {
+    $$('.sd-cal-day').forEach(x => x.classList.remove('start', 'end', 'in-range'));
+    d.classList.add('start');
+    toast(`Start date: May ${d.textContent}`);
+  });
+});
+
+/* ============= SEARCH SUBMIT ============= */
+$('.search-submit').addEventListener('click', () => {
+  toast('Showing 482 sitters in Brooklyn');
+  setTimeout(() => {
+    document.querySelector('.sitter-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 300);
+});
+
+/* ============= POPULAR CHIPS ============= */
+$$('.hero-popular-chip').forEach(chip => {
+  chip.addEventListener('click', () => toast(`Searching: ${chip.textContent}`));
+});
+
+/* ============= BOOKING REQUEST ============= */
+$('#sdBookBtn')?.addEventListener('click', async () => {
+  const btn = $('#sdBookBtn');
+  btn.disabled = true;
+  btn.textContent = 'Sending request...';
+  await sleep(900);
+  btn.textContent = 'Booking request sent ✓';
+  btn.style.background = 'var(--forest-2)';
+  toast('Booking request sent to Sarah · usually responds in 12 min');
+});
+
+setTimeout(() => toast('Welcome to DogMate'), 500);
+</script>
+</body>
+</html>
