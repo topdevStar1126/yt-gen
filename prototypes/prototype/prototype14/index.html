@@ -529,14 +529,63 @@
     transition: transform 0.4s;
   }
   .sitter-card:hover .sitter-bg { transform: scale(1.05); }
-  .sb-1 { background: linear-gradient(135deg, #d8e8de 0%, #88b89c 100%); }
-  .sb-2 { background: linear-gradient(135deg, #fde8be 0%, #f5b942 100%); }
-  .sb-3 { background: linear-gradient(135deg, #fbd9ce 0%, #ee6c4d 100%); }
-  .sb-4 { background: linear-gradient(135deg, #d8e3f0 0%, #5e8bb8 100%); }
-  .sb-5 { background: linear-gradient(135deg, #ecf3ee 0%, #4d9b6a 100%); }
-  .sb-6 { background: linear-gradient(135deg, #f0ecdf 0%, #b8a878 100%); }
-  .sb-7 { background: linear-gradient(135deg, #e5d8e8 0%, #9b6ab8 100%); }
-  .sb-8 { background: linear-gradient(135deg, #d8e8e6 0%, #6abab0 100%); }
+  .sitter-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-visual img.hero-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .sd-gallery-img img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hcf-avatar img, .review-avatar img, .nav-account-avatar img, .bv-avatar img, .brand-mark img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+  }
+  .become-visual img.become-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 24px;
+  }
+  .become-visual {
+    position: relative;
+    overflow: hidden;
+  }
+  .become-visual .bv-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(26,29,32,0.85) 100%);
+    z-index: 1;
+  }
+  .become-visual .bv-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 32px;
+  }
   .sitter-dog-svg {
     position: absolute;
     bottom: -8%;
@@ -1699,49 +1748,10 @@
         </div>
 
         <div class="hero-visual">
-          <svg class="hero-dog-svg" viewBox="0 0 400 420" preserveAspectRatio="xMidYMax meet">
-            <defs>
-              <linearGradient id="dogBody" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#d4a878" stop-opacity="1"/>
-                <stop offset="100%" stop-color="#8a6a48" stop-opacity="1"/>
-              </linearGradient>
-              <linearGradient id="dogBelly" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#f5e5c5" stop-opacity="1"/>
-                <stop offset="100%" stop-color="#d4c098" stop-opacity="1"/>
-              </linearGradient>
-            </defs>
-            <!-- Body -->
-            <ellipse cx="200" cy="320" rx="120" ry="80" fill="url(#dogBody)"/>
-            <!-- Belly -->
-            <ellipse cx="200" cy="340" rx="80" ry="50" fill="url(#dogBelly)"/>
-            <!-- Head -->
-            <ellipse cx="200" cy="200" rx="95" ry="85" fill="url(#dogBody)"/>
-            <!-- Ears -->
-            <ellipse cx="120" cy="160" rx="32" ry="60" fill="#6a4a28" transform="rotate(-20 120 160)"/>
-            <ellipse cx="280" cy="160" rx="32" ry="60" fill="#6a4a28" transform="rotate(20 280 160)"/>
-            <!-- Snout -->
-            <ellipse cx="200" cy="240" rx="40" ry="35" fill="url(#dogBelly)"/>
-            <!-- Nose -->
-            <ellipse cx="200" cy="220" rx="12" ry="9" fill="#1a1a14"/>
-            <!-- Mouth -->
-            <path d="M 200 230 Q 200 250 180 252 M 200 230 Q 200 250 220 252" stroke="#1a1a14" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-            <!-- Eyes -->
-            <ellipse cx="170" cy="190" rx="10" ry="12" fill="#1a1a14"/>
-            <ellipse cx="230" cy="190" rx="10" ry="12" fill="#1a1a14"/>
-            <ellipse cx="173" cy="186" rx="3" ry="4" fill="#fff"/>
-            <ellipse cx="233" cy="186" rx="3" ry="4" fill="#fff"/>
-            <!-- Tongue -->
-            <ellipse cx="200" cy="253" rx="6" ry="8" fill="#e67582"/>
-            <!-- Paws -->
-            <ellipse cx="130" cy="395" rx="22" ry="14" fill="#6a4a28"/>
-            <ellipse cx="270" cy="395" rx="22" ry="14" fill="#6a4a28"/>
-            <!-- Heart sparkle (collar) -->
-            <circle cx="200" cy="278" r="14" fill="#ee6c4d"/>
-            <path d="M 196 274 a 3.5 3.5 0 1 1 0 5 a 3.5 3.5 0 1 1 0 -5 z M 204 274 a 3.5 3.5 0 1 1 0 5" fill="#fff"/>
-          </svg>
+          <img class="hero-photo" src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=900&q=80" alt="Happy dog with sitter" />
 
           <div class="hero-card-fly hcf-1">
-            <div class="hcf-avatar" style="background:linear-gradient(135deg,#5e8bb8,#3a6088)"></div>
+            <div class="hcf-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&h=80&q=80" alt="Sarah K." /></div>
             <div class="hcf-info">
               <div class="hcf-name">Sarah K.</div>
               <div class="hcf-meta"><span class="rating">★ 4.9</span> · Brooklyn</div>
@@ -1754,7 +1764,7 @@
           </div>
 
           <div class="hero-card-fly hcf-2">
-            <div class="hcf-avatar" style="background:linear-gradient(135deg,#ee6c4d,#d75e44)"></div>
+            <div class="hcf-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&h=80&q=80" alt="Marcus J." /></div>
             <div class="hcf-info">
               <div class="hcf-name">Marcus J.</div>
               <div class="hcf-meta"><span class="rating">★ 5.0</span> · 8 reviews</div>
@@ -1831,7 +1841,7 @@
       <div class="sitter-grid" id="sitterGrid">
         <div class="sitter-card" data-nav="sitter">
           <div class="sitter-media">
-            <div class="sitter-bg sb-1"></div>
+            <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=500&h=500&q=80" alt="Sarah K. with a golden retriever" />
             <span class="sitter-verified">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
               Verified
@@ -1857,7 +1867,7 @@
 
         <div class="sitter-card" data-nav="sitter">
           <div class="sitter-media">
-            <div class="sitter-bg sb-2"></div>
+            <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=500&h=500&q=80" alt="Marcus J. dog walker" />
             <span class="sitter-verified">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
               Verified
@@ -1883,7 +1893,7 @@
 
         <div class="sitter-card" data-nav="sitter">
           <div class="sitter-media">
-            <div class="sitter-bg sb-3"></div>
+            <img src="https://images.unsplash.com/photo-1561037404-61cd46aa615b?auto=format&fit=crop&w=500&h=500&q=80" alt="Priya N. with a puppy" />
             <span class="sitter-verified">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
               Verified
@@ -1909,7 +1919,7 @@
 
         <div class="sitter-card" data-nav="sitter">
           <div class="sitter-media">
-            <div class="sitter-bg sb-4"></div>
+            <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=500&h=500&q=80" alt="Daniel R. with a chocolate lab" />
             <span class="sitter-verified">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
               Verified
@@ -1935,7 +1945,7 @@
 
         <div class="sitter-card" data-nav="sitter">
           <div class="sitter-media">
-            <div class="sitter-bg sb-5"></div>
+            <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=500&h=500&q=80" alt="Elena F. with a golden in the sun" />
             <span class="sitter-verified">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
               Verified
@@ -1960,7 +1970,7 @@
 
         <div class="sitter-card" data-nav="sitter">
           <div class="sitter-media">
-            <div class="sitter-bg sb-6"></div>
+            <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=500&h=500&q=80" alt="Brian H. with a Jack Russell" />
             <span class="sitter-verified">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
               Verified
@@ -1986,7 +1996,7 @@
 
         <div class="sitter-card" data-nav="sitter">
           <div class="sitter-media">
-            <div class="sitter-bg sb-7"></div>
+            <img src="https://images.unsplash.com/photo-1605568427561-40dd23c2acea?auto=format&fit=crop&w=500&h=500&q=80" alt="Maya O. mobile groomer with poodle" />
             <span class="sitter-verified">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
               Verified
@@ -2012,7 +2022,7 @@
 
         <div class="sitter-card" data-nav="sitter">
           <div class="sitter-media">
-            <div class="sitter-bg sb-8"></div>
+            <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=500&h=500&q=80" alt="James T. dog walker" />
             <span class="sitter-verified">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
               Verified
@@ -2171,7 +2181,7 @@
             <div class="review-title">Sarah is family now.</div>
             <div class="review-body">Toby has separation anxiety and Sarah handled it like a pro from day one. The check-in photos every walk are the best part of my workday.</div>
             <div class="review-author">
-              <div class="review-avatar">LR</div>
+              <div class="review-avatar"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=80&h=80&q=80" alt="Lauren R." /></div>
               <div class="review-author-info">
                 <div class="ra-name">Lauren R.</div>
                 <div class="ra-meta">Park Slope · Toby, Goldendoodle</div>
@@ -2189,7 +2199,7 @@
             <div class="review-title">Beats every other app I've tried.</div>
             <div class="review-body">Used Rover for years. The vetting on DogMate is just different — every sitter has actually been background-checked, not just self-reported.</div>
             <div class="review-author">
-              <div class="review-avatar">MK</div>
+              <div class="review-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&h=80&q=80" alt="Marcus K." /></div>
               <div class="review-author-info">
                 <div class="ra-name">Marcus K.</div>
                 <div class="ra-meta">DUMBO · Wallace, Border Collie</div>
@@ -2207,7 +2217,7 @@
             <div class="review-title">Saved my Christmas trip.</div>
             <div class="review-body">Last-minute boarding for 8 days. Booked Tuesday, met the sitter Wednesday, dropped off Thursday morning. Got photo updates every single day. Came home to a happy dog.</div>
             <div class="review-author">
-              <div class="review-avatar">JT</div>
+              <div class="review-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&h=80&q=80" alt="Jenna T." /></div>
               <div class="review-author-info">
                 <div class="ra-name">Jenna T.</div>
                 <div class="ra-meta">Cobble Hill · Bea, French Bulldog</div>
@@ -2225,7 +2235,7 @@
             <div class="review-title">Marcus fixed our leash reactivity.</div>
             <div class="review-body">Three training sessions. We're already night and day on the leash. Wish we'd booked sooner — paid for itself in saved frustration.</div>
             <div class="review-author">
-              <div class="review-avatar">DA</div>
+              <div class="review-avatar"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=80&h=80&q=80" alt="Daniel A." /></div>
               <div class="review-author-info">
                 <div class="ra-name">Daniel A.</div>
                 <div class="ra-meta">Williamsburg · Apollo, Lab Mix</div>
@@ -2265,17 +2275,21 @@
           </div>
         </div>
         <div class="become-visual">
-          <div class="bv-row1">
-            <div class="bv-avatar"></div>
-            <div>
-              <div class="bv-name">Maya O.</div>
-              <div class="bv-role">Top sitter · Bushwick · Joined Jan 2026</div>
+          <img class="become-photo" src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=800&q=80" alt="Top sitter with dog" />
+          <div class="bv-overlay"></div>
+          <div class="bv-content">
+            <div class="bv-row1">
+              <div class="bv-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=120&h=120&q=80" alt="Maya O." /></div>
+              <div>
+                <div class="bv-name">Maya O.</div>
+                <div class="bv-role">Top sitter · Bushwick · Joined Jan 2026</div>
+              </div>
             </div>
-          </div>
-          <div class="bv-earnings">
-            <div class="bv-earnings-label">Earnings this month</div>
-            <div class="bv-earnings-amount">$2,847</div>
-            <div class="bv-earnings-sub">42 bookings · 18 repeat clients</div>
+            <div class="bv-earnings">
+              <div class="bv-earnings-label">Earnings this month</div>
+              <div class="bv-earnings-amount">$2,847</div>
+              <div class="bv-earnings-sub">42 bookings · 18 repeat clients</div>
+            </div>
           </div>
         </div>
       </div>
@@ -2301,15 +2315,16 @@
 
       <div class="sd-gallery">
         <div class="sd-gallery-img">
+          <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=80" alt="Sarah K. with a dog" />
           <span class="sd-gallery-tag">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
             5 photos
           </span>
         </div>
-        <div class="sd-gallery-img"></div>
-        <div class="sd-gallery-img"></div>
-        <div class="sd-gallery-img"></div>
-        <div class="sd-gallery-img"></div>
+        <div class="sd-gallery-img"><img src="https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?auto=format&fit=crop&w=500&q=80" alt="Dog on a walk" /></div>
+        <div class="sd-gallery-img"><img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=500&q=80" alt="Dog portrait" /></div>
+        <div class="sd-gallery-img"><img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=500&q=80" alt="Golden retriever" /></div>
+        <div class="sd-gallery-img"><img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=500&q=80" alt="Sitter with dog" /></div>
       </div>
 
       <div class="sd-grid">
